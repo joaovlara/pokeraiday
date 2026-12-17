@@ -1,0 +1,288 @@
+import { useState, useEffect, useCallback, useRef } from "react";
+import { fetchRaidEncounter } from "../services/pokeApi";
+import { calculateDamage, randomInt } from "../utils/battleMath";
+import { GAME_CONFIG } from "../utils/constants";
+
+function formatName(name) {
+  return name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, " ");
+}
+
+export function useRaidGame() {
+  // Fases: 'loading' | 'draft' | 'battle' | 'victory' | 'defeat' | 'error'
+  const [phase, setPhase] = useState("loading");
+  const [error, setError] = useState(null);
+
+  const [boss, setBoss] = useState(null);
+  const [pool, setPool] = useState([]);
+  const [selectedUids, setSelectedUids] = useState([]);
+
+  const [team, setTeam] = useState([]);
+  const [activePokemonUid, setActivePokemonUid] = useState(null);
+
+  const [round, setRound] = useState(1);
+  const [turn, setTurn] = useState("player"); // 'player' | 'boss'
+  const [battleLog, setBattleLog] = useState([]);
+
+  // Estados visuais rápidos para animações (screen shake / flash)
+  const [bossHit, setBossHit] = useState(false);
+  const [hitPokemonUid, setHitPokemonUid] = useState(null);
+
+  // Evita que um setTimeout dispare após reiniciar a partida
+  const bossTimeoutRef = useRef(null);
+
+  const clearBossTimer = () => {
+    if (bossTimeoutRef.current) {
+      clearTimeout(bossTimeoutRef.current);
+      bossTimeoutRef.current = null;
+    }
+  };
+
+  const addLog = useCallback((message, type = "info") => {
+    setBattleLog((prev) => [
+      { id: `${Date.now()}-${Math.random()}`, message, type },
+      ...prev.slice(0, 29), // mantém os últimos 30 registros
+    ]);
+  }, []);
+
+  /**
+   * Inicia ou reinicia uma nova Raid sorteando 1 Boss e 8 Pokémon.
+   */
+  const startNewRaid = useCallback(async () => {
+    clearBossTimer();
+    setPhase("loading");
+    setError(null);
+    setSelectedUids([]);
+    setTeam([]);
+    setActivePokemonUid(null);
+    setRound(1);
+    setTurn("player");
+    setBattleLog([]);
+
+    try {
+      const encounter = await fetchRaidEncounter();
+      setBoss(encounter.boss);
+      setPool(encounter.pool);
+      setPhase("draft");
+    } catch (err) {
+      setError(err.message || "Falha ao carregar os dados da PokéAPI.");
+      setPhase("error");
+    }
+  }, []);
+
+  useEffect(() => {
+    startNewRaid();
+    return () => clearBossTimer();
+  }, [startNewRaid]);
+
+  /**
+   * Seleciona ou remove um Pokémon no Draft (máximo de 5).
+   */
+  const toggleDraftSelection = useCallback((uid) => {
+    setSelectedUids((prev) => {
+      if (prev.includes(uid)) {
+        return prev.filter((id) => id !== uid);
+      }
+      if (prev.length >= GAME_CONFIG.TEAM_SIZE) {
+        return prev;
+      }
+      return [...prev, uid];
+    });
+  }, []);
+
+  /**
+   * Confirma os 5 Pokémon escolhidos e inicia a batalha.
+   */
+  const confirmTeam = useCallback(() => {
+    if (selectedUids.length !== GAME_CONFIG.TEAM_SIZE) return;
+
+    const chosenTeam = pool
+      .filter((p) => selectedUids.includes(p.uid))
+      .map((p) => ({ ...p, hasActed: false }));
+
+    setTeam(chosenTeam);
+    setActivePokemonUid(chosenTeam[0].uid);
+    setRound(1);
+    setTurn("player");
+    setPhase("battle");
+    addLog(
+      `A Raid começou! ${formatName(boss.name)} (Nv. ${boss.level}) apareceu!`,
+      "boss",
+    );
+  }, [selectedUids, pool, boss, addLog]);
+
+  /**
+   * Executa o turno do Boss: ataca 1 Pokémon vivo aleatório e inicia a próxima rodada.
+   */
+  const executeBossTurn = useCallback(
+    (currentTeam, currentBoss) => {
+      setTurn("boss");
+
+      bossTimeoutRef.current = setTimeout(() => {
+        const aliveTargets = currentTeam.filter((p) => p.currentHp > 0);
+        if (aliveTargets.length === 0) {
+          setPhase("defeat");
+          return;
+        }
+
+        const target = aliveTargets[randomInt(0, aliveTargets.length - 1)];
+        const move =
+          currentBoss.moves[randomInt(0, currentBoss.moves.length - 1)];
+        const result = calculateDamage(currentBoss, target, move);
+
+        // Dispara feedback visual no alvo
+        setHitPokemonUid(target.uid);
+        setTimeout(() => setHitPokemonUid(null), 400);
+
+        if (result.missed) {
+          addLog(
+            `${formatName(currentBoss.name)} usou ${formatName(move.name)}, mas errou!`,
+            "miss",
+          );
+        } else {
+          const critText = result.isCrit ? " Crítico!" : "";
+          const effText = result.effectivenessText
+            ? ` ${result.effectivenessText}`
+            : "";
+          addLog(
+            `${formatName(currentBoss.name)} usou ${formatName(move.name)} em ${formatName(target.name)} (-${result.damage} HP).${critText}${effText}`,
+            "boss",
+          );
+        }
+
+        const updatedTeam = currentTeam.map((p) => {
+          if (p.uid !== target.uid) {
+            return { ...p, hasActed: p.currentHp > 0 ? false : true };
+          }
+          const newHp = Math.max(0, p.currentHp - result.damage);
+          if (newHp === 0) {
+            addLog(`${formatName(p.name)} foi derrotado!`, "faint");
+          }
+          return {
+            ...p,
+            currentHp: newHp,
+            hasActed: newHp === 0,
+          };
+        });
+
+        setTeam(updatedTeam);
+
+        // Verifica derrota
+        const remainingAlive = updatedTeam.filter((p) => p.currentHp > 0);
+        if (remainingAlive.length === 0) {
+          setPhase("defeat");
+          addLog("Toda a sua equipe caiu! Derrota.", "faint");
+          return;
+        }
+
+        // Prepara a próxima rodada
+        setRound((prev) => prev + 1);
+        setActivePokemonUid(remainingAlive[0].uid);
+        setTurn("player");
+        addLog(`--- Rodada ${round + 1} ---`, "round");
+      }, 900);
+    },
+    [addLog, round],
+  );
+
+  /**
+   * Executa o ataque de um Pokémon do jogador contra o Boss.
+   */
+  const attackBoss = useCallback(
+    (pokemonUid, move) => {
+      if (phase !== "battle" || turn !== "player" || !boss) return;
+
+      const attacker = team.find((p) => p.uid === pokemonUid);
+      if (!attacker || attacker.currentHp <= 0 || attacker.hasActed) return;
+
+      const result = calculateDamage(attacker, boss, move);
+      const newBossHp = Math.max(0, boss.currentHp - result.damage);
+
+      // Dispara animação de dano no Boss
+      if (!result.missed && result.damage > 0) {
+        setBossHit(true);
+        setTimeout(() => setBossHit(false), 350);
+      }
+
+      if (result.missed) {
+        addLog(
+          `${formatName(attacker.name)} usou ${formatName(move.name)}, mas errou!`,
+          "miss",
+        );
+      } else {
+        const critText = result.isCrit ? " Crítico!" : "";
+        const effText = result.effectivenessText
+          ? ` ${result.effectivenessText}`
+          : "";
+        addLog(
+          `${formatName(attacker.name)} usou ${formatName(move.name)} (-${result.damage} HP).${critText}${effText}`,
+          "player",
+        );
+      }
+
+      const updatedBoss = { ...boss, currentHp: newBossHp };
+      setBoss(updatedBoss);
+
+      const updatedTeam = team.map((p) =>
+        p.uid === pokemonUid ? { ...p, hasActed: true } : p,
+      );
+      setTeam(updatedTeam);
+
+      // Verifica vitória imediata
+      if (newBossHp === 0) {
+        setPhase("victory");
+        addLog(`${formatName(boss.name)} foi derrotado! Vitória!`, "victory");
+        return;
+      }
+
+      // Verifica se ainda há Pokémon vivos que não atacaram nesta rodada
+      const nextReady = updatedTeam.find((p) => p.currentHp > 0 && !p.hasActed);
+      if (nextReady) {
+        setActivePokemonUid(nextReady.uid);
+      } else {
+        setActivePokemonUid(null);
+        executeBossTurn(updatedTeam, updatedBoss);
+      }
+    },
+    [phase, turn, boss, team, addLog, executeBossTurn],
+  );
+
+  /**
+   * Permite ao jogador escolher manualmente qual Pokémon vivo vai atacar agora.
+   */
+  const selectActivePokemon = useCallback(
+    (uid) => {
+      if (turn !== "player") return;
+      const target = team.find((p) => p.uid === uid);
+      if (target && target.currentHp > 0 && !target.hasActed) {
+        setActivePokemonUid(uid);
+      }
+    },
+    [team, turn],
+  );
+
+  const activePokemon = team.find((p) => p.uid === activePokemonUid) || null;
+  const aliveCount = team.filter((p) => p.currentHp > 0).length;
+
+  return {
+    phase,
+    error,
+    boss,
+    pool,
+    selectedUids,
+    team,
+    activePokemon,
+    activePokemonUid,
+    round,
+    turn,
+    battleLog,
+    bossHit,
+    hitPokemonUid,
+    aliveCount,
+    canConfirmTeam: selectedUids.length === GAME_CONFIG.TEAM_SIZE,
+    startNewRaid,
+    toggleDraftSelection,
+    confirmTeam,
+    selectActivePokemon,
+    attackBoss,
+  };
+}

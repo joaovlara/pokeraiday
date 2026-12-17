@@ -1,122 +1,79 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Loader2, AlertTriangle, RotateCcw } from "lucide-react";
+import { useRaidGame } from "./hooks/useRaidGame";
+import { DraftScreen } from "./pages/DraftScreen";
+import { BattleScreen } from "./pages/BattleScreen";
+import { ResultScreen } from "./pages/ResultScreen";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const game = useRaidGame();
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+  if (game.phase === "loading") {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center">
+        <Loader2 className="h-10 w-10 animate-spin text-yellow-400" />
+        <p className="text-sm font-medium text-slate-300">
+          Sorteando Boss e equipe na PokéAPI...
+        </p>
+      </div>
+    );
+  }
+
+  if (game.phase === "error") {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
+        <AlertTriangle className="h-10 w-10 text-rose-500" />
+        <p className="max-w-sm text-sm text-slate-300">{game.error}</p>
         <button
           type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={game.startNewRaid}
+          className="flex min-h-11 items-center gap-2 rounded-xl bg-yellow-400 px-5 text-sm font-bold text-slate-950 hover:bg-yellow-300"
         >
-          Count is {count}
+          <RotateCcw className="h-4 w-4" />
+          Tentar novamente
         </button>
-      </section>
+      </div>
+    );
+  }
 
-      <div className="ticks"></div>
+  if (game.phase === "draft") {
+    return (
+      <DraftScreen
+        boss={game.boss}
+        pool={game.pool}
+        selectedUids={game.selectedUids}
+        canConfirmTeam={game.canConfirmTeam}
+        onToggleSelection={game.toggleDraftSelection}
+        onConfirmTeam={game.confirmTeam}
+        onReroll={game.startNewRaid}
+      />
+    );
+  }
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+  if (game.phase === "battle") {
+    return (
+      <BattleScreen
+        boss={game.boss}
+        team={game.team}
+        activePokemon={game.activePokemon}
+        activePokemonUid={game.activePokemonUid}
+        round={game.round}
+        turn={game.turn}
+        battleLog={game.battleLog}
+        bossHit={game.bossHit}
+        hitPokemonUid={game.hitPokemonUid}
+        onSelectPokemon={game.selectActivePokemon}
+        onAttack={game.attackBoss}
+      />
+    );
+  }
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  return (
+    <ResultScreen
+      phase={game.phase}
+      boss={game.boss}
+      round={game.round}
+      aliveCount={game.aliveCount}
+      onRestart={game.startNewRaid}
+    />
+  );
 }
-
-export default App
