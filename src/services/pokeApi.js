@@ -2,9 +2,6 @@ import { GAME_CONFIG } from "../utils/constants";
 import { calculateStats, randomInt } from "../utils/battleMath";
 import { MOCK_POKEMON_DB } from "./mockPokemon";
 
-// Troque para false quando estiver em uma rede com acesso à PokéAPI
-const USE_MOCK = true;
-
 const BASE_URL = "https://pokeapi.co/api/v2";
 
 // Cache simples em memória para evitar requisições repetidas na mesma sessão
@@ -33,64 +30,13 @@ function shuffleArray(array) {
 }
 
 /**
- * Gera um avatar SVG local (não depende de internet) para o modo mock.
- */
-function createFallbackSprite(name, primaryType) {
-  const colors = {
-    normal: "#78716c",
-    fire: "#f97316",
-    water: "#3b82f6",
-    grass: "#22c55e",
-    electric: "#eab308",
-    ice: "#06b6d4",
-    fighting: "#b91c1c",
-    poison: "#a855f7",
-    ground: "#d97706",
-    flying: "#818cf8",
-    psychic: "#ec4899",
-    bug: "#84cc16",
-    rock: "#a16207",
-    ghost: "#7c3aed",
-    dragon: "#4f46e5",
-    dark: "#334155",
-    steel: "#64748b",
-    fairy: "#f472b6",
-  };
-  const bg = colors[primaryType] || "#475569";
-  const initials = name.slice(0, 2).toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">
-    <circle cx="48" cy="48" r="44" fill="${bg}" stroke="#f8fafc" stroke-width="4"/>
-    <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="30" font-weight="bold">${initials}</text>
-  </svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
-/**
- * Formata um Pokémon do banco mockado no mesmo contrato da PokéAPI.
- */
-function buildMockPokemon(raw, { level, isBoss = false, uidSuffix = "" }) {
-  const scaledStats = calculateStats(raw.baseStats, level, isBoss);
-  const sprite = createFallbackSprite(raw.name, raw.types[0]);
-
-  return {
-    uid: `${raw.id}${uidSuffix ? `-${uidSuffix}` : ""}`,
-    id: raw.id,
-    name: raw.name,
-    sprite,
-    officialArtwork: sprite,
-    types: raw.types,
-    level,
-    isBoss,
-    hasActed: false,
-    ...scaledStats,
-    moves: raw.moves,
-  };
-}
-
-/**
  * Gera uma lista de IDs únicos aleatórios dentro do limite configurado.
  */
-function getUniqueRandomIds(count, maxId = GAME_CONFIG.MAX_POKEMON_ID, exclude = []) {
+function getUniqueRandomIds(
+  count,
+  maxId = GAME_CONFIG.MAX_POKEMON_ID,
+  exclude = [],
+) {
   const excludedSet = new Set(exclude);
   const ids = new Set();
 
@@ -129,7 +75,7 @@ async function fetchMoveDetails(moveUrl) {
       type: data.type.name,
       power: data.power,
       accuracy: data.accuracy ?? 100,
-      damageClass: data.damage_class?.name || "physical",
+      damageClass: data.damage_class?.name || "physical", // 'physical' | 'special'
     };
 
     moveCache.set(moveUrl, formattedMove);
@@ -141,16 +87,21 @@ async function fetchMoveDetails(moveUrl) {
 
 /**
  * Seleciona até 4 golpes aleatórios que tenham power > 0.
+ * Faz buscas em pequenos lotes para não disparar 80 requisições de uma vez.
  */
 async function fetchFourAttackMoves(rawMoves) {
   const shuffled = shuffleArray(rawMoves);
   const selectedMoves = [];
   const batchSize = 8;
 
-  for (let i = 0; i < shuffled.length && selectedMoves.length < 4; i += batchSize) {
+  for (
+    let i = 0;
+    i < shuffled.length && selectedMoves.length < 4;
+    i += batchSize
+  ) {
     const batch = shuffled.slice(i, i + batchSize);
     const results = await Promise.all(
-      batch.map((entry) => fetchMoveDetails(entry.move.url))
+      batch.map((entry) => fetchMoveDetails(entry.move.url)),
     );
 
     for (const move of results) {
@@ -160,6 +111,7 @@ async function fetchFourAttackMoves(rawMoves) {
     }
   }
 
+  // Completa com golpe de reserva se o Pokémon não tiver 4 golpes ofensivos
   while (selectedMoves.length < 4) {
     selectedMoves.push({ ...FALLBACK_MOVE });
   }
@@ -189,7 +141,10 @@ function extractBaseStats(statsArray) {
 /**
  * Busca um Pokémon completo na PokéAPI e formata para o jogo.
  */
-export async function fetchPokemonById(id, { level, isBoss = false, uidSuffix = "" }) {
+export async function fetchPokemonById(
+  id,
+  { level, isBoss = false, uidSuffix = "" },
+) {
   const res = await fetch(`${BASE_URL}/pokemon/${id}`);
   if (!res.ok) {
     throw new Error(`Erro ao buscar Pokémon #${id} na PokéAPI`);
@@ -200,8 +155,10 @@ export async function fetchPokemonById(id, { level, isBoss = false, uidSuffix = 
   const scaledStats = calculateStats(baseStats, level, isBoss);
   const moves = await fetchFourAttackMoves(data.moves);
 
+  // Tenta usar sprite animado da 5ª geração; se não existir, usa artwork oficial
   const animatedSprite =
-    data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated?.front_default;
+    data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated
+      ?.front_default;
   const officialArtwork =
     data.sprites?.other?.["official-artwork"]?.front_default;
 
@@ -224,38 +181,12 @@ export async function fetchPokemonById(id, { level, isBoss = false, uidSuffix = 
  * Sorteia 1 Boss nível 100 e 8 Pokémon para o pool do jogador (nível aleatório até 70).
  */
 export async function fetchRaidEncounter() {
-  if (USE_MOCK) {
-    await new Promise((resolve) => setTimeout(resolve, 350));
-
-    const shuffled = shuffleArray(MOCK_POKEMON_DB);
-    const bossRaw = shuffled[0];
-    const poolRaw = shuffled.slice(1, GAME_CONFIG.POOL_SIZE + 1);
-
-    const boss = buildMockPokemon(bossRaw, {
-      level: GAME_CONFIG.BOSS_LEVEL,
-      isBoss: true,
-      uidSuffix: "boss",
-    });
-
-    const pool = poolRaw.map((raw, index) => {
-      const level = randomInt(
-        GAME_CONFIG.MIN_PLAYER_LEVEL,
-        GAME_CONFIG.MAX_PLAYER_LEVEL
-      );
-      return buildMockPokemon(raw, {
-        level,
-        isBoss: false,
-        uidSuffix: `p${index}`,
-      });
-    });
-
-    return { boss, pool };
-  }
-
   const [bossId] = getUniqueRandomIds(1);
-  const poolIds = getUniqueRandomIds(GAME_CONFIG.POOL_SIZE, GAME_CONFIG.MAX_POKEMON_ID, [
-    bossId,
-  ]);
+  const poolIds = getUniqueRandomIds(
+    GAME_CONFIG.POOL_SIZE,
+    GAME_CONFIG.MAX_POKEMON_ID,
+    [bossId],
+  );
 
   const bossPromise = fetchPokemonById(bossId, {
     level: GAME_CONFIG.BOSS_LEVEL,
@@ -264,7 +195,10 @@ export async function fetchRaidEncounter() {
   });
 
   const poolPromises = poolIds.map((id, index) => {
-    const level = randomInt(GAME_CONFIG.MIN_PLAYER_LEVEL, GAME_CONFIG.MAX_PLAYER_LEVEL);
+    const level = randomInt(
+      GAME_CONFIG.MIN_PLAYER_LEVEL,
+      GAME_CONFIG.MAX_PLAYER_LEVEL,
+    );
     return fetchPokemonById(id, {
       level,
       isBoss: false,
@@ -272,7 +206,10 @@ export async function fetchRaidEncounter() {
     });
   });
 
-  const [boss, pool] = await Promise.all([bossPromise, Promise.all(poolPromises)]);
+  const [boss, pool] = await Promise.all([
+    bossPromise,
+    Promise.all(poolPromises),
+  ]);
 
   return { boss, pool };
 }

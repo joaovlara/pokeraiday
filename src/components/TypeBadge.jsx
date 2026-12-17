@@ -1,17 +1,28 @@
-import { TYPE_COLORS } from "../utils/constants";
+import { typeMap } from "../utils/typeMap";
 
-export function TypeBadge({ type, size = "sm" }) {
-  const colorClass = TYPE_COLORS[type] || "bg-slate-600 text-white";
+export function TypeBadge({ type, size = "sm", showLabel = true }) {
+  const info = typeMap[type] || { icon: null, color: "#64748B" };
+
   const sizeClass =
     size === "xs"
-      ? "px-1.5 py-0.5 text-[10px]"
-      : "px-2 py-0.5 text-[11px]";
+      ? "gap-1 px-1.5 py-0.5 text-[10px]"
+      : "gap-1.5 px-2.5 py-1 text-[11px]";
+
+  const iconSize = size === "xs" ? "h-3 w-3" : "h-3.5 w-3.5";
 
   return (
     <span
-      className={`inline-block rounded-full font-semibold uppercase tracking-wide text-white shadow-sm ${colorClass} ${sizeClass}`}
+      className={`inline-flex items-center rounded-full font-semibold uppercase tracking-wide text-white shadow-sm ${sizeClass}`}
+      style={{ backgroundColor: info.color }}
     >
-      {type}
+      {info.icon && (
+        <img
+          src={info.icon}
+          alt={type}
+          className={`${iconSize} object-contain`}
+        />
+      )}
+      {showLabel && <span>{type}</span>}
     </span>
   );
 }
