@@ -8,7 +8,7 @@ function formatName(name) {
 }
 
 export function useRaidGame() {
-  // Fases: 'loading' | 'draft' | 'battle' | 'victory' | 'defeat' | 'error'
+  // Fases: 'loading' | 'home' | 'draft' | 'battle' | 'victory' | 'defeat' | 'error'
   const [phase, setPhase] = useState("loading");
   const [error, setError] = useState(null);
 
@@ -62,7 +62,7 @@ export function useRaidGame() {
       const encounter = await fetchRaidEncounter();
       setBoss(encounter.boss);
       setPool(encounter.pool);
-      setPhase("draft");
+      setPhase("home");
     } catch (err) {
       setError(err.message || "Falha ao carregar os dados da PokéAPI.");
       setPhase("error");
@@ -73,6 +73,13 @@ export function useRaidGame() {
     startNewRaid();
     return () => clearBossTimer();
   }, [startNewRaid]);
+
+  /**
+   * Avança da tela inicial (Home) para a tela de seleção (Draft).
+   */
+  const goToDraft = useCallback(() => {
+    setPhase("draft");
+  }, []);
 
   /**
    * Seleciona ou remove um Pokémon no Draft (máximo de 5).
@@ -106,7 +113,7 @@ export function useRaidGame() {
     setPhase("battle");
     addLog(
       `A Raid começou! ${formatName(boss.name)} (Nv. ${boss.level}) apareceu!`,
-      "boss",
+      "boss"
     );
   }, [selectedUids, pool, boss, addLog]);
 
@@ -125,8 +132,7 @@ export function useRaidGame() {
         }
 
         const target = aliveTargets[randomInt(0, aliveTargets.length - 1)];
-        const move =
-          currentBoss.moves[randomInt(0, currentBoss.moves.length - 1)];
+        const move = currentBoss.moves[randomInt(0, currentBoss.moves.length - 1)];
         const result = calculateDamage(currentBoss, target, move);
 
         // Dispara feedback visual no alvo
@@ -136,7 +142,7 @@ export function useRaidGame() {
         if (result.missed) {
           addLog(
             `${formatName(currentBoss.name)} usou ${formatName(move.name)}, mas errou!`,
-            "miss",
+            "miss"
           );
         } else {
           const critText = result.isCrit ? " Crítico!" : "";
@@ -145,7 +151,7 @@ export function useRaidGame() {
             : "";
           addLog(
             `${formatName(currentBoss.name)} usou ${formatName(move.name)} em ${formatName(target.name)} (-${result.damage} HP).${critText}${effText}`,
-            "boss",
+            "boss"
           );
         }
 
@@ -181,7 +187,7 @@ export function useRaidGame() {
         addLog(`--- Rodada ${round + 1} ---`, "round");
       }, 900);
     },
-    [addLog, round],
+    [addLog, round]
   );
 
   /**
@@ -206,7 +212,7 @@ export function useRaidGame() {
       if (result.missed) {
         addLog(
           `${formatName(attacker.name)} usou ${formatName(move.name)}, mas errou!`,
-          "miss",
+          "miss"
         );
       } else {
         const critText = result.isCrit ? " Crítico!" : "";
@@ -215,7 +221,7 @@ export function useRaidGame() {
           : "";
         addLog(
           `${formatName(attacker.name)} usou ${formatName(move.name)} (-${result.damage} HP).${critText}${effText}`,
-          "player",
+          "player"
         );
       }
 
@@ -223,7 +229,7 @@ export function useRaidGame() {
       setBoss(updatedBoss);
 
       const updatedTeam = team.map((p) =>
-        p.uid === pokemonUid ? { ...p, hasActed: true } : p,
+        p.uid === pokemonUid ? { ...p, hasActed: true } : p
       );
       setTeam(updatedTeam);
 
@@ -243,7 +249,7 @@ export function useRaidGame() {
         executeBossTurn(updatedTeam, updatedBoss);
       }
     },
-    [phase, turn, boss, team, addLog, executeBossTurn],
+    [phase, turn, boss, team, addLog, executeBossTurn]
   );
 
   /**
@@ -257,7 +263,7 @@ export function useRaidGame() {
         setActivePokemonUid(uid);
       }
     },
-    [team, turn],
+    [team, turn]
   );
 
   const activePokemon = team.find((p) => p.uid === activePokemonUid) || null;
@@ -280,6 +286,7 @@ export function useRaidGame() {
     aliveCount,
     canConfirmTeam: selectedUids.length === GAME_CONFIG.TEAM_SIZE,
     startNewRaid,
+    goToDraft,
     toggleDraftSelection,
     confirmTeam,
     selectActivePokemon,

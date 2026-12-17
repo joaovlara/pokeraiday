@@ -1,5 +1,6 @@
 import { Loader2, AlertTriangle, RotateCcw } from "lucide-react";
 import { useRaidGame } from "./hooks/useRaidGame";
+import { HomeScreen } from "./pages/HomeScreen";
 import { DraftScreen } from "./pages/DraftScreen";
 import { BattleScreen } from "./pages/BattleScreen";
 import { ResultScreen } from "./pages/ResultScreen";
@@ -10,9 +11,9 @@ export default function App() {
   if (game.phase === "loading") {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-yellow-400" />
-        <p className="text-sm font-medium text-slate-300">
-          Sorteando Boss e equipe na PokéAPI...
+        <Loader2 className="h-10 w-10 animate-spin text-[#ffcb05]" />
+        <p className="font-retro text-[10px] text-slate-300">
+          SORTEANDO BOSS E EQUIPA...
         </p>
       </div>
     );
@@ -21,18 +22,22 @@ export default function App() {
   if (game.phase === "error") {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-        <AlertTriangle className="h-10 w-10 text-rose-500" />
+        <AlertTriangle className="h-10 w-10 text-[#e3350d]" />
         <p className="max-w-sm text-sm text-slate-300">{game.error}</p>
         <button
           type="button"
           onClick={game.startNewRaid}
-          className="flex min-h-11 items-center gap-2 rounded-xl bg-yellow-400 px-5 text-sm font-bold text-slate-950 hover:bg-yellow-300"
+          className="retro-btn retro-btn-primary flex min-h-11 items-center gap-2 px-5 py-3 text-[10px]"
         >
           <RotateCcw className="h-4 w-4" />
-          Tentar novamente
+          TENTAR NOVAMENTE
         </button>
       </div>
     );
+  }
+
+  if (game.phase === "home") {
+    return <HomeScreen boss={game.boss} onChallenge={game.goToDraft} />;
   }
 
   if (game.phase === "draft") {
