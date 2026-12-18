@@ -1,4 +1,5 @@
 import { Trophy, Skull, RotateCcw } from "lucide-react";
+import { Button } from "../components/Button";
 
 export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
   const isVictory = phase === "victory";
@@ -59,14 +60,12 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onRestart}
-          className="solid-btn solid-btn-danger mt-6 flex w-full items-center justify-center gap-2 py-3.5 text-sm"
-        >
-          <RotateCcw className="h-4 w-4" />
-          JOGAR NOVAMENTE
-        </button>
+        <Button
+          icon={RotateCcw}
+          OnClick={onRestart}
+          Class="solid-btn-danger mt-6 w-full py-3.5 text-sm"
+          Text="JOGAR NOVAMENTE"
+        />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { Swords } from "lucide-react";
 import { BossCard } from "../components/BossCard";
 import { PokemonCard } from "../components/PokemonCard";
+import { Button } from "../components/Button";
 import { GAME_CONFIG } from "../utils/constants";
 
 export function DraftScreen({
@@ -61,15 +62,13 @@ export function DraftScreen({
             </strong>
           </div>
 
-          <button
-            type="button"
+          <Button
+            icon={Swords}
+            OnClick={onConfirmTeam}
             disabled={!canConfirmTeam}
-            onClick={onConfirmTeam}
-            className="solid-btn solid-btn-danger flex items-center gap-2 px-6 py-3 text-sm lg:px-8 lg:py-3.5 lg:text-base"
-          >
-            <Swords className="h-4 w-4 lg:h-5 lg:w-5" />
-            INICIAR BATALHA
-          </button>
+            Class="solid-btn-danger px-6 py-3 text-sm lg:px-8 lg:py-3.5 lg:text-base"
+            Text="INICIAR BATALHA"
+          />
         </div>
       </footer>
     </div>

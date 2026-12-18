@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Swords, HelpCircle } from "lucide-react";
 import { BossCard } from "../components/BossCard";
 import { RulesModal } from "../components/RulesModal";
+import { Button } from "../components/Button";
 
 export function HomeScreen({ boss, onChallenge }) {
   const [showRules, setShowRules] = useState(false);
@@ -22,23 +23,19 @@ export function HomeScreen({ boss, onChallenge }) {
       </div>
 
       <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
-        <button
-          type="button"
-          onClick={onChallenge}
-          className="solid-btn solid-btn-danger flex w-full items-center justify-center gap-2 py-3.5 text-sm tracking-wide sm:py-4 sm:text-base"
-        >
-          <Swords className="h-4 w-4 sm:h-5 sm:w-5" />
-          DESAFIAR
-        </button>
+        <Button
+          icon={Swords}
+          OnClick={onChallenge}
+          Class="solid-btn-danger w-full py-3.5 text-sm tracking-wide sm:py-4 sm:text-base"
+          Text="DESAFIAR"
+        />
 
-        <button
-          type="button"
-          onClick={() => setShowRules(true)}
-          className="solid-btn solid-btn-neutral flex w-full items-center justify-center gap-2 py-3 text-sm sm:py-4 sm:text-base"
-        >
-          <HelpCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-          Como Jogar?
-        </button>
+        <Button
+          icon={HelpCircle}
+          OnClick={() => setShowRules(true)}
+          Class="solid-btn-neutral w-full py-3 text-sm sm:py-4 sm:text-base"
+          Text="Como Jogar?"
+        />
       </div>
 
       <p className="mt-6 text-xs text-text-muted sm:mt-8 sm:text-sm">
