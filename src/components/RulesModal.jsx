@@ -1,56 +1,47 @@
 import { X } from "lucide-react";
+import { RULES_MODAL_TEXT } from "../utils/text";
+import { Button } from "./Button";
 
 export function RulesModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="solid-card w-full max-w-md p-6"
+        className="solid-card flex min-h-[460px] w-full max-w-lg flex-col p-6 text-left sm:min-h-[520px] sm:max-w-xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-center justify-between border-b border-neutral-800 pb-3">
-          <h2 className="font-display text-lg font-extrabold text-white">
-            Como Jogar
+        <div className="mb-6 flex items-center justify-between border-b border-border-subtle pb-4">
+          <h2 className="font-display text-2xl font-extrabold text-text-primary sm:text-3xl">
+            {RULES_MODAL_TEXT.title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-800 hover:text-white"
+            aria-label="Fechar"
+            className="cursor-pointer rounded-lg p-1.5 text-text-secondary transition-colors hover:bg-bg-card-hover hover:text-text-primary"
           >
-            <X className="h-5 w-5" />
+            <X className="h-6 w-6" />
           </button>
         </div>
 
-        <ul className="space-y-2.5 text-sm leading-relaxed text-neutral-300">
-          <li>
-            <strong className="text-white">1. Equipe:</strong> Escolha 5 dos 8
-            Pokémon sorteados para enfrentar o Boss.
-          </li>
-          <li>
-            <strong className="text-white">2. O Boss:</strong> Sempre nível 100
-            com HP multiplicado.
-          </li>
-          <li>
-            <strong className="text-white">3. Rodadas:</strong> Cada Pokémon vivo
-            ataca 1 vez por rodada.
-          </li>
-          <li>
-            <strong className="text-white">4. Contra-ataque:</strong> Depois que
-            todos os vivos agirem, o Boss ataca 1 alvo aleatório.
-          </li>
+        <ul className="flex-1 space-y-5 text-base leading-relaxed text-text-secondary sm:text-lg">
+          {RULES_MODAL_TEXT.rules.map((rule) => (
+            <li key={rule.title}>
+              <strong className="text-text-primary">{rule.title}</strong>{" "}
+              {rule.description}
+            </li>
+          ))}
         </ul>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="solid-btn solid-btn-danger mt-6 w-full py-3 text-sm"
-        >
-          Entendi
-        </button>
+        <Button
+          OnClick={onClose}
+          Class="solid-btn-danger mt-8 w-full py-3.5 text-base sm:py-4 sm:text-lg"
+          Text={RULES_MODAL_TEXT.buttonLabel}
+        />
       </div>
     </div>
   );
