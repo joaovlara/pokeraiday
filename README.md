@@ -11,7 +11,7 @@ Este repositório implementa um **mini game inspirado em Raids de Pokémon**. O 
   - **Perder**: todos os cinco Pokémon da sua equipe ficam com HP zero.
 
 - **Setup da Raid**  
-  - Um **boss aleatório** é gerado no **nível 100** com **IV = 31**.  
+  - Um **boss aleatório** é gerado no **nível 100** com **IV = 31**, **EV = 0** e até **3 golpes ofensivos**.  
   - O jogador recebe **8 candidatos** aleatórios; cada candidato tem nível aleatório até 70.  
   - O jogador escolhe **5** entre os 8 para formar a equipe.
 

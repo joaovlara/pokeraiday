@@ -9,18 +9,16 @@ export function randomInt(min, max) {
 }
 
 /**
- * Calcula os status finais do Pokémon multiplicados pelo nível.
+ * Calcula os status finais com IV 31 e EV 0.
  * @param {Object} baseStats - { hp, attack, defense, spAttack, spDefense, speed }
  * @param {number} level - Nível do Pokémon (100 para Boss, 35-70 para jogador)
- * @param {boolean} isBoss - Se true, aplica o multiplicador de HP de Raid Boss
  */
-export function calculateStats(baseStats, level, isBoss = false) {
-  const rawHp = Math.floor((baseStats.hp * 2 * level) / 100) + level + 10;
-  const maxHp = isBoss
-    ? Math.floor(rawHp * GAME_CONFIG.BOSS_HP_MULTIPLIER)
-    : rawHp;
+export function calculateStats(baseStats, level) {
+  const hpWithIvEv = Math.floor(((2 * baseStats.hp + 31) * level) / 100);
+  const maxHp = hpWithIvEv + level + 10;
 
-  const scaleStat = (base) => Math.floor((base * 2 * level) / 100) + 5;
+  const scaleStat = (base) =>
+    Math.floor(((2 * base + 31) * level) / 100) + 5;
 
   return {
     maxHp,

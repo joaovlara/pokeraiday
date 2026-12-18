@@ -89,14 +89,14 @@ async function fetchMoveDetails(moveUrl) {
  * Seleciona até 4 golpes aleatórios que tenham power > 0.
  * Faz buscas em pequenos lotes para não disparar 80 requisições de uma vez.
  */
-async function fetchFourAttackMoves(rawMoves) {
+async function fetchAttackMoves(rawMoves, moveCount) {
   const shuffled = shuffleArray(rawMoves);
   const selectedMoves = [];
   const batchSize = 8;
 
   for (
     let i = 0;
-    i < shuffled.length && selectedMoves.length < 4;
+    i < shuffled.length && selectedMoves.length < moveCount;
     i += batchSize
   ) {
     const batch = shuffled.slice(i, i + batchSize);
@@ -105,14 +105,13 @@ async function fetchFourAttackMoves(rawMoves) {
     );
 
     for (const move of results) {
-      if (move && selectedMoves.length < 4) {
+      if (move && selectedMoves.length < moveCount) {
         selectedMoves.push(move);
       }
     }
   }
 
-  // Completa com golpe de reserva se o Pokémon não tiver 4 golpes ofensivos
-  while (selectedMoves.length < 4) {
+  while (selectedMoves.length < moveCount) {
     selectedMoves.push({ ...FALLBACK_MOVE });
   }
 
@@ -139,23 +138,31 @@ function extractBaseStats(statsArray) {
 }
 
 /**
- * Busca um Pokémon completo na PokéAPI e formata para o jogo.
+ * Valida a resposta da PokéAPI para garantir que contém os dados esperados de um Pokémon.
  */
-export async function fetchPokemonById(
-  id,
-  { level, isBoss = false, uidSuffix = "" },
-) {
-  const res = await fetch(`${BASE_URL}/pokemon/${id}`);
-  if (!res.ok) {
-    throw new Error(`Erro ao buscar Pokémon #${id} na PokéAPI`);
+function validatePokemonResponse(data) {
+  if (
+    !data ||
+    typeof data.id !== "number" ||
+    typeof data.name !== "string" ||
+    !Array.isArray(data.stats) ||
+    !Array.isArray(data.types) ||
+    !Array.isArray(data.moves) ||
+    !data.sprites
+  ) {
+    throw new Error("Resposta inválida da PokéAPI.");
   }
+}
 
-  const data = await res.json();
+/**
+ * Converte os dados brutos de um Pokémon em uma entidade utilizável no jogo.
+ */
+export async function toPokemonEntity(data, level, uidSuffix = "") {
+  validatePokemonResponse(data);
+
   const baseStats = extractBaseStats(data.stats);
-  const scaledStats = calculateStats(baseStats, level, isBoss);
-  const moves = await fetchFourAttackMoves(data.moves);
-
-  // Tenta usar sprite animado da 5ª geração; se não existir, usa artwork oficial
+  const scaledStats = calculateStats(baseStats, level);
+  const moves = await fetchAttackMoves(data.moves, 4);
   const animatedSprite =
     data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated
       ?.front_default;
@@ -170,11 +177,60 @@ export async function fetchPokemonById(
     officialArtwork: officialArtwork || data.sprites?.front_default,
     types: data.types.map((t) => t.type.name),
     level,
-    isBoss,
+    isBoss: false,
     hasActed: false,
     ...scaledStats,
     moves,
   };
+}
+
+/**
+ * Converte os dados de um Boss em uma entidade utilizável no jogo.
+ */
+export async function toBossEntity(data) {
+  validatePokemonResponse(data);
+
+  const level = GAME_CONFIG.BOSS_LEVEL;
+  const baseStats = extractBaseStats(data.stats);
+  const scaledStats = calculateStats(baseStats, level);
+  const moves = await fetchAttackMoves(data.moves, 3);
+  const animatedSprite =
+    data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated
+      ?.front_default;
+  const officialArtwork =
+    data.sprites?.other?.["official-artwork"]?.front_default;
+
+  return {
+    uid: `${data.id}-boss`,
+    id: data.id,
+    name: data.name.toUpperCase(),
+    sprite: animatedSprite || officialArtwork || data.sprites?.front_default,
+    officialArtwork: officialArtwork || data.sprites?.front_default,
+    types: data.types.map((t) => t.type.name),
+    level,
+    isBoss: true,
+    hasActed: false,
+    ...scaledStats,
+    moves,
+  };
+}
+
+/**
+ * Busca um Pokémon completo na PokéAPI e formata para o jogo.
+ */
+export async function fetchPokemonById(
+  id,
+  { level, isBoss = false, uidSuffix = "" },
+) {
+  const res = await fetch(`${BASE_URL}/pokemon/${id}`);
+  if (!res.ok) {
+    throw new Error(`Erro ao buscar Pokémon #${id} na PokéAPI`);
+  }
+
+  const data = await res.json();
+  return isBoss
+    ? toBossEntity(data)
+    : toPokemonEntity(data, level, uidSuffix);
 }
 
 /**
