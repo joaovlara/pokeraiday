@@ -1,21 +1,10 @@
 import { GAME_CONFIG } from "../utils/constants";
 import { calculateStats, randomInt } from "../utils/battleMath";
-import { MOCK_POKEMON_DB } from "./mockPokemon";
 
 const BASE_URL = "https://pokeapi.co/api/v2";
 
 // Cache simples em memória para evitar requisições repetidas na mesma sessão
 const moveCache = new Map();
-
-// Golpe de reserva caso um Pokémon sorteado (ex: Magikarp, Caterpie, Ditto)
-// não tenha 4 golpes com power > 0 na API
-const FALLBACK_MOVE = {
-  name: "struggle",
-  type: "normal",
-  power: 50,
-  accuracy: 100,
-  damageClass: "physical",
-};
 
 /**
  * Embaralha um array (algoritmo Fisher-Yates).
@@ -109,10 +98,6 @@ async function fetchAttackMoves(rawMoves, moveCount) {
         selectedMoves.push(move);
       }
     }
-  }
-
-  while (selectedMoves.length < moveCount) {
-    selectedMoves.push({ ...FALLBACK_MOVE });
   }
 
   return selectedMoves;

@@ -166,6 +166,10 @@ export const TYPE_CHART = {
  * @returns {number} Multiplicador final (0, 0.25, 0.5, 1, 2 ou 4)
  */
 export function getTypeMultiplier(moveType, defenderTypes) {
+  if (!moveType || !Array.isArray(defenderTypes) || defenderTypes.length === 0) {
+    return 1;
+  }
+
   const chart = TYPE_CHART[moveType];
   if (!chart) return 1;
 

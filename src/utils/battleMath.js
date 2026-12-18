@@ -99,15 +99,27 @@ export function calculateDamage(attacker, defender, move) {
     };
   }
 
+  if (!Number.isFinite(attacker.level) || attacker.level <= 0) {
+    return {
+      damage: 0,
+      missed: false,
+      isCrit: false,
+      isStatus: false,
+      multiplier,
+      effectivenessText: getEffectivenessLabel(multiplier),
+    };
+  }
+
+  const attackerTypes = Array.isArray(attacker.types) ? attacker.types : [];
+  const stab = attackerTypes.includes(move.type) ? 1.5 : 1;
+  const isCrit = Math.random() < 0.0625;
+  const critMultiplier = isCrit ? 1.5 : 1;
+  const randomFactor = 0.85 + Math.random() * 0.15;
+
   const baseDamage =
     (((2 * attacker.level) / 5 + 2) * move.power * (attackStat / defenseStat)) /
       50 +
     2;
-
-  const stab = attacker.types.includes(move.type) ? 1.5 : 1;
-  const isCrit = Math.random() < 0.0625;
-  const critMultiplier = isCrit ? 1.5 : 1;
-  const randomFactor = 0.85 + Math.random() * 0.15;
 
   const finalDamage = Math.max(
     1,
