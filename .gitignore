@@ -17,10 +17,11 @@ package-lock.json
 # next.js
 /.next/
 /out/
+/dist/
 
 # production
 /build
-package-lock.json
+# package-lock.json
 
 # misc
 .DS_Store
