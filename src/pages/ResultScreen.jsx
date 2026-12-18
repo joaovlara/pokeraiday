@@ -6,32 +6,32 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
   const bossName = boss.name.replace(/-/g, " ");
 
   return (
-    <div className="page-shell max-w-md items-center justify-center px-5 py-8 text-center">
-      <div className="solid-card flex w-full flex-col items-center p-6">
+    <div className="page-shell max-w-md items-center justify-center px-5 py-8 text-center sm:max-w-lg sm:py-10 lg:max-w-xl lg:py-12">
+      <div className="solid-card flex w-full flex-col items-center p-6 sm:p-8 lg:p-10">
         <div
-          className={`mb-4 flex h-16 w-16 items-center justify-center rounded-full ${
+          className={`mb-4 flex h-16 w-16 items-center justify-center rounded-full sm:mb-5 sm:h-20 sm:w-20 lg:h-24 lg:w-24 ${
             isVictory ? "result-icon-victory" : "result-icon-defeat"
           }`}
         >
           {isVictory ? (
-            <Trophy className="h-8 w-8" />
+            <Trophy className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12" />
           ) : (
-            <Skull className="h-8 w-8" />
+            <Skull className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12" />
           )}
         </div>
 
-        <h1 className="font-display text-3xl font-black uppercase tracking-tight text-white">
+        <h1 className="font-display text-3xl font-black uppercase tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
           {isVictory ? "Vitória!" : "Derrota"}
         </h1>
 
-        <p className="mt-2 text-sm text-neutral-400">
+        <p className="mt-2 text-sm text-text-secondary sm:text-base lg:mt-3 lg:text-lg">
           {isVictory
             ? `Você derrotou ${bossName}!`
             : `${bossName} venceu a Raid.`}
         </p>
 
         {/* Sprite 3D do Boss (sem pixelated) */}
-        <div className="my-5 flex h-36 w-36 items-center justify-center">
+        <div className="my-5 flex h-36 w-36 items-center justify-center sm:my-7 sm:h-44 sm:w-44 lg:my-8 lg:h-52 lg:w-52">
           <img
             src={boss.sprite || boss.officialArtwork}
             alt={boss.name}
@@ -41,20 +41,20 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
           />
         </div>
 
-        <div className="grid w-full grid-cols-2 gap-3 border-t border-[var(--border-subtle)] pt-4 text-center">
+        <div className="grid w-full grid-cols-2 gap-4 border-t border-border-subtle pt-5 text-center sm:pt-6">
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
+            <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
               Rodadas
             </span>
-            <span className="text-base font-bold tabular-nums text-white">
+            <span className="mt-0.5 block text-lg font-bold tabular-nums text-text-primary sm:text-xl lg:text-2xl">
               {round}
             </span>
           </div>
           <div>
-            <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
+            <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
               Sobreviventes
             </span>
-            <span className="text-base font-bold tabular-nums text-white">
+            <span className="mt-0.5 block text-lg font-bold tabular-nums text-text-primary sm:text-xl lg:text-2xl">
               {aliveCount}/5
             </span>
           </div>
@@ -63,7 +63,7 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
         <Button
           icon={RotateCcw}
           OnClick={onRestart}
-          Class="solid-btn-danger mt-6 w-full py-3.5 text-sm"
+          Class="solid-btn-danger mt-6 w-full py-3.5 text-sm sm:mt-8 sm:py-4 sm:text-base lg:text-lg"
           Text="JOGAR NOVAMENTE"
         />
       </div>
