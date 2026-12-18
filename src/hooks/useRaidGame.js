@@ -132,35 +132,47 @@ export function useRaidGame() {
         }
 
         const target = aliveTargets[randomInt(0, aliveTargets.length - 1)];
-        const move = currentBoss.moves[randomInt(0, currentBoss.moves.length - 1)];
-        const result = calculateDamage(currentBoss, target, move);
+        const bossMoves = Array.isArray(currentBoss.moves) ? currentBoss.moves : [];
 
-        // Dispara feedback visual no alvo
-        setHitPokemonUid(target.uid);
-        setTimeout(() => setHitPokemonUid(null), 400);
-
-        if (result.missed) {
-          addLog(
-            `${formatName(currentBoss.name)} usou ${formatName(move.name)}, mas errou!`,
-            "miss"
-          );
+        let appliedDamage = 0;
+        if (bossMoves.length === 0) {
+          addLog(`${formatName(currentBoss.name)} não possui golpe ofensivo!`, "miss");
         } else {
-          const critText = result.isCrit ? " Crítico!" : "";
-          const effText = result.effectivenessText
-            ? ` ${result.effectivenessText}`
-            : "";
-          addLog(
-            `${formatName(currentBoss.name)} usou ${formatName(move.name)} em ${formatName(target.name)} (-${result.damage} HP).${critText}${effText}`,
-            "boss"
-          );
+          const move = bossMoves[randomInt(0, bossMoves.length - 1)];
+          const result = calculateDamage(currentBoss, target, move);
+
+          setHitPokemonUid(target.uid);
+          setTimeout(() => setHitPokemonUid(null), 400);
+
+          if (result.missed) {
+            addLog(
+              `${formatName(currentBoss.name)} usou ${formatName(move.name)}, mas errou!`,
+              "miss"
+            );
+          } else if (result.isStatus) {
+            addLog(
+              `${formatName(currentBoss.name)} usou ${formatName(move.name)}, um golpe de status!`,
+              "info"
+            );
+          } else {
+            appliedDamage = Math.min(result.damage, target.currentHp);
+            const critText = result.isCrit ? " Crítico!" : "";
+            const effText = result.effectivenessText
+              ? ` ${result.effectivenessText}`
+              : "";
+            addLog(
+              `${formatName(currentBoss.name)} usou ${formatName(move.name)} em ${formatName(target.name)} (-${appliedDamage} HP).${critText}${effText}`,
+              "boss"
+            );
+          }
         }
 
         const updatedTeam = currentTeam.map((p) => {
           if (p.uid !== target.uid) {
             return { ...p, hasActed: p.currentHp > 0 ? false : true };
           }
-          const newHp = Math.max(0, p.currentHp - result.damage);
-          if (newHp === 0) {
+          const newHp = Math.max(0, p.currentHp - appliedDamage);
+          if (newHp === 0 && p.currentHp > 0) {
             addLog(`${formatName(p.name)} foi derrotado!`, "faint");
           }
           return {
@@ -201,10 +213,10 @@ export function useRaidGame() {
       if (!attacker || attacker.currentHp <= 0 || attacker.hasActed) return;
 
       const result = calculateDamage(attacker, boss, move);
-      const newBossHp = Math.max(0, boss.currentHp - result.damage);
+      const appliedDamage = Math.min(result.damage, boss.currentHp);
+      const newBossHp = Math.max(0, boss.currentHp - appliedDamage);
 
-      // Dispara animação de dano no Boss
-      if (!result.missed && result.damage > 0) {
+      if (!result.missed && !result.isStatus && appliedDamage > 0) {
         setBossHit(true);
         setTimeout(() => setBossHit(false), 350);
       }
@@ -214,13 +226,18 @@ export function useRaidGame() {
           `${formatName(attacker.name)} usou ${formatName(move.name)}, mas errou!`,
           "miss"
         );
+      } else if (result.isStatus) {
+        addLog(
+          `${formatName(attacker.name)} usou ${formatName(move.name)}, um golpe de status!`,
+          "info"
+        );
       } else {
         const critText = result.isCrit ? " Crítico!" : "";
         const effText = result.effectivenessText
           ? ` ${result.effectivenessText}`
           : "";
         addLog(
-          `${formatName(attacker.name)} usou ${formatName(move.name)} (-${result.damage} HP).${critText}${effText}`,
+          `${formatName(attacker.name)} usou ${formatName(move.name)} (-${appliedDamage} HP).${critText}${effText}`,
           "player"
         );
       }

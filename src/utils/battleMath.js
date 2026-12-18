@@ -38,61 +38,87 @@ export function calculateStats(baseStats, level) {
  * @param {Object} move - { name, type, power, accuracy, damageClass }
  */
 export function calculateDamage(attacker, defender, move) {
-  // Verifica se o golpe errou pela precisão (accuracy)
+  if (!attacker || !defender || attacker.currentHp <= 0 || defender.currentHp <= 0) {
+    return {
+      damage: 0,
+      missed: false,
+      isCrit: false,
+      isStatus: false,
+      multiplier: 1,
+      effectivenessText: "",
+    };
+  }
+
+  if (!move || move.damageClass === "status" || !Number.isFinite(move.power) || move.power <= 0) {
+    return {
+      damage: 0,
+      missed: false,
+      isCrit: false,
+      isStatus: true,
+      multiplier: 1,
+      effectivenessText: "",
+    };
+  }
+
   const accuracy = move.accuracy ?? 100;
   if (Math.random() * 100 > accuracy) {
     return {
       damage: 0,
       missed: true,
       isCrit: false,
+      isStatus: false,
       multiplier: 1,
       effectivenessText: "",
     };
   }
 
   const multiplier = getTypeMultiplier(move.type, defender.types);
-
-  // Se o alvo for imune (0x), encerra o cálculo
   if (multiplier === 0) {
     return {
       damage: 0,
       missed: false,
       isCrit: false,
+      isStatus: false,
       multiplier: 0,
       effectivenessText: getEffectivenessLabel(0),
     };
   }
 
-  // Usa Ataque Especial vs Defesa Especial se o golpe for 'special'
   const isSpecial = move.damageClass === "special";
   const attackStat = isSpecial ? attacker.spAttack : attacker.attack;
   const defenseStat = isSpecial ? defender.spDefense : defender.defense;
 
-  // Fórmula oficial simplificada baseada em Nível e Poder do golpe
+  if (!Number.isFinite(attackStat) || !Number.isFinite(defenseStat) || defenseStat <= 0) {
+    return {
+      damage: 0,
+      missed: false,
+      isCrit: false,
+      isStatus: false,
+      multiplier,
+      effectivenessText: getEffectivenessLabel(multiplier),
+    };
+  }
+
   const baseDamage =
     (((2 * attacker.level) / 5 + 2) * move.power * (attackStat / defenseStat)) /
       50 +
     2;
 
-  // STAB: bônus de 1.5x se o tipo do golpe for igual a um dos tipos do atacante
   const stab = attacker.types.includes(move.type) ? 1.5 : 1;
-
-  // Chance de acerto crítico (6.25% -> 1.5x de dano)
   const isCrit = Math.random() < 0.0625;
   const critMultiplier = isCrit ? 1.5 : 1;
-
-  // Variação aleatória entre 0.85 e 1.0
   const randomFactor = 0.85 + Math.random() * 0.15;
 
   const finalDamage = Math.max(
     1,
-    Math.floor(baseDamage * multiplier * stab * critMultiplier * randomFactor),
+    Math.floor(baseDamage * randomFactor * stab * multiplier * critMultiplier),
   );
 
   return {
     damage: finalDamage,
     missed: false,
     isCrit,
+    isStatus: false,
     multiplier,
     effectivenessText: getEffectivenessLabel(multiplier),
   };
