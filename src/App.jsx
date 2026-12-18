@@ -10,10 +10,10 @@ export default function App() {
 
   if (game.phase === "loading") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-[#ffcb05]" />
-        <p className="font-retro text-[10px] text-slate-300">
-          SORTEANDO BOSS E EQUIPA...
+      <div className="page-shell max-w-md items-center justify-center gap-3 px-4 text-center">
+        <Loader2 className="h-10 w-10 animate-spin text-hp-warn" />
+        <p className="font-display text-xs font-bold uppercase tracking-widest text-text-secondary">
+          Sorteando boss e equipe...
         </p>
       </div>
     );
@@ -21,17 +21,21 @@ export default function App() {
 
   if (game.phase === "error") {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4 text-center">
-        <AlertTriangle className="h-10 w-10 text-[#e3350d]" />
-        <p className="max-w-sm text-sm text-slate-300">{game.error}</p>
-        <button
-          type="button"
-          onClick={game.startNewRaid}
-          className="retro-btn retro-btn-primary flex min-h-11 items-center gap-2 px-5 py-3 text-[10px]"
-        >
-          <RotateCcw className="h-4 w-4" />
-          TENTAR NOVAMENTE
-        </button>
+      <div className="page-shell max-w-md items-center justify-center gap-4 px-4 text-center">
+        <div className="solid-card flex w-full flex-col items-center gap-4 p-6">
+          <div className="result-icon-defeat flex h-14 w-14 items-center justify-center rounded-full">
+            <AlertTriangle className="h-7 w-7" />
+          </div>
+          <p className="max-w-sm text-sm text-text-secondary">{game.error}</p>
+          <button
+            type="button"
+            onClick={game.startNewRaid}
+            className="solid-btn solid-btn-danger flex items-center gap-2 px-6 py-3 text-sm"
+          >
+            <RotateCcw className="h-4 w-4" />
+            TENTAR NOVAMENTE
+          </button>
+        </div>
       </div>
     );
   }
