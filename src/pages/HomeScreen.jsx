@@ -7,21 +7,18 @@ export function HomeScreen({ boss, onChallenge }) {
   const [showRules, setShowRules] = useState(false);
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-5 py-8 text-center">
-      {/* Título do Jogo */}
+    <div className="page-shell max-w-md items-center justify-center px-5 py-8 text-center">
       <header className="mb-6">
-        <span className="inline-block rounded-full border border-[#2b2b2b] bg-[#141414] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[#dc1f1f]">
+        <span className="section-badge px-3 py-1 text-[11px]">
           Desafio do Dia
         </span>
         <h1 className="font-display mt-2.5 text-4xl font-black uppercase tracking-tight text-white sm:text-5xl">
-          Pokémon <span className="text-[#dc1f1f]">Raid</span>
+          Pokémon <span className="text-accent-boss">Raid</span>
         </h1>
       </header>
 
-      {/* Card do Boss modular */}
       <BossCard boss={boss} variant="home" />
 
-      {/* Botões de ação */}
       <div className="mt-6 flex w-full flex-col gap-3">
         <button
           type="button"

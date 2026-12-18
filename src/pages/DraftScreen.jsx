@@ -13,11 +13,10 @@ export function DraftScreen({
   onReroll,
 }) {
   return (
-    <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-4 pb-24 pt-6">
-      {/* Cabeçalho */}
+    <div className="page-shell max-w-5xl px-4 pb-24 pt-6">
       <header className="mb-6 flex items-center justify-between gap-3">
         <div>
-          <span className="inline-block rounded-full border border-[#2b2b2b] bg-[#141414] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-[#dc1f1f]">
+          <span className="section-badge px-2.5 py-0.5 text-[10px]">
             Preparação
           </span>
           <h1 className="font-display mt-1.5 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
@@ -38,13 +37,11 @@ export function DraftScreen({
         </button>
       </header>
 
-      {/* Conteúdo: Boss à esquerda + Grade dos 8 à direita */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <aside className="lg:sticky lg:top-6 lg:col-span-4 lg:self-start">
           <BossCard boss={boss} variant="draft" />
         </aside>
 
-        {/* Grade dos 8 Pokémon */}
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-8">
           {pool.map((pokemon) => {
             const isSelected = selectedUids.includes(pokemon.uid);
@@ -64,8 +61,7 @@ export function DraftScreen({
         </section>
       </div>
 
-      {/* Rodapé fixo */}
-      <footer className="fixed inset-x-0 bottom-0 border-t border-neutral-800 bg-[#0d0d0d]/95 px-4 py-3.5 backdrop-blur-sm">
+      <footer className="page-footer-bar px-4 py-3.5">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
           <div className="text-xs font-medium text-neutral-300 sm:text-sm">
             Selecionados:{" "}

@@ -3,11 +3,7 @@ import { TypeIcon } from "./TypeIcon";
 
 export function ActivePokemonCard({ pokemon, isHit = false }) {
   return (
-    <div
-      className={`solid-card p-6 sm:p-7 ${
-        isHit ? "animate-shake animate-hit-flash" : ""
-      }`}
-    >
+    <div className={`solid-card p-6 sm:p-7 ${isHit ? "animate-hit-red" : ""}`}>
       {pokemon ? (
         <div className="flex items-center gap-6">
           {/* Caixa do Sprite em destaque */}

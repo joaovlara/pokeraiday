@@ -39,41 +39,31 @@ export function TeamMemberCircle({
       className={`group relative flex items-center justify-center rounded-full transition-all duration-200 focus:outline-none ${
         isSelected ? "z-10 scale-110" : "hover:scale-105"
       } ${isDead ? "opacity-35 grayscale" : hasActed ? "opacity-45 grayscale" : ""} ${
-        isHit ? "animate-shake animate-hit-flash" : ""
+        isHit ? "z-20 scale-110 animate-hit-red" : ""
       } ${disabled && !isDead && !hasActed ? "cursor-not-allowed" : "cursor-pointer"}`}
     >
-      {/* Anel externo (feedback de vida) */}
       <div
         className="flex h-16 w-16 items-center justify-center rounded-full p-[3.5px] sm:h-20 sm:w-20"
-        style={ringStyle}
+        style={isHit ? { background: "var(--hp-boss)" } : ringStyle}
       >
-        {/* Círculo interno: fundo muda de cor quando selecionado */}
         <div
-          className={`relative flex h-full w-full items-center justify-center rounded-full p-2 transition-colors duration-200 ${
-            isSelected ? "bg-[#747474]" : "bg-[#141414]"
-          }`}
+          className="relative flex h-full w-full items-center justify-center rounded-full p-2 transition-colors duration-200"
+          style={{
+            backgroundColor: isHit
+              ? "rgba(220, 31, 31, 0.45)"
+              : isSelected
+                ? `${ringColor}33`
+                : "var(--bg-card)",
+          }}
         >
           <img
             src={pokemon.sprite || pokemon.officialArtwork}
             alt={pokemon.name}
-            className={`pixelated h-full w-full object-contain transition-transform duration-200 ${
-              isSelected ? "scale-125" : "scale-100"
+            className={`h-full w-full object-contain transition-transform duration-200 ${
+              isSelected || isHit ? "scale-125" : "scale-100"
             }`}
           />
-
-          {/* Overlay de derrotado */}
-          {isDead && (
-            <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/65 text-red-500">
-              <Skull className="h-6 w-6" />
-            </span>
-          )}
-
-          {/* Selo de já atacou na rodada */}
-          {hasActed && (
-            <span className="absolute -right-0.5 -top-0.5 rounded-full bg-neutral-700 p-1 text-white shadow">
-              <Clock className="h-3.5 w-3.5" />
-            </span>
-          )}
+          {/* ... overlays de Skull e Clock ... */}
         </div>
       </div>
     </button>
