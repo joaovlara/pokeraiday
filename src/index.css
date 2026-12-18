@@ -1,182 +1,121 @@
 @import "tailwindcss";
 
-:root {
+@theme {
   /* Paleta Sólida Moderna */
-  --bg-page: #0d0d0d;
-  --bg-card: #141414;
-  --bg-card-hover: #1e1e1e;
-  --bg-footer: rgba(13, 13, 13, 0.95);
-  --border-subtle: #2b2b2b;
+  --color-bg-page: #0d0d0d;
+  --color-bg-card: #141414;
+  --color-bg-card-hover: #1e1e1e;
+  --color-bg-footer: rgba(13, 13, 13, 0.95);
+  --color-border-subtle: #2b2b2b;
 
-  --text-primary: #f5f5f5;
-  --text-secondary: #a3a3a3;
-  --text-muted: #737373;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #737373;
 
-  --btn-danger: #8b1d1d;
-  --btn-danger-hover: #a52424;
-  --btn-neutral: #3a3a3a;
-  --btn-neutral-hover: #4a4a4a;
+  --color-btn-danger: #8b1d1d;
+  --color-btn-danger-hover: #a52424;
+  --color-btn-neutral: #3a3a3a;
+  --color-btn-neutral-hover: #4a4a4a;
 
-  --hp-boss: #dc1f1f;
-  --hp-player: #18b848;
-  --hp-warn: #eab308;
+  --color-hp-boss: #dc1f1f;
+  --color-hp-player: #18b848;
+  --color-hp-warn: #eab308;
 
   /* Status / Badges */
-  --badge-danger-bg: rgba(220, 31, 31, 0.18);
-  --badge-danger-text: #ff6b6b;
-  --badge-success-bg: rgba(24, 184, 72, 0.18);
-  --badge-success-text: #4ade80;
+  --color-badge-danger-bg: rgba(220, 31, 31, 0.18);
+  --color-badge-danger-text: #ff6b6b;
+  --color-badge-success-bg: rgba(24, 184, 72, 0.18);
+  --color-badge-success-text: #4ade80;
 
   /* Fontes */
   --font-display: "Rubik", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+
+  /* Animações */
+  --animate-shake: shake 0.35s ease-in-out;
+  --animate-hit-flash: hit-flash 0.3s ease-in-out;
+  --animate-hit-red: shake 0.4s ease-in-out, hit-flash-red 0.55s ease-in-out;
 }
 
 @layer base {
   body {
-    background-color: var(--bg-page);
-    color: var(--text-primary);
-    font-family: var(--font-body);
+    @apply bg-bg-page text-text-primary font-body antialiased;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-.font-display {
-  font-family: var(--font-display);
+@layer components {
+  /* ===== Layout Base das Páginas ===== */
+  .page-shell {
+    @apply mx-auto flex min-h-screen w-full flex-col;
+  }
+
+  .page-footer-bar {
+    @apply fixed inset-x-0 bottom-0 border-t border-border-subtle bg-bg-footer backdrop-blur-sm;
+  }
+
+  /* ===== Cards ===== */
+  .solid-card {
+    @apply rounded-xl border border-border-subtle bg-bg-card;
+  }
+
+  /* ===== Botões ===== */
+  .solid-btn {
+    @apply cursor-pointer rounded-[0.875rem] font-body font-bold transition duration-150 ease-in-out active:not-disabled:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  .solid-btn-danger {
+    @apply bg-btn-danger text-white hover:not-disabled:bg-btn-danger-hover;
+  }
+
+  .solid-btn-neutral {
+    @apply bg-btn-neutral text-white hover:not-disabled:bg-btn-neutral-hover;
+  }
+
+  /* Botão de golpe na batalha */
+  .move-btn {
+    @apply cursor-pointer rounded-xl border border-border-subtle bg-bg-card transition duration-150 ease-in-out hover:not-disabled:bg-bg-card-hover active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  /* ===== Badges / Selos ===== */
+  .section-badge {
+    @apply inline-block rounded-full border border-border-subtle bg-bg-card font-bold uppercase tracking-widest text-hp-boss;
+  }
+
+  .turn-badge {
+    @apply rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider;
+  }
+
+  .turn-badge-boss {
+    @apply bg-badge-danger-bg text-badge-danger-text;
+  }
+
+  .turn-badge-player {
+    @apply bg-badge-success-bg text-badge-success-text;
+  }
+
+  /* ===== Resultado ===== */
+  .result-icon-victory {
+    @apply bg-badge-success-bg text-hp-player;
+  }
+
+  .result-icon-defeat {
+    @apply bg-badge-danger-bg text-hp-boss;
+  }
+
+  .text-accent-boss {
+    @apply text-hp-boss;
+  }
 }
 
-/* ===== Layout Base das Páginas ===== */
-.page-shell {
-  width: 100%;
-  min-height: 100vh;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
 }
 
-.page-footer-bar {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  border-top: 1px solid var(--border-subtle);
-  background-color: var(--bg-footer);
-  backdrop-filter: blur(8px);
-}
-
-/* ===== Cards e Botões ===== */
-.solid-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-}
-
-.solid-btn {
-  font-family: var(--font-body);
-  font-weight: 700;
-  border-radius: 0.875rem;
-  transition:
-    background-color 0.15s ease,
-    transform 0.1s ease;
-  cursor: pointer;
-}
-
-.solid-btn:active:not(:disabled) {
-  transform: scale(0.97);
-}
-
-.solid-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.solid-btn-danger {
-  background-color: var(--btn-danger);
-  color: #ffffff;
-}
-
-.solid-btn-danger:hover:not(:disabled) {
-  background-color: var(--btn-danger-hover);
-}
-
-.solid-btn-neutral {
-  background-color: var(--btn-neutral);
-  color: #ffffff;
-}
-
-.solid-btn-neutral:hover:not(:disabled) {
-  background-color: var(--btn-neutral-hover);
-}
-
-/* Botão de golpe na batalha */
-.move-btn {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
-  transition:
-    background-color 0.15s ease,
-    transform 0.1s ease;
-  cursor: pointer;
-}
-
-.move-btn:hover:not(:disabled) {
-  background-color: var(--bg-card-hover);
-}
-
-.move-btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
-
-.move-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* ===== Badges / Selos ===== */
-.section-badge {
-  display: inline-block;
-  border-radius: 9999px;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-card);
-  color: var(--hp-boss);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.turn-badge {
-  border-radius: 9999px;
-  padding: 0.25rem 0.875rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.turn-badge-boss {
-  background-color: var(--badge-danger-bg);
-  color: var(--badge-danger-text);
-}
-
-.turn-badge-player {
-  background-color: var(--badge-success-bg);
-  color: var(--badge-success-text);
-}
-
-.result-icon-victory {
-  background-color: var(--badge-success-bg);
-  color: var(--hp-player);
-}
-
-.result-icon-defeat {
-  background-color: var(--badge-danger-bg);
-  color: var(--hp-boss);
-}
-
-.text-accent-boss {
-  color: var(--hp-boss);
-}
-
-/* ===== Animações de combate ===== */
+/* ===== Keyframes de combate ===== */
 @keyframes shake {
   0%,
   100% {
@@ -206,37 +145,17 @@
   }
 }
 
-.animate-shake {
-  animation: shake 0.35s ease-in-out;
-}
-
-.animate-hit-flash {
-  animation: hit-flash 0.3s ease-in-out;
-}
-
-.pixelated {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-/* Flash vermelho quando o Pokémon toma dano do Boss */
 @keyframes hit-flash-red {
   0%,
   100% {
-    background-color: var(--bg-card);
-    border-color: var(--border-subtle);
+    background-color: var(--color-bg-card);
+    border-color: var(--color-border-subtle);
     box-shadow: 0 0 0 0 rgba(220, 31, 31, 0);
   }
   25%,
   65% {
     background-color: rgba(220, 31, 31, 0.28);
-    border-color: var(--hp-boss);
+    border-color: var(--color-hp-boss);
     box-shadow: 0 0 22px rgba(220, 31, 31, 0.55);
   }
-}
-
-.animate-hit-red {
-  animation:
-    shake 0.4s ease-in-out,
-    hit-flash-red 0.55s ease-in-out;
 }
