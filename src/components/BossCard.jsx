@@ -20,15 +20,15 @@ export function BossCard({
         {/* Topo: Nome + Nível + Etiqueta */}
         <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#dc1f1f]">
+            <span className="text-xs font-bold uppercase tracking-widest text-accent-boss">
               Raid Boss
             </span>
-            <h2 className="font-display text-3xl font-black uppercase leading-tight tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-2xl font-black uppercase leading-tight tracking-tight text-text-primary sm:text-3xl lg:text-4xl">
               {boss.name.replace(/-/g, " ")}
             </h2>
           </div>
 
-          <span className="shrink-0 rounded-lg bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 sm:text-sm">
+          <span className="shrink-0 rounded-lg bg-bg-card-hover px-2.5 py-1 text-xs font-bold text-text-secondary sm:px-3 sm:py-1.5 sm:text-sm">
             Nível {boss.level}
           </span>
         </div>
@@ -64,26 +64,28 @@ export function BossCard({
 
   return (
     <section
-      className={`solid-card flex w-full flex-col items-center p-5 text-center ${
+      className={`solid-card flex w-full flex-col items-center p-5 text-center sm:p-6 ${
         isHit ? "animate-shake animate-hit-flash" : ""
       } ${className}`}
     >
       <div className="flex w-full items-center justify-between text-xs font-medium">
-        <span className="font-bold uppercase tracking-wider text-[#dc1f1f]">
+        <span className="font-bold uppercase tracking-wider text-accent-boss">
           Raid Boss
         </span>
-        <span className="rounded-md bg-neutral-800 px-2.5 py-1 font-semibold text-neutral-200">
+        <span className="rounded-md bg-bg-card-hover px-2.5 py-1 font-semibold text-text-secondary">
           Nível {boss.level}
         </span>
       </div>
 
-      <h2 className="font-display mt-3 text-2xl font-black uppercase tracking-tight text-white">
+      <h2 className="font-display mt-3 text-2xl font-black uppercase tracking-tight text-text-primary sm:text-3xl">
         {boss.name.replace(/-/g, " ")}
       </h2>
 
       <div
         className={`my-4 flex items-center justify-center ${
-          isDraft ? "h-36 w-36 sm:h-40 sm:w-40" : "h-44 w-44"
+          isDraft
+            ? "h-36 w-36 sm:h-44 sm:w-44 lg:h-52 lg:w-52"
+            : "h-44 w-44 sm:h-52 sm:w-52 lg:h-60 lg:w-60"
         }`}
       >
         <img
@@ -99,28 +101,28 @@ export function BossCard({
         ))}
       </div>
 
-      <div className="mt-5 grid w-full grid-cols-3 gap-2 border-t border-[#2b2b2b] pt-4 text-center">
+      <div className="mt-5 grid w-full grid-cols-3 gap-2 border-t border-border-subtle pt-4 text-center">
         <div>
-          <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
+          <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
             HP
           </span>
-          <span className="text-sm font-bold tabular-nums text-white">
+          <span className="text-sm font-bold tabular-nums text-text-primary sm:text-base">
             {boss.maxHp}
           </span>
         </div>
         <div>
-          <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
+          <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
             Ataque
           </span>
-          <span className="text-sm font-bold tabular-nums text-white">
+          <span className="text-sm font-bold tabular-nums text-text-primary sm:text-base">
             {boss.attack}
           </span>
         </div>
         <div>
-          <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
+          <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
             Defesa
           </span>
-          <span className="text-sm font-bold tabular-nums text-white">
+          <span className="text-sm font-bold tabular-nums text-text-primary sm:text-base">
             {boss.defense}
           </span>
         </div>

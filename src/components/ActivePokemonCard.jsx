@@ -5,9 +5,9 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
   return (
     <div className={`solid-card p-6 sm:p-7 ${isHit ? "animate-hit-red" : ""}`}>
       {pokemon ? (
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4 sm:gap-6">
           {/* Caixa do Sprite em destaque */}
-          <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-[#2b2b2b] bg-neutral-900 p-2 sm:h-36 sm:w-36">
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-bg-card-hover p-2 sm:h-28 sm:w-28 lg:h-32 lg:w-32">
             <img
               src={pokemon.sprite || pokemon.officialArtwork}
               alt={pokemon.name}
@@ -17,18 +17,18 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
 
           {/* Info: Nome, Tipos, Nível e HP */}
           <div className="min-w-0 flex-1">
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 truncate">
-                <h3 className="font-display truncate text-2xl font-black capitalize text-white sm:text-3xl">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <h3 className="font-display truncate text-xl font-black capitalize text-text-primary sm:text-2xl lg:text-3xl">
                   {pokemon.name.replace(/-/g, " ")}
                 </h3>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center gap-1.5">
                   {pokemon.types.map((type) => (
-                    <TypeIcon key={type} type={type} size="lg" />
+                    <TypeIcon key={type} type={type} size="md" />
                   ))}
                 </div>
               </div>
-              <span className="shrink-0 rounded-lg bg-neutral-800 px-3 py-1.5 text-sm font-bold text-neutral-200">
+              <span className="shrink-0 rounded-lg bg-bg-card-hover px-2.5 py-1 text-xs font-bold text-text-secondary sm:px-3 sm:py-1.5 sm:text-sm">
                 Nv. {pokemon.level}
               </span>
             </div>
@@ -41,7 +41,7 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
           </div>
         </div>
       ) : (
-        <p className="py-10 text-center text-sm text-neutral-400">
+        <p className="py-8 text-center text-sm text-text-secondary">
           Aguardando contra-ataque do Boss...
         </p>
       )}

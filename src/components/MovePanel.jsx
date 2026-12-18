@@ -10,22 +10,22 @@ export function MovePanel({
 }) {
   if (!pokemon) {
     return (
-      <div className="flex min-h-32 items-center justify-center rounded-xl border border-dashed border-slate-700 bg-slate-800/40 p-4 text-center text-sm text-slate-400">
+      <div className="flex min-h-32 items-center justify-center rounded-xl border border-dashed border-border-subtle bg-bg-card/60 p-4 text-center text-sm text-text-secondary">
         Aguardando ação do Boss...
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-slate-700 bg-slate-800/90 p-3 md:p-4">
+    <div className="solid-card p-3 sm:p-4">
       <div className="mb-2.5 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-400">
+        <span className="text-xs font-medium text-text-secondary">
           Ataques de{" "}
-          <strong className="capitalize text-yellow-400">
+          <strong className="capitalize text-text-primary">
             {pokemon.name.replace(/-/g, " ")}
           </strong>
         </span>
-        <span className="text-[11px] font-mono text-slate-400">
+        <span className="font-mono text-[11px] text-text-muted">
           Nv.{pokemon.level}
         </span>
       </div>
@@ -43,10 +43,10 @@ export function MovePanel({
               type="button"
               disabled={disabled}
               onClick={() => onSelectMove(pokemon.uid, move)}
-              className="flex min-h-14 flex-col justify-between rounded-lg border border-slate-600/80 bg-slate-900/80 p-2.5 text-left transition-all hover:border-yellow-400/70 hover:bg-slate-700/80 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="move-btn flex min-h-14 flex-col justify-between p-2.5 text-left"
             >
               <div className="flex items-start justify-between gap-1">
-                <span className="text-xs font-bold capitalize leading-tight text-slate-100 md:text-sm">
+                <span className="text-xs font-bold capitalize leading-tight text-text-primary sm:text-sm">
                   {move.name.replace(/-/g, " ")}
                 </span>
                 {move.damageClass === "special" ? (
@@ -59,7 +59,7 @@ export function MovePanel({
               <div className="mt-2 flex items-center justify-between gap-1">
                 <TypeBadge type={move.type} size="xs" />
 
-                <div className="flex items-center gap-1.5 text-[10px] font-mono tabular-nums text-slate-300">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] tabular-nums text-text-secondary">
                   {isSuperEffective && (
                     <span className="font-bold text-emerald-400">
                       {multiplier}x
@@ -71,7 +71,7 @@ export function MovePanel({
                     </span>
                   )}
                   {isImmune && (
-                    <span className="font-bold text-rose-400">0x</span>
+                    <span className="font-bold text-red-400">0x</span>
                   )}
                   <span>PWR {move.power}</span>
                 </div>

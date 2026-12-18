@@ -17,13 +17,13 @@ export function TeamMemberCircle({
 
   // Cor do anel de vida
   let ringColor = "#18b848"; // verde (> 50%)
-  if (isDead)
-    ringColor = "#dc1f1f"; // vermelho (morto)
-  else if (hpPercent <= 25)
-    ringColor = "#dc1f1f"; // vermelho crítico
-  else if (hpPercent <= 50) ringColor = "#eab308"; // amarelo atenção
+  if (isDead || hpPercent <= 25) {
+    ringColor = "#dc1f1f"; // vermelho (morto ou crítico)
+  } else if (hpPercent <= 50) {
+    ringColor = "#eab308"; // amarelo (atenção)
+  }
 
-  // Fundo conic-gradient que forma o anel de vida na borda
+  // Anel externo com o progresso de vida
   const ringStyle = {
     background: isDead
       ? "#2b2b2b"
@@ -43,8 +43,8 @@ export function TeamMemberCircle({
       } ${disabled && !isDead && !hasActed ? "cursor-not-allowed" : "cursor-pointer"}`}
     >
       <div
-        className="flex h-16 w-16 items-center justify-center rounded-full p-[3.5px] sm:h-20 sm:w-20"
-        style={isHit ? { background: "var(--hp-boss)" } : ringStyle}
+        className="flex h-16 w-16 items-center justify-center rounded-full p-[3.5px] sm:h-20 sm:w-20 lg:h-24 lg:w-24 lg:p-[4.5px]"
+        style={isHit ? { background: "#dc1f1f" } : ringStyle}
       >
         <div
           className="relative flex h-full w-full items-center justify-center rounded-full p-2 transition-colors duration-200"
@@ -52,18 +52,29 @@ export function TeamMemberCircle({
             backgroundColor: isHit
               ? "rgba(220, 31, 31, 0.45)"
               : isSelected
-                ? `${ringColor}33`
-                : "var(--bg-card)",
+                ? "rgba(59, 130, 246, 0.35)" // fundo azul quando selecionado
+                : "#141414",
           }}
         >
           <img
             src={pokemon.sprite || pokemon.officialArtwork}
             alt={pokemon.name}
-            className={`h-full w-full object-contain transition-transform duration-200 ${
+            className={`pixelated h-full w-full object-contain transition-transform duration-200 ${
               isSelected || isHit ? "scale-125" : "scale-100"
             }`}
           />
-          {/* ... overlays de Skull e Clock ... */}
+
+          {isDead && (
+            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50">
+              <Skull className="h-5 w-5 text-red-500" />
+            </div>
+          )}
+
+          {hasActed && (
+            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40">
+              <Clock className="h-5 w-5 text-neutral-300" />
+            </div>
+          )}
         </div>
       </div>
     </button>

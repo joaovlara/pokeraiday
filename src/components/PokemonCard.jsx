@@ -12,21 +12,21 @@ export function PokemonCard({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className={`solid-card relative flex flex-col items-center p-3 text-center transition ${
+      className={`solid-card relative flex h-full flex-col items-center justify-between p-3 text-center transition sm:p-4 ${
         isSelected
-          ? "border-[#18b848] bg-[#1a241d] ring-2 ring-[#18b848]/40"
-          : "hover:bg-[#1e1e1e]"
+          ? "border-emerald-500 bg-emerald-950/40 ring-2 ring-emerald-500/40"
+          : "hover:bg-bg-card-hover"
       } ${disabled && !isSelected ? "cursor-not-allowed opacity-40" : "cursor-pointer"}`}
     >
       {/* Badge de selecionado */}
       {isSelected && (
-        <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#18b848] text-black">
+        <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-black">
           <Check className="h-3.5 w-3.5 stroke-[3]" />
         </span>
       )}
 
       {/* Nível */}
-      <span className="self-start rounded bg-neutral-800 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-300">
+      <span className="self-start rounded bg-bg-card-hover px-1.5 py-0.5 text-[10px] font-semibold text-text-secondary sm:px-2 sm:text-xs">
         Nv. {pokemon.level}
       </span>
 
@@ -39,16 +39,18 @@ export function PokemonCard({
         />
       </div>
 
-      {/* Nome */}
-      <h3 className="font-display w-full truncate text-sm font-bold capitalize text-white">
-        {pokemon.name.replace(/-/g, " ")}
-      </h3>
+      <div className="w-full">
+        {/* Nome */}
+        <h3 className="font-display w-full truncate text-sm font-bold capitalize text-text-primary sm:text-base">
+          {pokemon.name.replace(/-/g, " ")}
+        </h3>
 
-      {/* Ícones de tipo sem fundo colorido */}
-      <div className="mt-2 flex items-center justify-center gap-1.5">
-        {pokemon.types.map((type) => (
-          <TypeIcon key={type} type={type} size="sm" />
-        ))}
+        {/* Ícones de tipo */}
+        <div className="mt-2 flex items-center justify-center gap-1.5">
+          {pokemon.types.map((type) => (
+            <TypeIcon key={type} type={type} size="sm" />
+          ))}
+        </div>
       </div>
     </button>
   );
