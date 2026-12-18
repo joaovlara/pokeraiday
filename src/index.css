@@ -159,3 +159,17 @@
     box-shadow: 0 0 22px rgba(220, 31, 31, 0.55);
   }
 }
+
+@keyframes boss-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-boss-float {
+  animation: boss-float 3.5s ease-in-out infinite;
+}

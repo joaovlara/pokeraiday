@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Swords, HelpCircle } from "lucide-react";
-import { BossCard } from "../components/BossCard";
+import { GameHeader } from "../components/GameHeader";
+import { BossHomeCard } from "../components/BossHomeCard";
 import { RulesModal } from "../components/RulesModal";
 import { Button } from "../components/Button";
 
@@ -8,39 +9,35 @@ export function HomeScreen({ boss, onChallenge }) {
   const [showRules, setShowRules] = useState(false);
 
   return (
-    <div className="page-shell max-w-md items-center justify-center px-5 py-8 text-center sm:max-w-lg sm:py-10 lg:max-w-xl lg:py-12">
-      <header className="mb-6 sm:mb-8">
-        <span className="section-badge px-3.5 py-1 text-[11px] sm:text-xs">
-          Desafio do Dia
-        </span>
-        <h1 className="font-display mt-3 text-4xl font-black uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Pokémon <span className="text-accent-boss">Raid</span>
-        </h1>
-      </header>
+    <div className="page-shell min-h-dvh w-full max-w-md flex-col px-5 py-6 text-center sm:max-w-lg sm:py-8 lg:max-w-2xl lg:py-8">
+      <GameHeader />
 
-      <div className="w-full lg:scale-105 lg:transition-transform">
-        <BossCard boss={boss} variant="home" />
-      </div>
+      {/* Conteúdo principal centralizado no espaço restante */}
+      <main className="flex w-full flex-1 flex-col items-center justify-center">
+        <div className="w-full lg:scale-105 lg:transition-transform">
+          <BossHomeCard boss={boss} />
+        </div>
 
-      <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
-        <Button
-          icon={Swords}
-          OnClick={onChallenge}
-          Class="solid-btn-danger w-full py-3.5 text-sm tracking-wide sm:py-4 sm:text-base"
-          Text="DESAFIAR"
-        />
+        <div className="mt-6 flex w-full max-w-md flex-col gap-3 sm:mt-8 sm:max-w-lg sm:flex-row sm:gap-4">
+          <Button
+            icon={Swords}
+            OnClick={onChallenge}
+            Class="solid-btn-danger w-full py-3.5 text-sm tracking-wide sm:py-4 sm:text-base"
+            Text="DESAFIAR"
+          />
 
-        <Button
-          icon={HelpCircle}
-          OnClick={() => setShowRules(true)}
-          Class="solid-btn-neutral w-full py-3 text-sm sm:py-4 sm:text-base"
-          Text="Como Jogar?"
-        />
-      </div>
+          <Button
+            icon={HelpCircle}
+            OnClick={() => setShowRules(true)}
+            Class="solid-btn-neutral w-full py-3 text-sm sm:py-4 sm:text-base"
+            Text="Como Jogar?"
+          />
+        </div>
 
-      <p className="mt-6 text-xs text-text-muted sm:mt-8 sm:text-sm">
-        Dica: Escolha bem seus Pokémon, cada rodada conta!
-      </p>
+        <p className="mt-6 text-xs text-text-muted sm:mt-8 sm:text-sm">
+          Dica: Escolha bem seus Pokémon, cada rodada conta!
+        </p>
+      </main>
 
       <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} />
     </div>
