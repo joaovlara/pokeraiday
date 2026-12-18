@@ -1,4 +1,4 @@
-import { RefreshCw, Swords } from "lucide-react";
+import { Swords } from "lucide-react";
 import { BossCard } from "../components/BossCard";
 import { PokemonCard } from "../components/PokemonCard";
 import { GAME_CONFIG } from "../utils/constants";
@@ -10,39 +10,30 @@ export function DraftScreen({
   canConfirmTeam,
   onToggleSelection,
   onConfirmTeam,
-  onReroll,
 }) {
   return (
-    <div className="page-shell max-w-5xl px-4 pb-24 pt-6">
-      <header className="mb-6 flex items-center justify-between gap-3">
-        <div>
-          <span className="section-badge px-2.5 py-0.5 text-[10px]">
-            Preparação
-          </span>
-          <h1 className="font-display mt-1.5 text-xl font-black uppercase tracking-tight text-white sm:text-2xl">
-            Monte sua Equipe
-          </h1>
-          <p className="mt-0.5 text-xs text-neutral-400 sm:text-sm">
-            Escolha {GAME_CONFIG.TEAM_SIZE} dos {GAME_CONFIG.POOL_SIZE} Pokémon para enfrentar o Boss
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={onReroll}
-          className="solid-btn solid-btn-neutral flex items-center gap-2 px-3.5 py-2.5 text-xs"
-        >
-          <RefreshCw className="h-4 w-4" />
-          <span className="hidden sm:inline">Sortear de novo</span>
-        </button>
+    <div className="page-shell max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:max-w-7xl lg:justify-center lg:px-8 lg:pb-28 lg:pt-8">
+      <header className="mb-6 lg:mb-8">
+        <span className="section-badge px-2.5 py-0.5 text-[10px] lg:px-3.5 lg:py-1 lg:text-xs">
+          Preparação
+        </span>
+        <h1 className="font-display mt-1.5 text-xl font-black uppercase tracking-tight text-white sm:text-2xl lg:mt-2 lg:text-4xl">
+          Monte sua Equipe
+        </h1>
+        <p className="mt-0.5 text-xs text-text-secondary sm:text-sm lg:mt-1 lg:text-base">
+          Escolha {GAME_CONFIG.TEAM_SIZE} dos {GAME_CONFIG.POOL_SIZE} Pokémon
+          para enfrentar o Boss
+        </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <aside className="lg:sticky lg:top-6 lg:col-span-4 lg:self-start">
-          <BossCard boss={boss} variant="draft" />
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+        <aside className="lg:col-span-4 lg:flex lg:flex-col">
+          <div className="lg:flex-1 [&>*]:lg:h-full">
+            <BossCard boss={boss} variant="draft" />
+          </div>
         </aside>
 
-        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-8">
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:col-span-8 lg:min-h-[540px] lg:grid-rows-2 lg:gap-5">
           {pool.map((pokemon) => {
             const isSelected = selectedUids.includes(pokemon.uid);
             const isLimitReached =
@@ -61,11 +52,11 @@ export function DraftScreen({
         </section>
       </div>
 
-      <footer className="page-footer-bar px-4 py-3.5">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-          <div className="text-xs font-medium text-neutral-300 sm:text-sm">
+      <footer className="page-footer-bar px-4 py-3.5 sm:px-6 lg:px-8 lg:py-4">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 lg:max-w-7xl">
+          <div className="text-xs font-medium text-text-secondary sm:text-sm lg:text-base">
             Selecionados:{" "}
-            <strong className="text-white">
+            <strong className="font-bold text-text-primary tabular-nums">
               {selectedUids.length}/{GAME_CONFIG.TEAM_SIZE}
             </strong>
           </div>
@@ -74,9 +65,9 @@ export function DraftScreen({
             type="button"
             disabled={!canConfirmTeam}
             onClick={onConfirmTeam}
-            className="solid-btn solid-btn-danger flex items-center gap-2 px-6 py-3 text-sm"
+            className="solid-btn solid-btn-danger flex items-center gap-2 px-6 py-3 text-sm lg:px-8 lg:py-3.5 lg:text-base"
           >
-            <Swords className="h-4 w-4" />
+            <Swords className="h-4 w-4 lg:h-5 lg:w-5" />
             INICIAR BATALHA
           </button>
         </div>
