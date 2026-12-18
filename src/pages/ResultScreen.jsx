@@ -1,5 +1,6 @@
 import { Trophy, Skull, RotateCcw } from "lucide-react";
 import { Button } from "../components/Button";
+import { PokemonSprite } from "../components/PokemonSprite";
 
 export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
   const isVictory = phase === "victory";
@@ -32,10 +33,10 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
 
         {/* Sprite 3D do Boss (sem pixelated) */}
         <div className="my-5 flex h-36 w-36 items-center justify-center sm:my-7 sm:h-44 sm:w-44 lg:my-8 lg:h-52 lg:w-52">
-          <img
-            src={boss.sprite || boss.officialArtwork}
-            alt={boss.name}
-            className={`max-h-full max-w-full object-contain ${
+          <PokemonSprite
+            pokemon={boss}
+            pixelated={false}
+            className={`max-h-full max-w-full ${
               isVictory ? "opacity-40 grayscale" : ""
             }`}
           />

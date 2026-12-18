@@ -1,5 +1,6 @@
 import { TypeIcon } from "./TypeIcon";
 import { HealthBar } from "./HealthBar";
+import { PokemonSprite } from "./PokemonSprite";
 
 export function BossCard({
   boss,
@@ -35,10 +36,9 @@ export function BossCard({
 
         {/* Sprite em GIF animado BEM maior */}
         <div className="my-4 flex h-48 w-full items-center justify-center sm:h-60">
-          <img
-            src={boss.sprite || boss.officialArtwork}
-            alt={boss.name}
-            className="pixelated h-full w-auto scale-110 object-contain"
+          <PokemonSprite
+            pokemon={boss}
+            className="h-full w-auto scale-110"
           />
         </div>
 
@@ -88,11 +88,7 @@ export function BossCard({
             : "h-44 w-44 sm:h-52 sm:w-52 lg:h-60 lg:w-60"
         }`}
       >
-        <img
-          src={boss.sprite || boss.officialArtwork}
-          alt={boss.name}
-          className="pixelated h-full w-full object-contain"
-        />
+        <PokemonSprite pokemon={boss} className="h-full w-full" />
       </div>
 
       <div className="flex items-center justify-center gap-5">

@@ -1,5 +1,6 @@
 import { HealthBar } from "./HealthBar";
 import { TypeIcon } from "./TypeIcon";
+import { PokemonSprite } from "./PokemonSprite";
 
 export function ActivePokemonCard({ pokemon, isHit = false }) {
   return (
@@ -8,10 +9,9 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
         <div className="flex items-center gap-4 sm:gap-6">
           {/* Caixa do Sprite em destaque */}
           <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-bg-card-hover p-2 sm:h-28 sm:w-28 lg:h-32 lg:w-32">
-            <img
-              src={pokemon.sprite || pokemon.officialArtwork}
-              alt={pokemon.name}
-              className="pixelated h-full w-full scale-125 object-contain"
+            <PokemonSprite
+              pokemon={pokemon}
+              className="h-full w-full scale-125"
             />
           </div>
 

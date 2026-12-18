@@ -1,4 +1,5 @@
 import { Skull, Clock } from "lucide-react";
+import { PokemonSprite } from "./PokemonSprite";
 
 export function TeamMemberCircle({
   pokemon,
@@ -56,10 +57,9 @@ export function TeamMemberCircle({
                 : "#141414",
           }}
         >
-          <img
-            src={pokemon.sprite || pokemon.officialArtwork}
-            alt={pokemon.name}
-            className={`pixelated h-full w-full object-contain transition-transform duration-200 ${
+          <PokemonSprite
+            pokemon={pokemon}
+            className={`h-full w-full transition-transform duration-200 ${
               isSelected || isHit ? "scale-125" : "scale-100"
             }`}
           />

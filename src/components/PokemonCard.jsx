@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { TypeIcon } from "./TypeIcon";
+import { PokemonSprite } from "./PokemonSprite";
 
 export function PokemonCard({
   pokemon,
@@ -32,11 +33,7 @@ export function PokemonCard({
 
       {/* Sprite em GIF animado */}
       <div className="my-2 flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
-        <img
-          src={pokemon.sprite || pokemon.officialArtwork}
-          alt={pokemon.name}
-          className="pixelated h-full w-full object-contain"
-        />
+        <PokemonSprite pokemon={pokemon} className="h-full w-full" />
       </div>
 
       <div className="w-full">
