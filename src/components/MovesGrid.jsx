@@ -1,6 +1,14 @@
 import { TypeIcon } from "./TypeIcon";
 
 export function MovesGrid({ moves = [], disabled = false, onAttack }) {
+  if (!Array.isArray(moves) || moves.length === 0) {
+    return (
+      <div className="rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-5 text-center text-sm text-neutral-400">
+        Nenhum golpe ofensivo disponível
+      </div>
+    );
+  }
+
   return (
     <div className="grid grid-cols-2 gap-3">
       {moves.map((move, idx) => (

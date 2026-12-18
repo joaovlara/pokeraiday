@@ -6,6 +6,14 @@ const BASE_URL = "https://pokeapi.co/api/v2";
 // Cache simples em memória para evitar requisições repetidas na mesma sessão
 const moveCache = new Map();
 
+const STRUGGLE_MOVE = {
+  name: "struggle",
+  type: "normal",
+  power: 50,
+  accuracy: 100,
+  damageClass: "physical",
+};
+
 /**
  * Embaralha um array (algoritmo Fisher-Yates).
  */
@@ -54,7 +62,7 @@ async function fetchMoveDetails(moveUrl) {
 
     const data = await res.json();
 
-    if (!data.power || data.power <= 0) {
+    if (!data.power || data.power <= 0 || data.damage_class?.name === "status") {
       moveCache.set(moveUrl, null);
       return null;
     }
@@ -98,6 +106,10 @@ async function fetchAttackMoves(rawMoves, moveCount) {
         selectedMoves.push(move);
       }
     }
+  }
+
+  if (selectedMoves.length === 0) {
+    selectedMoves.push({ ...STRUGGLE_MOVE });
   }
 
   return selectedMoves;
