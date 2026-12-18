@@ -9,52 +9,47 @@ export function RulesModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="retro-box-light w-full max-w-md p-5"
+        className="solid-card w-full max-w-md p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-4 flex items-center justify-between border-b-4 border-zinc-950 pb-3">
-          <h2 className="font-retro text-xs text-zinc-950 sm:text-sm">
-            COMO JOGAR
+        <div className="mb-4 flex items-center justify-between border-b border-neutral-800 pb-3">
+          <h2 className="font-display text-lg font-extrabold text-white">
+            Como Jogar
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="retro-btn retro-btn-danger p-1.5"
-            aria-label="Fechar"
+            className="rounded-lg p-1 text-neutral-400 hover:bg-neutral-800 hover:text-white"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        <ul className="space-y-3 text-xs leading-relaxed text-zinc-900 sm:text-sm">
+        <ul className="space-y-2.5 text-sm leading-relaxed text-neutral-300">
           <li>
-            <strong>1. Equipe:</strong> São sorteados 8 Pokémon (até Nv. 70).
-            Escolhe <strong>5</strong> para enfrentar o Boss.
+            <strong className="text-white">1. Equipe:</strong> Escolha 5 dos 8
+            Pokémon sorteados para enfrentar o Boss.
           </li>
           <li>
-            <strong>2. O Boss:</strong> Está sempre no <strong>Nv. 100</strong>{" "}
+            <strong className="text-white">2. O Boss:</strong> Sempre nível 100
             com HP multiplicado.
           </li>
           <li>
-            <strong>3. Rodadas:</strong> Cada Pokémon vivo pode atacar{" "}
-            <strong>1 vez</strong> por rodada.
+            <strong className="text-white">3. Rodadas:</strong> Cada Pokémon vivo
+            ataca 1 vez por rodada.
           </li>
           <li>
-            <strong>4. Contra-ataque:</strong> Depois de todos os teus Pokémon
-            vivos atacarem, o Boss ataca 1 alvo aleatório.
-          </li>
-          <li>
-            <strong>5. Tipos:</strong> Aproveita as vantagens de tipo (2x ou
-            4x) para vencer antes que toda a equipa caia!
+            <strong className="text-white">4. Contra-ataque:</strong> Depois que
+            todos os vivos agirem, o Boss ataca 1 alvo aleatório.
           </li>
         </ul>
 
         <button
           type="button"
           onClick={onClose}
-          className="retro-btn retro-btn-primary mt-5 w-full py-3 text-xs"
+          className="solid-btn solid-btn-danger mt-6 w-full py-3 text-sm"
         >
-          ENTENDI
+          Entendi
         </button>
       </div>
     </div>

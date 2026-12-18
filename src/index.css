@@ -1,111 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  /* Cores globais (sem gradientes, alto contraste) */
-  --bg-page: #0f172a;
-  --bg-surface: #1e293b;
-  --bg-panel: #f8fafc;
-  --ink-dark: #09090b;
-  --ink-light: #f8fafc;
+  /* Paleta Sólida Moderna */
+  --bg-page: #0d0d0d;
+  --bg-card: #141414;
+  --bg-card-hover: #1e1e1e;
+  --border-subtle: #2b2b2b;
 
-  --accent-primary: #ffcb05;
-  --accent-primary-hover: #ffd633;
-  --accent-boss: #e3350d;
-  --accent-ready: #22c55e;
-  --accent-warn: #f59e0b;
-  --accent-dead: #dc2626;
-  --accent-acted: #64748b;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a3a3a3;
 
-  --border-color: #09090b;
-  --shadow-hard: 4px 4px 0px #09090b;
-  --shadow-hard-sm: 2px 2px 0px #09090b;
+  --btn-danger: #8b1d1d;
+  --btn-danger-hover: #a52424;
+  --btn-neutral: #3a3a3a;
+  --btn-neutral-hover: #4a4a4a;
+
+  --hp-boss: #dc1f1f;
+  --hp-player: #18b848;
+  --hp-warn: #eab308;
 
   /* Fontes */
-  --font-retro: "Press Start 2P", monospace;
-  --font-body: "Space Mono", monospace;
+  --font-display: "Rubik", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 }
 
 @layer base {
   body {
     background-color: var(--bg-page);
-    color: var(--ink-light);
+    color: var(--text-primary);
     font-family: var(--font-body);
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Classes utilitárias retrô */
-.font-retro {
-  font-family: var(--font-retro);
+.font-display {
+  font-family: var(--font-display);
 }
 
-.retro-box {
-  background-color: var(--bg-surface);
-  border: 3px solid var(--border-color);
-  box-shadow: var(--shadow-hard);
+.solid-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
 }
 
-.retro-box-light {
-  background-color: var(--bg-panel);
-  color: var(--ink-dark);
-  border: 3px solid var(--border-color);
-  box-shadow: var(--shadow-hard);
-}
-
-.retro-box-boss {
-  background-color: #1f1215;
-  border: 4px solid var(--accent-boss);
-  box-shadow: var(--shadow-hard);
-}
-
-.retro-btn {
-  font-family: var(--font-retro);
-  border: 3px solid var(--border-color);
-  box-shadow: var(--shadow-hard);
-  transition: transform 0.08s ease, box-shadow 0.08s ease;
+.solid-btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  border-radius: 0.875rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
   cursor: pointer;
 }
 
-.retro-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #09090b;
+.solid-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-.retro-btn:active:not(:disabled) {
-  transform: translate(3px, 3px);
-  box-shadow: 1px 1px 0px #09090b;
-}
-
-.retro-btn:disabled {
-  background-color: #475569;
-  color: #94a3b8;
+.solid-btn:disabled {
+  opacity: 0.45;
   cursor: not-allowed;
-  box-shadow: var(--shadow-hard-sm);
 }
 
-.retro-btn-primary {
-  background-color: var(--accent-primary);
-  color: var(--ink-dark);
+.solid-btn-danger {
+  background-color: var(--btn-danger);
+  color: #ffffff;
 }
 
-.retro-btn-secondary {
-  background-color: var(--bg-panel);
-  color: var(--ink-dark);
+.solid-btn-danger:hover:not(:disabled) {
+  background-color: var(--btn-danger-hover);
 }
 
-.retro-btn-danger {
-  background-color: var(--accent-boss);
-  color: var(--ink-light);
+.solid-btn-neutral {
+  background-color: var(--btn-neutral);
+  color: #ffffff;
 }
 
-.retro-badge {
-  font-family: var(--font-retro);
-  border: 2px solid var(--border-color);
-  box-shadow: var(--shadow-hard-sm);
-}
-
-.pixelated {
-  image-rendering: pixelated;
+.solid-btn-neutral:hover:not(:disabled) {
+  background-color: var(--btn-neutral-hover);
 }
 
 /* Animações de combate */
@@ -119,7 +89,7 @@
 
 @keyframes hit-flash {
   0%, 100% { filter: brightness(1); }
-  50% { filter: brightness(2.5); }
+  50% { filter: brightness(2.2); }
 }
 
 .animate-shake {
@@ -128,4 +98,9 @@
 
 .animate-hit-flash {
   animation: hit-flash 0.3s ease-in-out;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }

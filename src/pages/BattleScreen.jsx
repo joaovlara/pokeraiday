@@ -1,7 +1,7 @@
-import { ShieldAlert, Sparkles, Skull, Clock } from "lucide-react";
+import { Skull, Clock } from "lucide-react";
+import { BossCard } from "../components/BossCard";
 import { HealthBar } from "../components/HealthBar";
-import { TypeBadge } from "../components/TypeBadge";
-import { MovePanel } from "../components/MovePanel";
+import { TypeIcon } from "../components/TypeIcon";
 import { BattleLog } from "../components/BattleLog";
 
 export function BattleScreen({
@@ -20,154 +20,154 @@ export function BattleScreen({
   const isBossTurn = turn === "boss";
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-5xl flex-col gap-4 px-3 py-4 md:px-6">
-      {/* Cabeçalho da rodada */}
-      <header className="flex items-center justify-between">
-        <span className="retro-badge bg-slate-800 px-2.5 py-1 text-[10px] text-white">
-          RODADA {round}
+    <div className="mx-auto flex min-h-screen max-w-2xl flex-col gap-3 px-3 py-3 sm:px-4">
+      {/* Barra superior: Rodada + Turno */}
+      <header className="flex items-center justify-between px-1">
+        <span className="text-xs font-semibold text-neutral-400">
+          Rodada <strong className="text-white">{round}</strong>
         </span>
 
         <span
-          className={`retro-badge flex items-center gap-1.5 px-2.5 py-1 text-[10px] ${
+          className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
             isBossTurn
-              ? "bg-[#e3350d] text-white"
-              : "bg-[#22c55e] text-zinc-950"
+              ? "bg-[#dc1f1f]/20 text-[#ff6b6b]"
+              : "bg-[#18b848]/20 text-[#4ade80]"
           }`}
         >
-          {isBossTurn ? (
-            <>
-              <ShieldAlert className="h-3.5 w-3.5" />
-              VEZ DO BOSS
-            </>
-          ) : (
-            <>
-              <Sparkles className="h-3.5 w-3.5" />
-              TUA VEZ
-            </>
-          )}
+          {isBossTurn ? "Vez do Boss" : "Sua vez"}
         </span>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        {/* Menu lateral no desktop / barra de 5 redondos SEM scroll no mobile */}
-        <aside className="retro-box order-2 flex flex-col justify-center p-3 lg:order-1 lg:col-span-2">
-          <span className="font-retro mb-2 text-center text-[8px] text-slate-300">
-            EQUIPA
-          </span>
+      {/* 1. Card do Boss (Topo mais compacto) */}
+      <BossCard boss={boss} variant="battle" isHit={bossHit} />
 
-          <div className="grid grid-cols-5 gap-2 lg:grid-cols-1 lg:gap-3">
-            {team.map((pokemon) => {
-              const isDead = pokemon.currentHp <= 0;
-              const hasActed = pokemon.hasActed && !isDead;
-              const isSelected = pokemon.uid === activePokemonUid && !isBossTurn;
-              const isHit = pokemon.uid === hitPokemonUid;
-
-              let ringColor = "border-white";
-              if (isDead) ringColor = "border-red-600 grayscale opacity-40";
-              else if (hasActed) ringColor = "border-slate-500 grayscale opacity-60";
-              else if (isSelected) ringColor = "border-[#ffcb05] scale-110";
-
-              return (
-                <button
-                  key={pokemon.uid}
-                  type="button"
-                  disabled={isBossTurn || isDead || hasActed}
-                  onClick={() => onSelectPokemon(pokemon.uid)}
-                  className="flex flex-col items-center gap-1 focus:outline-none"
-                  title={`${pokemon.name} (Nv.${pokemon.level})`}
-                >
-                  <div
-                    className={`relative flex h-12 w-12 items-center justify-center rounded-full border-4 bg-slate-900 transition-transform sm:h-14 sm:w-14 ${ringColor} ${
-                      isHit ? "animate-shake animate-hit-flash" : ""
-                    }`}
-                  >
-                    <img
-                      src={pokemon.sprite}
-                      alt={pokemon.name}
-                      className="pixelated h-9 w-9 object-contain sm:h-11 sm:w-11"
-                    />
-
-                    {isDead && (
-                      <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/60 text-red-500">
-                        <Skull className="h-5 w-5" />
-                      </span>
-                    )}
-
-                    {hasActed && (
-                      <span className="absolute -right-1 -top-1 rounded-full border-2 border-zinc-950 bg-slate-600 p-0.5 text-white">
-                        <Clock className="h-3 w-3" />
-                      </span>
-                    )}
+      {/* 2. Área do Jogador (Esquerda e Direita alinhadas) */}
+      <div className="flex items-stretch gap-3">
+        {/* Coluna Esquerda: Ativo + Golpes */}
+        <div className="flex flex-1 flex-col justify-between gap-2.5">
+          {/* Card do Pokémon Ativo */}
+          <div className="solid-card p-3.5">
+            {activePokemon ? (
+              <>
+                <div className="mb-2.5 flex items-baseline justify-between gap-2">
+                  <div className="flex items-center gap-2 truncate">
+                    <h3 className="font-display truncate text-base font-extrabold capitalize text-white">
+                      {activePokemon.name.replace(/-/g, " ")}
+                    </h3>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {activePokemon.types.map((type) => (
+                        <TypeIcon key={type} type={type} size="sm" />
+                      ))}
+                    </div>
                   </div>
+                  <span className="shrink-0 text-xs text-neutral-400">
+                    Nv. {activePokemon.level}
+                  </span>
+                </div>
 
-                  {/* Mini barra de HP */}
-                  <div className="w-full max-w-14">
+                <div className="flex items-center gap-3">
+                  <span className="shrink-0 text-xs font-medium tabular-nums text-neutral-300">
+                    HP: {activePokemon.currentHp}/{activePokemon.maxHp}
+                  </span>
+                  <div className="flex-1">
                     <HealthBar
-                      current={pokemon.currentHp}
-                      max={pokemon.maxHp}
-                      size="sm"
-                      showNumbers={false}
+                      current={activePokemon.currentHp}
+                      max={activePokemon.maxHp}
+                      variant="player"
+                      showLabel={false}
                     />
                   </div>
-                </button>
-              );
-            })}
+                </div>
+              </>
+            ) : (
+              <p className="py-3 text-center text-xs text-neutral-400">
+                Aguardando contra-ataque do Boss...
+              </p>
+            )}
           </div>
+
+          {/* Grade 2x2 de Golpes */}
+          <div className="grid flex-1 grid-cols-2 gap-2.5">
+            {(activePokemon?.moves || []).map((move, idx) => (
+              <button
+                key={`${move.name}-${idx}`}
+                type="button"
+                disabled={isBossTurn || !activePokemon}
+                onClick={() => onAttack(activePokemon.uid, move)}
+                className="solid-card flex min-h-16 items-center justify-between gap-2 px-3 py-2.5 text-left transition hover:bg-[#1e1e1e] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <div className="min-w-0">
+                  <span className="block truncate text-xs font-bold capitalize text-white sm:text-sm">
+                    {move.name.replace(/-/g, " ")}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] text-neutral-400">
+                    Power: {move.power}
+                  </span>
+                </div>
+
+                <TypeIcon type={move.type} size="sm" />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Coluna Direita: 5 Pokémon em círculos (bem alinhados) */}
+        <aside className="flex shrink-0 flex-col justify-between gap-2">
+          {team.map((pokemon) => {
+            const isDead = pokemon.currentHp <= 0;
+            const hasActed = pokemon.hasActed && !isDead;
+            const isSelected = pokemon.uid === activePokemonUid && !isBossTurn;
+            const isHit = pokemon.uid === hitPokemonUid;
+
+            let styleClass =
+              "border-[#18b848]/60 bg-[#141414] hover:border-[#18b848]";
+            if (isDead) {
+              styleClass =
+                "border-red-600/60 bg-[#141414] opacity-35 grayscale";
+            } else if (hasActed) {
+              styleClass =
+                "border-neutral-600 bg-[#141414] opacity-45 grayscale";
+            } else if (isSelected) {
+              styleClass =
+                "border-white bg-[#232323] ring-2 ring-white/30 scale-105";
+            }
+
+            return (
+              <button
+                key={pokemon.uid}
+                type="button"
+                disabled={isBossTurn || isDead || hasActed}
+                onClick={() => onSelectPokemon(pokemon.uid)}
+                title={`${pokemon.name} (Nv.${pokemon.level})`}
+                className={`relative flex h-12 w-12 items-center justify-center rounded-full border-[2.5px] p-1 transition sm:h-13 sm:w-13 ${styleClass} ${
+                  isHit ? "animate-shake animate-hit-flash" : ""
+                }`}
+              >
+                <img
+                  src={pokemon.sprite || pokemon.officialArtwork}
+                  alt={pokemon.name}
+                  className="pixelated h-full w-full object-contain"
+                />
+
+                {isDead && (
+                  <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/65 text-red-500">
+                    <Skull className="h-4 w-4" />
+                  </span>
+                )}
+
+                {hasActed && (
+                  <span className="absolute -right-0.5 -top-0.5 rounded-full bg-neutral-700 p-0.5 text-white">
+                    <Clock className="h-2.5 w-2.5" />
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </aside>
-
-        {/* Área principal: Boss maior no topo + ataques + log */}
-        <main className="order-1 flex flex-col gap-4 lg:order-2 lg:col-span-10">
-          {/* Boss em destaque central */}
-          <section className="retro-box-boss flex flex-col items-center p-4 text-center">
-            <div className="flex items-center gap-2">
-              <h2 className="font-retro text-sm uppercase text-white sm:text-lg">
-                {boss.name.replace(/-/g, " ")}
-              </h2>
-              <span className="retro-badge bg-[#ffcb05] px-2 py-0.5 text-[9px] text-zinc-950">
-                NV.{boss.level}
-              </span>
-            </div>
-
-            <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-              {boss.types.map((type) => (
-                <TypeBadge key={type} type={type} />
-              ))}
-            </div>
-
-            <div
-              className={`my-3 flex h-36 w-36 items-center justify-center border-4 border-zinc-950 bg-slate-900 sm:h-44 sm:w-44 ${
-                bossHit ? "animate-shake animate-hit-flash" : ""
-              }`}
-            >
-              <img
-                src={boss.sprite}
-                alt={boss.name}
-                className="pixelated max-h-full max-w-full object-contain"
-              />
-            </div>
-
-            <div className="w-full max-w-md">
-              <HealthBar current={boss.currentHp} max={boss.maxHp} size="lg" />
-            </div>
-          </section>
-
-          {/* Ataques e Log */}
-          <section className="grid grid-cols-1 gap-4 md:grid-cols-5">
-            <div className="md:col-span-3">
-              <MovePanel
-                pokemon={activePokemon}
-                bossTypes={boss.types}
-                disabled={isBossTurn}
-                onSelectMove={onAttack}
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <BattleLog entries={battleLog} />
-            </div>
-          </section>
-        </main>
       </div>
+
+      {/* 3. Registro da Batalha */}
+      <BattleLog entries={battleLog} />
     </div>
   );
 }

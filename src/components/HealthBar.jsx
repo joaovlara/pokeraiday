@@ -1,29 +1,27 @@
-export function HealthBar({ current, max, size = "md", showNumbers = true }) {
+export function HealthBar({
+  current,
+  max,
+  variant = "player", // 'boss' | 'player'
+  showLabel = true,
+}) {
   const safeMax = Math.max(1, max);
   const percentage = Math.max(0, Math.min(100, (current / safeMax) * 100));
 
-  let barColor = "bg-emerald-400";
-  if (percentage <= 25) {
-    barColor = "bg-rose-500";
-  } else if (percentage <= 50) {
-    barColor = "bg-amber-400";
+  let barColor = variant === "boss" ? "bg-[#dc1f1f]" : "bg-[#18b848]";
+  if (variant === "player" && percentage <= 25) {
+    barColor = "bg-[#dc1f1f]";
+  } else if (variant === "player" && percentage <= 50) {
+    barColor = "bg-[#eab308]";
   }
-
-  const heightClass = size === "lg" ? "h-4" : size === "sm" ? "h-2" : "h-2.5";
 
   return (
     <div className="w-full">
-      {showNumbers && (
-        <div className="mb-1 flex items-center justify-between text-xs font-mono tabular-nums text-slate-300">
-          <span className="font-semibold text-slate-400">HP</span>
-          <span>
-            {current} / {max}
-          </span>
+      {showLabel && (
+        <div className="mb-1.5 text-xs font-medium tabular-nums text-neutral-300">
+          HP: {current}/{max}
         </div>
       )}
-      <div
-        className={`w-full overflow-hidden rounded-full bg-slate-900/90 ring-1 ring-slate-700/80 ${heightClass}`}
-      >
+      <div className="h-2.5 w-full overflow-hidden rounded-full bg-neutral-800">
         <div
           className={`h-full rounded-full transition-all duration-500 ease-out ${barColor}`}
           style={{ width: `${percentage}%` }}
