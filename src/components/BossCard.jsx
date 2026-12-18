@@ -9,36 +9,36 @@ export function BossCard({
 }) {
   const isBattle = variant === "battle";
   const isDraft = variant === "draft";
-
+  
   if (isBattle) {
     return (
       <section
-        className={`solid-card flex w-full flex-col p-4 ${
+        className={`solid-card flex w-full flex-col p-5 sm:p-6 ${
           isHit ? "animate-shake animate-hit-flash" : ""
         } ${className}`}
       >
         {/* Topo: Nome + Nível + Etiqueta */}
         <div className="flex items-start justify-between gap-2">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#dc1f1f]">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#dc1f1f]">
               Raid Boss
             </span>
-            <h2 className="font-display text-2xl font-black uppercase leading-tight tracking-tight text-white sm:text-3xl">
+            <h2 className="font-display text-3xl font-black uppercase leading-tight tracking-tight text-white sm:text-4xl">
               {boss.name.replace(/-/g, " ")}
             </h2>
           </div>
 
-          <span className="shrink-0 rounded-md bg-neutral-800 px-2.5 py-1 text-xs font-semibold text-neutral-200">
+          <span className="shrink-0 rounded-lg bg-neutral-800 px-3 py-1.5 text-xs font-bold text-neutral-200 sm:text-sm">
             Nível {boss.level}
           </span>
         </div>
 
-        {/* Sprite em GIF animado (mais compacto) */}
-        <div className="my-2 flex h-32 w-full items-center justify-center sm:h-40">
+        {/* Sprite em GIF animado BEM maior */}
+        <div className="my-4 flex h-48 w-full items-center justify-center sm:h-60">
           <img
             src={boss.sprite || boss.officialArtwork}
             alt={boss.name}
-            className="pixelated h-full w-auto object-contain"
+            className="pixelated h-full w-auto scale-110 object-contain"
           />
         </div>
 
@@ -52,9 +52,9 @@ export function BossCard({
             />
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 pb-0.5">
+          <div className="flex shrink-0 items-center gap-2 pb-0.5">
             {boss.types.map((type) => (
-              <TypeIcon key={type} type={type} size="md" />
+              <TypeIcon key={type} type={type} size="lg" />
             ))}
           </div>
         </div>
