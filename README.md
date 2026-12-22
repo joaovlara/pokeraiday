@@ -55,7 +55,6 @@ Este repositório implementa um **mini game inspirado em Raids de Pokémon**. O 
 
 - **Turnos e ordem**  
   - Em cada round constrói‑se a lista de participantes vivos.  
-  - Ordena‑se por **Speed** decrescente.  
   - Executa‑se cada ação sequencialmente com pequenas pausas para animação/feedback.
 
 - **Decisões de design**  
