@@ -8,14 +8,19 @@ export function HealthBar({
   const percentage = Math.max(0, Math.min(100, (current / safeMax) * 100));
 
   return (
-    <div>
+    <div className="health-bar">
       {showLabel && (
-        <div>
+        <div className="health-bar-label">
           HP: {current}/{max}
         </div>
       )}
-      <div>
+      <div className="health-bar-track">
         <div
+          className={`health-bar-fill ${
+            variant === "boss"
+              ? "health-bar-fill--boss"
+              : "health-bar-fill--player"
+          }`}
           style={{ width: `${percentage}%` }}
         />
       </div>

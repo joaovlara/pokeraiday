@@ -4,34 +4,36 @@ import { HealthBar } from "./HealthBar";
 
 export function BossBattleCard({ boss, isHit = false }) {
   return (
-    <section className={isHit ? "animate-hit-red" : ""}>
-      {/* Topo: Nome + Nível + Etiqueta */}
-      <div className="flex items-start justify-between">
+    <section className={`boss-battle-card ${isHit ? "animate-hit-red" : ""}`}>
+      {/* Coluna esquerda: informações do Boss */}
+      <div className="boss-battle-info">
         <div>
           <span className="boss-draft-label">Raid Boss</span>
-          <h2 className="boss-name text-2xl sm:text-3xl">
-            {boss.name.replace(/-/g, " ")}
-          </h2>
+
+          <div className="boss-battle-name-row">
+            <h2 className="boss-battle-name">{boss.name.replace(/-/g, " ")}</h2>
+
+            <div className="flex items-center gap-1.5">
+              {boss.types.map((type) => (
+                <TypeIcon key={type} type={type} size="sm" />
+              ))}
+            </div>
+          </div>
         </div>
 
-        <span className="boss-level">Nível {boss.level}</span>
+        <span className="boss-battle-level">Nv. {boss.level}</span>
+
+        <div className="boss-battle-hp">
+          <HealthBar
+            current={boss.currentHp ?? boss.hp ?? boss.maxHp}
+            max={boss.maxHp}
+            variant="boss"
+          />{" "}
+        </div>
       </div>
 
-      {/* Arena reutilizável com o sprite do boss */}
+      {/* Coluna direita: arena reutilizável com o sprite do boss */}
       <BossArena boss={boss} size="battle" />
-
-      {/* Barra de HP + Ícones de tipo na mesma linha */}
-      <div className="flex items-center gap-3">
-        <div className="flex-1">
-          <HealthBar current={boss.currentHp} max={boss.maxHp} variant="boss" />
-        </div>
-
-        <div className="flex items-center gap-2">
-          {boss.types.map((type) => (
-            <TypeIcon key={type} type={type} size="md" />
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

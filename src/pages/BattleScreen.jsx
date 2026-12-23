@@ -20,34 +20,37 @@ export function BattleScreen({
   const isBossTurn = turn === "boss";
 
   return (
-    <div>
-      <header>
-        <span>
+    <div className="battle-screen">
+      <header className="battle-header">
+        <span className="battle-round">
           Rodada
-          <strong>
-            {round}
-          </strong>
+          <strong>{round}</strong>
         </span>
-        <span>
+
+        <span
+          className={`battle-turn-badge ${
+            isBossTurn ? "battle-turn-badge--boss" : "battle-turn-badge--player"
+          }`}
+        >
           {isBossTurn ? "Vez do Boss" : "Sua vez"}
         </span>
       </header>
 
-      <div>
+      <div className="battle-layout">
         {/* Coluna Principal: Boss, Pokémon Ativo, Golpes e Log */}
-        <div>
-          <div>
+        <div className="battle-main">
+          <div className="shrink-0">
             <BossBattleCard boss={boss} isHit={bossHit} />
           </div>
 
-          <div>
+          <div className="shrink-0">
             <ActivePokemonCard
               pokemon={activePokemon}
               isHit={activePokemon?.uid === hitPokemonUid}
             />
           </div>
 
-          <div>
+          <div className="shrink-0">
             <MovesGrid
               moves={activePokemon?.moves}
               disabled={isBossTurn || !activePokemon}
@@ -56,13 +59,13 @@ export function BattleScreen({
           </div>
 
           {/* No desktop o log ocupa só o espaço que sobra, com scroll interno */}
-          <div>
+          <div className="battle-log-desktop">
             <BattleLog entries={battleLog} />
           </div>
         </div>
 
-        {/* Coluna Direita (desktop): Equipe em coluna */}
-        <aside>
+        {/* Coluna Direita (desktop) / Linha (mobile): Equipe */}
+        <aside className="battle-team">
           {team.map((pokemon) => (
             <TeamMemberCircle
               key={pokemon.uid}
@@ -76,7 +79,7 @@ export function BattleScreen({
         </aside>
 
         {/* No mobile o log continua abaixo da equipe */}
-        <div>
+        <div className="battle-log-mobile">
           <BattleLog entries={battleLog} />
         </div>
       </div>
