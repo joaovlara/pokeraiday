@@ -9,9 +9,9 @@ export function randomInt(min, max) {
 }
 
 /**
- * Calcula os status finais com IV 31 e EV 0.
- * @param {Object} baseStats - { hp, attack, defense, spAttack, spDefense, speed }
- * @param {number} level - Nível do Pokémon (100 para Boss, 35-70 para jogador)
+ * Calcula HP, Attack e Defense com IV 31 e EV 0.
+ * @param {Object} baseStats - { hp, attack, defense }
+ * @param {number} level - Nível do Pokémon
  */
 export function calculateStats(baseStats, level) {
   const hpWithIvEv = Math.floor(((2 * baseStats.hp + 31) * level) / 100);
@@ -25,110 +25,86 @@ export function calculateStats(baseStats, level) {
     currentHp: maxHp,
     attack: scaleStat(baseStats.attack),
     defense: scaleStat(baseStats.defense),
-    spAttack: scaleStat(baseStats.spAttack),
-    spDefense: scaleStat(baseStats.spDefense),
-    speed: scaleStat(baseStats.speed),
   };
 }
 
 /**
- * Calcula o dano de um golpe e retorna os detalhes para o BattleLog.
+ * Calcula o dano usando Attack/Defense, efetividade de tipo e crítico.
  * @param {Object} attacker - Objeto do Pokémon atacante
  * @param {Object} defender - Objeto do Pokémon defensor
- * @param {Object} move - { name, type, power, accuracy, damageClass }
+ * @param {Object} move - { name, type, power }
  */
 export function calculateDamage(attacker, defender, move) {
-  if (!attacker || !defender || attacker.currentHp <= 0 || defender.currentHp <= 0) {
+  const emptyResult = {
+    damage: 0,
+    isCrit: false,
+    isStatus: false,
+    multiplier: 1,
+    effectivenessText: "",
+  };
+
+  if (
+    !attacker ||
+    !defender ||
+    attacker.currentHp <= 0 ||
+    defender.currentHp <= 0
+  ) {
     return {
-      damage: 0,
-      missed: false,
-      isCrit: false,
-      isStatus: false,
-      multiplier: 1,
-      effectivenessText: "",
+      ...emptyResult,
     };
   }
 
-  if (!move || move.damageClass === "status" || !Number.isFinite(move.power) || move.power <= 0) {
+  if (
+    !move ||
+    !Number.isFinite(move.power) ||
+    move.power <= 0
+  ) {
     return {
-      damage: 0,
-      missed: false,
-      isCrit: false,
+      ...emptyResult,
       isStatus: true,
-      multiplier: 1,
-      effectivenessText: "",
     };
   }
 
-  const accuracy = move.accuracy ?? 100;
-  if (Math.random() * 100 > accuracy) {
+  const attackStat = attacker.attack;
+  const defenseStat = defender.defense;
+  if (
+    !Number.isFinite(attackStat) ||
+    !Number.isFinite(defenseStat) ||
+    defenseStat <= 0 ||
+    !Number.isFinite(attacker.level) ||
+    attacker.level <= 0
+  ) {
     return {
-      damage: 0,
-      missed: true,
-      isCrit: false,
-      isStatus: false,
-      multiplier: 1,
-      effectivenessText: "",
+      ...emptyResult,
     };
   }
 
+  const critChance = attacker.isBoss
+    ? GAME_CONFIG.BOSS_CRIT_CHANCE
+    : GAME_CONFIG.PLAYER_CRIT_CHANCE;
+  const isCrit = Math.random() < critChance;
+  const critMultiplier = isCrit ? GAME_CONFIG.CRIT_MULTIPLIER : 1;
   const multiplier = getTypeMultiplier(move.type, defender.types);
+
   if (multiplier === 0) {
     return {
       damage: 0,
-      missed: false,
-      isCrit: false,
+      isCrit,
       isStatus: false,
-      multiplier: 0,
+      multiplier,
       effectivenessText: getEffectivenessLabel(0),
     };
   }
-
-  const isSpecial = move.damageClass === "special";
-  const attackStat = isSpecial ? attacker.spAttack : attacker.attack;
-  const defenseStat = isSpecial ? defender.spDefense : defender.defense;
-
-  if (!Number.isFinite(attackStat) || !Number.isFinite(defenseStat) || defenseStat <= 0) {
-    return {
-      damage: 0,
-      missed: false,
-      isCrit: false,
-      isStatus: false,
-      multiplier,
-      effectivenessText: getEffectivenessLabel(multiplier),
-    };
-  }
-
-  if (!Number.isFinite(attacker.level) || attacker.level <= 0) {
-    return {
-      damage: 0,
-      missed: false,
-      isCrit: false,
-      isStatus: false,
-      multiplier,
-      effectivenessText: getEffectivenessLabel(multiplier),
-    };
-  }
-
-  const attackerTypes = Array.isArray(attacker.types) ? attacker.types : [];
-  const stab = attackerTypes.includes(move.type) ? 1.5 : 1;
-  const isCrit = Math.random() < 0.0625;
-  const critMultiplier = isCrit ? 1.5 : 1;
-  const randomFactor = 0.85 + Math.random() * 0.15;
 
   const baseDamage =
     (((2 * attacker.level) / 5 + 2) * move.power * (attackStat / defenseStat)) /
       50 +
     2;
 
-  const finalDamage = Math.max(
-    1,
-    Math.floor(baseDamage * randomFactor * stab * multiplier * critMultiplier),
-  );
+  const finalDamage = Math.floor(baseDamage * multiplier * critMultiplier);
 
   return {
     damage: finalDamage,
-    missed: false,
     isCrit,
     isStatus: false,
     multiplier,

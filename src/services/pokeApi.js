@@ -10,8 +10,6 @@ const STRUGGLE_MOVE = {
   name: "struggle",
   type: "normal",
   power: 50,
-  accuracy: 100,
-  damageClass: "physical",
 };
 
 /**
@@ -71,8 +69,6 @@ async function fetchMoveDetails(moveUrl) {
       name: data.name,
       type: data.type.name,
       power: data.power,
-      accuracy: data.accuracy ?? 100,
-      damageClass: data.damage_class?.name || "physical", // 'physical' | 'special'
     };
 
     moveCache.set(moveUrl, formattedMove);
@@ -121,16 +117,15 @@ async function fetchAttackMoves(rawMoves, moveCount) {
 function extractBaseStats(statsArray) {
   const map = {};
   for (const s of statsArray) {
-    map[s.stat.name] = s.base_stat;
+    if (["hp", "attack", "defense"].includes(s.stat.name)) {
+      map[s.stat.name] = s.base_stat;
+    }
   }
 
   return {
     hp: map["hp"] ?? 50,
     attack: map["attack"] ?? 50,
     defense: map["defense"] ?? 50,
-    spAttack: map["special-attack"] ?? 50,
-    spDefense: map["special-defense"] ?? 50,
-    speed: map["speed"] ?? 50,
   };
 }
 
@@ -190,6 +185,7 @@ export async function toBossEntity(data) {
   const level = GAME_CONFIG.BOSS_LEVEL;
   const baseStats = extractBaseStats(data.stats);
   const scaledStats = calculateStats(baseStats, level);
+  const bossHp = scaledStats.maxHp * GAME_CONFIG.BOSS_HP_MULTIPLIER;
   const moves = await fetchAttackMoves(data.moves, 3);
   const animatedSprite =
     data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated
@@ -208,6 +204,8 @@ export async function toBossEntity(data) {
     isBoss: true,
     hasActed: false,
     ...scaledStats,
+    maxHp: bossHp,
+    currentHp: bossHp,
     moves,
   };
 }

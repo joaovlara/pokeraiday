@@ -157,16 +157,15 @@ export function useRaidGame() {
           const move = bossMoves[randomInt(0, bossMoves.length - 1)];
           const result = calculateDamage(currentBoss, target, move);
 
-          if (!result.missed && !result.isStatus && result.multiplier !== 0) {
+          if (
+            !result.isStatus &&
+            result.multiplier !== 0 &&
+            result.damage > 0
+          ) {
             setHitPokemonUid(target.uid);
           }
 
-          if (result.missed) {
-            addLog(
-              `${formatName(currentBoss.name)} usou ${formatName(move.name)}, mas errou!`,
-              "miss"
-            );
-          } else if (result.multiplier === 0) {
+          if (result.multiplier === 0) {
             addLog(
               `${formatName(currentBoss.name)} usou ${formatName(move.name)}, mas não teve efeito!`,
               "miss"
@@ -246,17 +245,12 @@ export function useRaidGame() {
       const appliedDamage = Math.min(result.damage, boss.currentHp);
       const newBossHp = Math.max(0, boss.currentHp - appliedDamage);
 
-      if (!result.missed && !result.isStatus && appliedDamage > 0) {
+      if (!result.isStatus && appliedDamage > 0) {
         setBossHit(true);
         setTimeout(() => setBossHit(false), 700);
       }
 
-      if (result.missed) {
-        addLog(
-          `${formatName(attacker.name)} usou ${formatName(move.name)}, mas errou!`,
-          "miss"
-        );
-      } else if (result.multiplier === 0) {
+      if (result.multiplier === 0) {
         addLog(
           `${formatName(attacker.name)} usou ${formatName(move.name)}, mas não teve efeito!`,
           "miss"
