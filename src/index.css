@@ -516,11 +516,11 @@
   }
 
   .battle-main {
-    @apply flex flex-col flex-1 min-h-0 min-w-0 gap-3;
+    @apply flex flex-col lg:flex-1 shrink-0 min-h-0 min-w-0 gap-3;
   }
 
   .battle-team {
-    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-start gap-2 sm:gap-3 shrink-0 w-full lg:w-auto;
+    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-start gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1;
   }
 
   .battle-log-desktop {
@@ -528,12 +528,12 @@
   }
 
   .battle-log-mobile {
-    @apply flex lg:hidden flex-col shrink-0 max-h-24 overflow-y-auto;
+    @apply flex lg:hidden flex-col shrink-0 h-28 overflow-hidden;
   }
 
   /* Cartão do chefe na batalha: boss centralizado e info flutuando por cima */
   .boss-battle-card {
-    @apply relative flex flex-col items-center justify-center w-full py-2 sm:py-3 rounded-2xl;
+    @apply relative flex flex-col items-center justify-center w-full py-3 sm:py-4 rounded-2xl;
   }
 
   .boss-battle-info {
@@ -644,13 +644,13 @@
 
   /* Grid 2x2 */
   .moves-grid {
-    @apply grid grid-cols-2 gap-2.5 sm:gap-3 w-full;
+    @apply grid grid-cols-2 gap-3 sm:gap-3.5 w-full;
   }
 
   /* Card individual de ataque */
   .move-card {
     --move-color: #9ca3af;
-    @apply relative flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
+    @apply relative flex items-center justify-between gap-2.5 min-h-[76px] sm:min-h-[84px] px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
     background: linear-gradient(
       90deg,
       color-mix(in srgb, var(--move-color) 18%, #111318) 0%,
@@ -683,7 +683,7 @@
   }
 
   .move-card-power {
-    @apply text-xs text-gray-300/80 leading-tight;
+    @apply text-xs sm:text-sm text-gray-300/85 leading-tight;
   }
 
   .move-card-right {
@@ -703,7 +703,7 @@
   }
 
   .player-action-panel {
-    @apply relative flex flex-col gap-3 sm:gap-4 p-3 sm:p-4;
+    @apply relative flex flex-col gap-4 sm:gap-5 py-3;
     background: radial-gradient(
       ellipse 70% 60% at 50% 50%,
       rgba(255, 255, 255, 0.05) 0%,
@@ -810,7 +810,7 @@
 
   /* Registro da Batalha (BattleLog) */
   .battle-log {
-    @apply flex flex-col w-full h-full min-h-0 p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
+    @apply flex flex-col w-full h-full min-h-0 p-3 sm:p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
   }
 
   .battle-log-title {
@@ -818,9 +818,27 @@
   }
 
   .battle-log-list {
-    @apply max-h-28 flex-1 space-y-1 overflow-y-auto text-xs text-cinza-100 lg:max-h-none;
+    @apply flex-1 min-h-0 space-y-1 overflow-y-auto pr-1.5 text-xs text-cinza-100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cinza-700) transparent;
   }
 
+  .battle-log-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .battle-log-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .battle-log-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-cinza-700);
+    border-radius: 9999px;
+  }
+
+  .battle-log-list::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-cinza-100);
+  }
   .battle-log-empty {
     @apply text-cinza-100/70 italic;
   }
