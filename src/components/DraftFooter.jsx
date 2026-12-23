@@ -43,7 +43,7 @@ export function DraftFooter({
 
       <Button
         icon={Swords}
-        onClick={onConfirmTeam}
+        OnClick={onConfirmTeam}
         disabled={!canConfirmTeam}
         Text="INICIAR BATALHA"
         Class="draft-btn"
