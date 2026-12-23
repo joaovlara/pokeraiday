@@ -881,16 +881,20 @@
     --ring-color: var(--color-hp-low);
   }
 
+  .team-member-btn--acted {
+    --ring-color: var(--color-cinza-700);
+  }
+
   /* Estados do botão */
   .team-member-btn--selected {
     @apply z-10 scale-[1.16];
   }
 
-  .team-member-btn--dead {
+  .team-member-btn--dead .team-member-sprite {
     @apply opacity-40 grayscale;
   }
 
-  .team-member-btn--acted {
+  .team-member-btn--acted .team-member-sprite {
     @apply opacity-50 grayscale;
   }
 
@@ -957,6 +961,12 @@
 
   .team-member-overlay--dead {
     @apply bg-black/50 text-red-500;
+  }
+
+  .team-member-sleep {
+    @apply font-display text-sm font-black leading-none tracking-tight text-vermelho-500;
+    text-shadow: 0 0 8px
+      color-mix(in srgb, var(--color-vermelho-500) 85%, transparent);
   }
 
   .team-member-overlay--acted {

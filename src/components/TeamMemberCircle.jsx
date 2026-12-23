@@ -1,4 +1,4 @@
-import { Skull, Clock } from "lucide-react";
+import { Clock } from "lucide-react";
 import { PokemonSprite } from "./PokemonSprite";
 
 export function TeamMemberCircle({
@@ -49,13 +49,15 @@ export function TeamMemberCircle({
 
           {isDead && (
             <div className="team-member-overlay team-member-overlay--dead">
-              <Skull className="h-5 w-5" />
+              <span aria-hidden="true" className="team-member-sleep">
+                Zzz
+              </span>
             </div>
           )}
 
           {hasActed && (
             <div className="team-member-overlay team-member-overlay--acted">
-              <Clock className="h-5 w-5" />
+              <Clock className="text-yellow-400 h-5 w-5" />
             </div>
           )}
         </div>
