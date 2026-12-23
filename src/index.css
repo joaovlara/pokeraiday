@@ -120,6 +120,7 @@
   /* Layout geral, botões e cabeçalho */
   .page-shell {
     @apply flex flex-col w-full h-dvh overflow-y-auto px-6 py-3 sm:p-6;
+    @apply lg:h-auto lg:min-h-dvh lg:overflow-visible lg:py-3;
   }
 
   .button-default {
@@ -131,8 +132,7 @@
   .button-primary {
     @apply rounded-full font-bold uppercase tracking-wider text-color-texto;
     @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/80;
-    box-shadow: 0 6px 20px
-      color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
+    @apply shadow-[0_6px_20px_color-mix(in_srgb,var(--color-vermelho-500)_45%,transparent)];
     @apply hover:from-vermelho-500 hover:to-vermelho-600 hover:text-color-texto active:scale-[0.99];
     @apply focus-visible:ring-vermelho-500;
   }
@@ -203,31 +203,52 @@
 
   .health-bar-fill--boss {
     @apply bg-gradient-to-r from-vermelho-700 to-vermelho-500;
-    box-shadow: 0 0 10px
-      color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
+    @apply shadow-[0_0_10px_color-mix(in_srgb,var(--color-vermelho-500)_45%,transparent)];
   }
 
   .health-bar-fill--player {
     @apply bg-gradient-to-r from-verde-600 to-verde-500;
-    box-shadow: 0 0 10px
-      color-mix(in srgb, var(--color-verde-500) 45%, transparent);
+    @apply shadow-[0_0_10px_color-mix(in_srgb,var(--color-verde-500)_45%,transparent)];
   }
 
   /* Arena, sprite e identificação do chefe */
   .boss-card {
     @apply relative flex flex-col items-center justify-center w-full max-w-md mx-auto py-2 sm:py-4 px-4 overflow-hidden;
+    @apply lg:py-0;
+  }
+
+  .boss-card > .boss-info {
+    @apply lg:-order-2;
+  }
+
+  .boss-card > .boss-level {
+    @apply lg:-order-1 lg:mb-2;
+  }
+
+  .boss-card .boss-arena {
+    @apply lg:[--home-arena:clamp(8rem,100dvh_-_25rem,20rem)] lg:h-(--home-arena) lg:mb-0;
+  }
+
+  .boss-card .boss-sprite-wrapper {
+    @apply lg:inset-x-0 lg:bottom-6;
+  }
+
+  .boss-card .boss-sprite-size--home {
+    @apply lg:size-[calc(var(--home-arena)*0.85)];
+  }
+
+  .boss-card .boss-pedestal {
+    @apply lg:h-14;
   }
 
   .boss-arena {
     @apply relative flex flex-col items-center justify-end w-full mb-2 sm:mb-4;
-    --arena: clamp(11rem, 34dvh, 24rem);
-    height: var(--arena);
+    @apply [--arena:clamp(11rem,34dvh,24rem)] h-(--arena);
   }
 
   .boss-arena--draft {
-    @apply w-32 sm:w-64 mb-0 shrink-0;
-    --arena: clamp(7rem, 18dvh, 13rem);
-    height: var(--arena);
+    @apply w-[clamp(7rem,32vw,9rem)] sm:w-64 mb-0 shrink-0;
+    @apply [--arena:clamp(7rem,18dvh,13rem)] h-(--arena);
   }
 
   .boss-aura {
@@ -238,7 +259,7 @@
       color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 45%,
       transparent 72%
     );
-    filter: blur(10px);
+    @apply blur-[10px];
   }
 
   .boss-ring {
@@ -255,14 +276,12 @@
 
   .boss-arena--draft .boss-ring-outer {
     @apply w-40 h-40 sm:w-44 sm:h-44 -translate-y-2;
-    border: 1.5px solid
-      color-mix(in srgb, var(--color-result-red) 55%, transparent);
+    @apply border-[1.5px] border-result-red/55;
   }
 
   .boss-arena--draft .boss-ring-inner {
     @apply w-48 h-48 sm:w-52 sm:h-52 -translate-y-2;
-    border: 1px solid
-      color-mix(in srgb, var(--color-result-red) 16%, transparent);
+    @apply border border-result-red/16;
   }
 
   .boss-arena:not(.boss-arena--draft, .boss-arena--battle) .boss-ring-outer {
@@ -290,8 +309,7 @@
       color-mix(in srgb, var(--color-vermelho-500) 6%, transparent) 55%,
       transparent 75%
     );
-    border: 1px solid
-      color-mix(in srgb, var(--color-result-red) 28%, transparent);
+    @apply border border-result-red/28;
   }
 
   .boss-pedestal-ring {
@@ -300,8 +318,7 @@
 
   .boss-arena--draft .boss-pedestal-ring {
     @apply flex items-center justify-center w-[82%] h-[74%];
-    border: 1.5px solid
-      color-mix(in srgb, var(--color-danger-soft) 85%, transparent);
+    @apply border-[1.5px] border-danger-soft/85;
     box-shadow:
       0 0 12px color-mix(in srgb, var(--color-result-red) 75%, transparent),
       inset 0 0 10px
@@ -310,8 +327,7 @@
 
   .boss-pedestal-inner {
     @apply w-[70%] h-[68%] rounded-[50%];
-    border: 1px solid
-      color-mix(in srgb, var(--color-vermelho-100) 65%, transparent);
+    @apply border border-vermelho-100/65;
   }
 
   .boss-sprite-wrapper {
@@ -323,33 +339,22 @@
   }
 
   .boss-sprite-size--home {
-    @apply relative;
-    width: calc(var(--arena) * 0.85);
-    height: calc(var(--arena) * 0.85);
+    @apply relative size-[calc(var(--arena)*0.85)];
   }
 
   .boss-sprite-size--draft {
-    @apply relative;
-    width: min(var(--arena), 8rem, 100%);
-    height: min(var(--arena), 8rem);
-    @variant sm {
-      width: min(var(--arena), 11rem);
-      height: min(var(--arena), 11rem);
-    }
+    @apply relative w-[min(var(--arena),8rem,100%)] h-[min(var(--arena),8rem)] sm:size-[min(var(--arena),11rem)];
   }
 
   .boss-sprite-pulse {
-    animation: boss-sprite-pulse 1.8s ease-in-out infinite;
+    @apply animate-[boss-sprite-pulse_1.8s_ease-in-out_infinite];
   }
 
   .boss-sprite-shine {
     @apply absolute inset-0 pointer-events-none z-30;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-size: contain;
-    mask-size: contain;
+    @apply mask-no-repeat;
+    @apply mask-center;
+    @apply mask-contain;
     background: linear-gradient(
       180deg,
       transparent 30%,
@@ -359,9 +364,9 @@
       transparent 70%
     );
     background-size: 100% 250%;
-    animation: boss-sprite-sweep 4.5s ease-in-out infinite;
-    mix-blend-mode: screen;
-    filter: brightness(1.2);
+    @apply animate-[boss-sprite-sweep_4.5s_ease-in-out_infinite];
+    @apply mix-blend-screen;
+    @apply brightness-120;
   }
 
   .boss-info {
@@ -379,6 +384,7 @@
   /* Cabeçalho e grade da seleção (draft) */
   .draft-screen {
     @apply flex flex-col justify-between w-full max-w-2xl mx-auto min-h-dvh px-3 py-2 sm:px-4 sm:py-4 gap-2 sm:gap-3;
+    @apply lg:max-w-6xl lg:gap-3;
   }
 
   .draft-header {
@@ -411,17 +417,15 @@
         var(--color-preto-900) 0%,
         var(--color-preto-950) 100%
       );
-    border: 1px solid
-      color-mix(in srgb, var(--color-vermelho-500) 20%, transparent);
-    box-shadow: 0 8px 32px
-      color-mix(in srgb, var(--color-black) 50%, transparent);
+    @apply border border-vermelho-500/20;
+    @apply shadow-[0_8px_32px_color-mix(in_srgb,var(--color-black)_50%,transparent)];
   }
 
   .boss-draft-level {
     @apply absolute top-5 right-5 z-30 px-4 py-1 rounded-full text-xs font-semibold text-white/95;
-    background: color-mix(in srgb, var(--color-white) 6%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
-    backdrop-filter: blur(6px);
+    @apply bg-white/6;
+    @apply border border-white/14;
+    @apply backdrop-blur-[6px];
   }
 
   .boss-draft-info {
@@ -458,8 +462,8 @@
 
   .boss-draft-weaknesses {
     @apply inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300;
-    background: color-mix(in srgb, var(--color-white) 7%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
+    @apply bg-white/7;
+    @apply border border-white/8;
   }
 
   /* Cartões dos Pokémon e estados da seleção */
@@ -478,12 +482,12 @@
     );
     @apply hover:border-cinza-100/50 hover:scale-[1.01];
     @apply disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-cinza-700/60 disabled:hover:scale-100;
+    @apply lg:min-h-26 lg:p-3;
   }
 
   .pokemon-draft-card--selected {
     @apply border-azul-500 bg-azul-500/20;
-    box-shadow: 0 0 16px
-      color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
+    @apply shadow-[0_0_16px_color-mix(in_srgb,var(--color-vermelho-500)_28%,transparent)];
     @apply hover:border-azul-500 hover:bg-azul-500/25;
   }
 
@@ -503,6 +507,7 @@
 
   .pokemon-draft-sprite {
     @apply flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 shrink-0;
+    @apply lg:size-20;
   }
 
   .pokemon-draft-info {
@@ -524,13 +529,13 @@
   /* Grade sempre com 2 colunas como na referência */
   .draft-grid {
     @apply grid grid-cols-2 gap-2 sm:gap-3 shrink-0;
+    @apply lg:grid-cols-4 lg:gap-3;
   }
 
   .draft-footer {
     @apply flex items-end justify-between gap-2 sm:gap-4 sticky bottom-0 z-40 w-full shrink-0 px-3 py-2 sm:px-5 sm:py-3.5 rounded-2xl;
     @apply bg-preto-900/95 border border-cinza-700/60;
-    box-shadow: 0 8px 24px
-      color-mix(in srgb, var(--color-black) 45%, transparent);
+    @apply shadow-[0_8px_24px_color-mix(in_srgb,var(--color-black)_45%,transparent)];
   }
 
   .draft-footer-left {
@@ -556,7 +561,7 @@
 
   /* Botão de iniciar batalha ajustado à largura restante */
   .draft-btn {
-    @apply inline-flex items-center justify-center gap-2 w-auto flex-1 min-w-0 max-w-xs px-2 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white text-center min-[400px]:whitespace-nowrap;
+    @apply inline-flex items-center justify-center gap-2 w-auto flex-1 min-w-0 max-w-xs px-2 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white text-center sm:whitespace-nowrap;
     @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/90;
     box-shadow:
       0 6px 20px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent),
@@ -569,7 +574,7 @@
      Tela de Batalha (BattleScreen) — Layout
      ========================================================= */
   .battle-screen {
-    @apply flex flex-col w-full max-w-md lg:max-w-5xl mx-auto h-dvh overflow-x-hidden overflow-y-auto lg:overflow-hidden px-4 py-2 sm:px-5 sm:py-3 gap-2 sm:gap-3;
+    @apply flex flex-col w-full max-w-md lg:max-w-7xl mx-auto h-dvh overflow-x-hidden overflow-y-auto lg:overflow-hidden px-4 py-2 sm:px-5 sm:py-3 gap-2 sm:gap-3;
   }
 
   .battle-header {
@@ -602,10 +607,23 @@
 
   .battle-main {
     @apply flex flex-col lg:flex-1 shrink-0 lg:shrink min-h-0 min-w-0 gap-2 sm:gap-3 lg:overflow-x-hidden lg:overflow-y-auto;
+    @apply lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-8 lg:gap-y-4;
+  }
+
+  .battle-main > :first-child {
+    @apply lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center;
+  }
+
+  .battle-main > .player-action-panel {
+    @apply lg:col-start-2 lg:row-start-1;
+  }
+
+  .battle-main > .battle-log-desktop {
+    @apply lg:col-start-2 lg:row-start-2 lg:h-[clamp(5rem,14dvh,8rem)];
   }
 
   .battle-team {
-    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-start gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1;
+    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-center lg:gap-4 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1;
   }
 
   .battle-log-desktop {
@@ -619,6 +637,7 @@
   /* Cartão do chefe na batalha: boss centralizado e info flutuando por cima */
   .boss-battle-card {
     @apply relative flex flex-col items-center justify-center w-full rounded-2xl;
+    @apply lg:pt-20;
   }
 
   .boss-battle-info {
@@ -631,19 +650,14 @@
 
   .boss-battle-name {
     @apply font-display font-black text-2xl sm:text-4xl leading-none tracking-wide uppercase text-white;
-    filter: drop-shadow(
-      0 2px 8px color-mix(in srgb, var(--color-black) 85%, transparent)
-    );
+    @apply drop-shadow-[0_2px_8px_color-mix(in_srgb,var(--color-black)_85%,transparent)];
+    @apply lg:text-[3rem];
   }
 
   .boss-battle-level {
     @apply inline-flex items-center whitespace-nowrap px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90;
-    background: color-mix(
-      in srgb,
-      var(--color-surface-overlay) 65%,
-      transparent
-    );
-    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+    @apply bg-surface-overlay/65;
+    @apply border border-white/14;
   }
 
   .boss-battle-hp {
@@ -677,6 +691,7 @@
   /* Base/anel verde embaixo do sprite */
   .active-pokemon-ring {
     @apply absolute bottom-1 w-16 h-5 sm:w-20 sm:h-6 rounded-[50%] border border-verde-500/80 bg-verde-500/10 pointer-events-none;
+    @apply lg:w-3/4 lg:h-7;
   }
 
   .active-pokemon-info {
@@ -697,8 +712,8 @@
 
   .active-pokemon-level {
     @apply inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90 shrink-0;
-    background: color-mix(in srgb, var(--color-white) 6%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+    @apply bg-white/6;
+    @apply border border-white/14;
   }
 
   .active-pokemon-waiting {
@@ -716,16 +731,16 @@
   }
 
   .animate-boss-float {
-    animation: boss-float 3.5s ease-in-out infinite;
+    @apply animate-[boss-float_3.5s_ease-in-out_infinite];
   }
 
   .pokemon-attack-grow {
     transform-origin: center bottom;
-    animation: pokemon-attack-grow 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    @apply animate-[pokemon-attack-grow_500ms_cubic-bezier(0.2,0.8,0.2,1)];
   }
 
   .boss-sprite-hit {
-    animation: boss-sprite-hit 700ms ease-in-out;
+    @apply animate-[boss-sprite-hit_700ms_ease-in-out];
   }
 
   /* Container e cabeçalho dos golpes */
@@ -743,8 +758,7 @@
 
   .moves-header-dot {
     @apply w-2 h-2 rounded-full bg-verde-500;
-    box-shadow: 0 0 8px
-      color-mix(in srgb, var(--color-green-500) 80%, transparent);
+    @apply shadow-[0_0_8px_color-mix(in_srgb,var(--color-green-500)_80%,transparent)];
   }
 
   .moves-header-hint {
@@ -765,7 +779,7 @@
       color-mix(in srgb, var(--move-color) 18%, var(--color-surface-900)) 0%,
       color-mix(in srgb, var(--move-color) 6%, var(--color-surface-950)) 100%
     );
-    border: 1px solid color-mix(in srgb, var(--move-color) 28%, transparent);
+    @apply border border-(--move-color)/28;
     border-left: 4px solid var(--move-color);
   }
 
@@ -891,7 +905,7 @@
   }
 
   .team-member-btn--hit .team-member-inner {
-    background-color: color-mix(in srgb, var(--color-hp-low) 45%, transparent);
+    @apply bg-hp-low/45;
   }
 
   /* Sprites maiores */
@@ -1027,7 +1041,7 @@
   /* Anel duplo com o ícone */
   .result-icon-outer {
     @apply flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full mb-6;
-    border: 1px solid color-mix(in srgb, var(--result-accent) 28%, transparent);
+    @apply border border-(--result-accent)/28;
     background: radial-gradient(
       circle,
       color-mix(in srgb, var(--result-accent) 12%, transparent) 0%,
@@ -1037,11 +1051,10 @@
 
   .result-icon-inner {
     @apply flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full;
-    border: 1.5px solid
-      color-mix(in srgb, var(--result-accent) 60%, transparent);
-    background-color: color-mix(in srgb, var(--result-accent) 10%, transparent);
+    @apply border-[1.5px] border-(--result-accent)/60;
+    @apply bg-(--result-accent)/10;
     color: var(--result-accent);
-    box-shadow: 0 0 24px var(--result-glow);
+    @apply shadow-[0_0_24px_var(--result-glow)];
   }
 
   .result-title {
@@ -1064,12 +1077,12 @@
   .result-stage-glow {
     @apply absolute inset-0 m-auto w-56 h-56 rounded-full pointer-events-none;
     background: radial-gradient(circle, var(--result-glow) 0%, transparent 70%);
-    filter: blur(18px);
+    @apply blur-[18px];
   }
 
   .result-pedestal {
     @apply relative z-10 flex items-center justify-center w-64 sm:w-72 h-14 sm:h-16 rounded-[50%] pointer-events-none;
-    border: 1px solid color-mix(in srgb, var(--result-accent) 28%, transparent);
+    @apply border border-(--result-accent)/28;
     background: radial-gradient(
       ellipse at center,
       color-mix(in srgb, var(--result-accent) 14%, transparent) 0%,
@@ -1079,7 +1092,7 @@
 
   .result-pedestal-inner {
     @apply w-[70%] h-[68%] rounded-[50%];
-    border: 1px solid color-mix(in srgb, var(--result-accent) 45%, transparent);
+    @apply border border-(--result-accent)/45;
   }
 
   .result-sprite-wrap {
@@ -1088,9 +1101,7 @@
 
   .result-sprite {
     @apply w-full h-full object-contain;
-    filter: drop-shadow(
-      0 14px 22px color-mix(in srgb, var(--color-black) 85%, transparent)
-    );
+    @apply drop-shadow-[0_14px_22px_color-mix(in_srgb,var(--color-black)_85%,transparent)];
   }
 
   .result-sprite--defeated {
@@ -1134,7 +1145,7 @@
 
   .loading-icon-outer {
     @apply flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full mb-5;
-    border: 1px solid color-mix(in srgb, var(--loading-accent) 25%, transparent);
+    @apply border border-(--loading-accent)/25;
     background: radial-gradient(
       circle,
       color-mix(in srgb, var(--loading-accent) 12%, transparent) 0%,
@@ -1144,15 +1155,10 @@
 
   .loading-icon-inner {
     @apply flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full;
-    border: 1.5px solid
-      color-mix(in srgb, var(--loading-accent) 50%, transparent);
-    background-color: color-mix(
-      in srgb,
-      var(--loading-accent) 10%,
-      transparent
-    );
+    @apply border-[1.5px] border-(--loading-accent)/50;
+    @apply bg-(--loading-accent)/10;
     color: var(--loading-accent);
-    box-shadow: 0 0 24px var(--loading-glow);
+    @apply shadow-[0_0_24px_var(--loading-glow)];
   }
 
   .loading-spinner {
@@ -1172,14 +1178,13 @@
 
   .next-round-popup {
     @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95;
-    box-shadow: 0 12px 40px
-      color-mix(in srgb, var(--color-black) 65%, transparent);
-    animation: next-round-pop 0.14s ease-out;
+    @apply shadow-[0_12px_40px_color-mix(in_srgb,var(--color-black)_65%,transparent)];
+    @apply animate-[next-round-pop_0.14s_ease-out];
   }
 
   .next-round-icon-outer {
     @apply flex items-center justify-center w-16 h-16 rounded-full mb-3;
-    border: 1px solid color-mix(in srgb, var(--nr-accent) 25%, transparent);
+    @apply border border-(--nr-accent)/25;
     background: radial-gradient(
       circle,
       color-mix(in srgb, var(--nr-accent) 12%, transparent) 0%,
@@ -1189,15 +1194,15 @@
 
   .next-round-icon-inner {
     @apply flex items-center justify-center w-11 h-11 rounded-full;
-    border: 1.5px solid color-mix(in srgb, var(--nr-accent) 50%, transparent);
-    background-color: color-mix(in srgb, var(--nr-accent) 10%, transparent);
+    @apply border-[1.5px] border-(--nr-accent)/50;
+    @apply bg-(--nr-accent)/10;
     color: var(--nr-accent);
-    box-shadow: 0 0 20px var(--nr-glow);
+    @apply shadow-[0_0_20px_var(--nr-glow)];
   }
 
   .next-round-hourglass {
     @apply w-5 h-5;
-    animation: hourglass-flip 0.7s ease-in-out infinite;
+    @apply animate-[hourglass-flip_0.7s_ease-in-out_infinite];
   }
 
   .next-round-label {
@@ -1215,7 +1220,7 @@
 
   .rules-card {
     @apply flex flex-col w-full max-w-md max-h-[85dvh] rounded-2xl border border-cinza-700/60 bg-preto-900/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)] overflow-hidden;
-    animation: next-round-pop 0.16s ease-out;
+    @apply animate-[next-round-pop_0.16s_ease-out];
   }
 
   .rules-header {
@@ -1400,182 +1405,5 @@
   to {
     opacity: 1;
     transform: scale(1);
-  }
-}
-
-/* =========================================================
-   Disposição no desktop (>= 1024px)
-   ========================================================= */
-@layer components {
-  @media (width >= 64rem) {
-    /* Início: a arena usa a altura que sobra */
-    .boss-arena:not(.boss-arena--draft, .boss-arena--battle) {
-      --arena: clamp(9rem, 100dvh - 23rem, 20rem);
-    }
-
-    /* Draft: mesma disposição do mobile, só que mais larga */
-    .draft-screen {
-      max-width: 72rem;
-      gap: 0.75rem;
-    }
-
-    .draft-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .pokemon-draft-card {
-      min-height: 6.5rem;
-      padding: 0.75rem;
-    }
-
-    .pokemon-draft-sprite {
-      width: 5rem;
-      height: 5rem;
-    }
-
-    /* Batalha: chefe à esquerda; golpes e registro à direita */
-    .battle-screen {
-      max-width: 80rem;
-    }
-
-    .battle-main {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto auto;
-      align-content: center;
-      column-gap: 2rem;
-      row-gap: 1rem;
-    }
-
-    /* o primeiro bloco é o do chefe */
-    .battle-main > :first-child {
-      grid-area: 1 / 1 / 3 / 2;
-      align-self: center;
-    }
-
-    .battle-main > .player-action-panel {
-      grid-area: 1 / 2;
-    }
-
-    .battle-main > .battle-log-desktop {
-      grid-area: 2 / 2;
-      height: clamp(5rem, 14dvh, 8rem);
-    }
-
-    /* Pokémon atacante maior */
-    .active-pokemon-sprite-wrap {
-      width: clamp(8rem, 24dvh, 13rem);
-      height: clamp(8rem, 24dvh, 13rem);
-    }
-
-    .active-pokemon-sprite-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .active-pokemon-ring {
-      width: 75%;
-      height: 1.75rem;
-    }
-
-    .boss-battle-card {
-      padding-top: 5rem;
-    }
-
-    .boss-battle-name {
-      font-size: 3rem;
-    }
-
-    .boss-arena--battle {
-      --arena: clamp(11rem, 50dvh, 26rem);
-      width: 100%;
-      translate: none;
-    }
-
-    .boss-arena--battle .boss-ring-outer {
-      width: calc(var(--arena) * 0.9);
-      height: calc(var(--arena) * 0.9);
-    }
-
-    .boss-arena--battle .boss-ring-inner {
-      width: calc(var(--arena) * 0.7);
-      height: calc(var(--arena) * 0.7);
-    }
-
-    .move-card {
-      min-height: clamp(3.5rem, 11dvh, 6rem);
-    }
-
-    .battle-team {
-      justify-content: center;
-      gap: 1rem;
-    }
-  }
-}
-
-/* Home: nível logo abaixo do nome do chefe */
-@layer components {
-  @media (width >= 64rem) {
-    .boss-card > .boss-info {
-      order: -2;
-    }
-
-    .boss-card > .boss-level {
-      order: -1;
-      margin-bottom: 0.5rem;
-    }
-  }
-}
-
-/* =========================================================
-   Home no desktop: tamanhos conforme a altura da janela
-   (fora de @layer para prevalecer sobre os estilos acima)
-   ========================================================= */
-@media (width >= 64rem) {
-  /* se precisar rolar, rola a janela, não a coluna do meio */
-  .page-shell {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-    padding-block: 0.75rem;
-  }
-
-  .boss-card {
-    --home-arena: clamp(8rem, 100dvh - 25rem, 20rem);
-    padding-block: 0;
-  }
-
-  .boss-card .boss-arena {
-    height: var(--home-arena);
-    margin-bottom: 0;
-  }
-
-  .boss-card .boss-ring-outer {
-    width: calc(var(--home-arena) * 0.95);
-    height: calc(var(--home-arena) * 0.95);
-    translate: none;
-  }
-
-  .boss-card .boss-ring-inner {
-    width: calc(var(--home-arena) * 0.75);
-    height: calc(var(--home-arena) * 0.75);
-    translate: none;
-  }
-
-  .boss-card .boss-sprite-wrapper {
-    left: 0;
-    right: 0;
-    bottom: 1.5rem;
-  }
-
-  .boss-card .boss-sprite-size--home {
-    width: calc(var(--home-arena) * 0.85);
-    height: calc(var(--home-arena) * 0.85);
-  }
-
-  .boss-card .boss-pedestal {
-    height: 3.5rem;
   }
 }
