@@ -115,6 +115,27 @@
     @apply px-5 py-1 rounded-full bg-vermelho-700 text-cinza-50 text-xs sm:text-sm font-bold tracking-widest uppercase border border-vermelho-500/40;
   }
 
+  /* --- Type Badge --- */
+  .type-badge {
+    @apply inline-flex items-center justify-center rounded-md font-semibold text-white leading-none select-none;
+  }
+
+  .type-badge--sm {
+    @apply gap-1.5 px-2 py-1 text-xs;
+  }
+
+  .type-badge--md {
+    @apply gap-2 px-2.5 py-1.5 text-sm;
+  }
+
+  .type-badge-icon--sm {
+    @apply w-3.5 h-3.5 object-contain shrink-0;
+  }
+
+  .type-badge-icon--md {
+    @apply w-4 h-4 object-contain shrink-0;
+  }
+
   .boss-card {
     @apply relative flex flex-col items-center justify-center w-full max-w-md mx-auto py-6 px-4 overflow-hidden;
   }
@@ -276,16 +297,16 @@
     background:
       radial-gradient(
         circle at 78% 52%,
-        rgba(220, 38, 38, 0.22) 0%,
-        rgba(18, 22, 30, 0) 48%
+        rgba(220, 38, 38, 0.14) 0%,
+        rgba(18, 18, 18, 0) 50%
       ),
-      linear-gradient(135deg, #161b24 0%, #10141c 60%, #141218 100%);
-    border: 1.5px solid rgba(239, 68, 68, 0.65);
-    box-shadow:
-      0 0 0 1px rgba(220, 38, 38, 0.15),
-      0 8px 32px rgba(0, 0, 0, 0.55),
-      0 0 22px rgba(220, 38, 38, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      linear-gradient(
+        135deg,
+        var(--color-preto-900) 0%,
+        var(--color-preto-950) 100%
+      );
+    border: 1px solid rgba(220, 38, 38, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
   }
 
   .boss-draft-level {

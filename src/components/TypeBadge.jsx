@@ -1,12 +1,33 @@
 import { typeMap } from "../utils/typeMap";
 
+const SIZE_CLASSES = {
+  sm: {
+    container: "type-badge--sm",
+    icon: "type-badge-icon--sm",
+  },
+  md: {
+    container: "type-badge--md",
+    icon: "type-badge-icon--md",
+  },
+};
+
 export function TypeBadge({ type, size = "sm", showLabel = true }) {
   const info = typeMap[type] || { icon: null, color: "#64748B" };
+  const s = SIZE_CLASSES[size] || SIZE_CLASSES.sm;
 
   return (
-    <span style={{ backgroundColor: info.color }}>
-      {info.icon && <img src={info.icon} alt={type} />}
-      {showLabel && <span>{type}</span>}
+    <span
+      className={`type-badge ${s.container}`}
+      style={{ backgroundColor: info.color }}
+    >
+      {info.icon && (
+        <img
+          src={info.icon}
+          alt={type}
+          className={s.icon}
+        />
+      )}
+      {showLabel && <span className="capitalize">{type}</span>}
     </span>
   );
 }

@@ -1,5 +1,5 @@
 import { BossArena } from "./BossArena";
-import { TypeIcon } from "./TypeIcon";
+import { TypeBadge } from "./TypeBadge";
 
 export function BossDraftCard({ boss }) {
   return (
@@ -16,12 +16,7 @@ export function BossDraftCard({ boss }) {
 
         <div className="flex items-center flex-wrap gap-2">
           {boss.types.map((type) => (
-            <div key={type} className="flex items-center gap-2">
-              <TypeIcon type={type} size="md" />
-              <span className="text-xs font-bold uppercase tracking-wider text-cinza-100">
-                {type}
-              </span>
-            </div>
+            <TypeBadge key={type} type={type} size="md" />
           ))}
         </div>
 
