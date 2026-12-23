@@ -30,6 +30,8 @@
   --color-azul-600: #1d4ed8;
   --color-azul-700: #1e40af;
 
+  --color-ciano-300: #59edf0;
+
   /* Verde — estados de sucesso e vida */
   --color-verde-50: #f0fdf4;
   --color-verde-100: #dcfce7;
@@ -576,7 +578,7 @@
 
   /* Base/anel verde embaixo do sprite */
   .active-pokemon-ring {
-    @apply absolute bottom-1 w-16 h-5 sm:w-20 sm:h-6 rounded-[50%] border border-verde-500/80 bg-verde-500/10 shadow-[0_0_16px_rgba(34,197,94,0.4)] pointer-events-none;
+    @apply absolute bottom-1 w-16 h-5 sm:w-20 sm:h-6 rounded-[50%] border border-verde-500/80 bg-verde-500/10 pointer-events-none;
   }
 
   .active-pokemon-info {
@@ -619,7 +621,7 @@
     animation: boss-float 3.5s ease-in-out infinite;
   }
 
-/* Container e cabeçalho dos golpes */
+  /* Container e cabeçalho dos golpes */
   .moves-section {
     @apply flex flex-col gap-2.5 w-full;
   }
@@ -708,6 +710,102 @@
       rgba(255, 255, 255, 0.015) 45%,
       transparent 75%
     );
+  }
+
+  /* Círculo de seleção do time na batalha */
+  .team-member-btn {
+    --ring-color: #18b848;
+    --ring-bg: #2b2b2b;
+    --hp-percent: 100%;
+    @apply relative flex items-center justify-center rounded-full shrink-0 transition-all duration-200 focus:outline-none cursor-pointer;
+    @apply hover:scale-105 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Variações de cor do anel de HP */
+  .team-member-btn--hp-high {
+    --ring-color: #18b848;
+  }
+
+  .team-member-btn--hp-mid {
+    --ring-color: #eab308;
+  }
+
+  .team-member-btn--hp-low {
+    --ring-color: #dc1f1f;
+  }
+
+  /* Estados do botão */
+  .team-member-btn--selected {
+    @apply z-10 scale-[1.16];
+  }
+
+  .team-member-btn--dead {
+    @apply opacity-40 grayscale;
+  }
+
+  .team-member-btn--acted {
+    @apply opacity-50 grayscale;
+  }
+
+  .team-member-btn--hit {
+    @apply z-20 scale-[1.16];
+  }
+
+  /* Anel externo com conic-gradient controlado pelas variáveis */
+  .team-member-ring {
+    @apply flex items-center justify-center h-16 w-16 p-[3.5px] rounded-full sm:h-20 sm:w-20 lg:h-24 lg:w-24 lg:p-[4.5px];
+    background: conic-gradient(
+      var(--ring-color) var(--hp-percent),
+      var(--ring-bg) var(--hp-percent) 100%
+    );
+  }
+
+  .team-member-btn--dead .team-member-ring {
+    background: var(--ring-bg);
+  }
+
+  .team-member-btn--hit .team-member-ring {
+    background: #dc1f1f;
+  }
+
+  /* Miolo escuro / estados de fundo */
+  .team-member-inner {
+    @apply relative flex items-center justify-center h-full w-full p-1 rounded-full transition-colors duration-200 overflow-hidden bg-preto-950;
+  }
+
+  .team-member-btn--selected .team-member-inner {
+    @apply bg-preto-950;
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--color-azul-500) 10%, transparent),
+      color-mix(in srgb, var(--color-azul-500) 35%, transparent)
+    );
+  }
+
+  .team-member-btn--hit .team-member-inner {
+    background-color: rgba(220, 31, 31, 0.45);
+  }
+
+  /* Sprites maiores */
+  .team-member-sprite {
+    @apply h-full w-full transition-transform duration-200 scale-110;
+  }
+
+  .team-member-btn--selected .team-member-sprite,
+  .team-member-btn--hit .team-member-sprite {
+    @apply scale-[1.3];
+  }
+
+  /* Overlays de estado (morto / já agiu) */
+  .team-member-overlay {
+    @apply absolute inset-0 flex items-center justify-center rounded-full;
+  }
+
+  .team-member-overlay--dead {
+    @apply bg-black/50 text-red-500;
+  }
+
+  .team-member-overlay--acted {
+    @apply bg-black/40 text-neutral-300;
   }
 }
 

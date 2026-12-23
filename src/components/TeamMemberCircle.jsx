@@ -16,47 +16,44 @@ export function TeamMemberCircle({
     Math.min(100, (pokemon.currentHp / Math.max(1, pokemon.maxHp)) * 100),
   );
 
-  let ringColor = "#18b848";
-  if (isDead || hpPercent <= 25) {
-    ringColor = "#dc1f1f";
-  } else if (hpPercent <= 50) {
-    ringColor = "#eab308";
-  }
-
-  const ringStyle = {
-    background: isDead
-      ? "#2b2b2b"
-      : `conic-gradient(${ringColor} ${hpPercent}%, #2b2b2b ${hpPercent}% 100%)`,
-  };
+  const hpStateClass =
+    isDead || hpPercent <= 25
+      ? "team-member-btn--hp-low"
+      : hpPercent <= 50
+        ? "team-member-btn--hp-mid"
+        : "team-member-btn--hp-high";
 
   return (
     <button
       type="button"
       disabled={disabled || isDead || hasActed}
       onClick={onClick}
+      style={{ "--hp-percent": `${hpPercent}%` }}
+      className={[
+        "team-member-btn",
+        hpStateClass,
+        isSelected && "team-member-btn--selected",
+        isDead && "team-member-btn--dead",
+        hasActed && "team-member-btn--acted",
+        isHit && "team-member-btn--hit animate-hit-red",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       title={`${pokemon.name.replace(/-/g, " ")} (Nv. ${pokemon.level}) - HP: ${pokemon.currentHp}/${pokemon.maxHp}`}
     >
-      <div style={isHit ? { background: "#dc1f1f" } : ringStyle}>
-        <div
-          style={{
-            backgroundColor: isHit
-              ? "rgba(220, 31, 31, 0.45)"
-              : isSelected
-                ? "rgba(59, 130, 246, 0.35)"
-                : "#141414",
-          }}
-        >
-          <PokemonSprite pokemon={pokemon} />
+      <div className="team-member-ring">
+        <div className="team-member-inner">
+          <PokemonSprite pokemon={pokemon} className="team-member-sprite" />
 
           {isDead && (
-            <div>
-              <Skull />
+            <div className="team-member-overlay team-member-overlay--dead">
+              <Skull className="h-5 w-5" />
             </div>
           )}
 
           {hasActed && (
-            <div>
-              <Clock />
+            <div className="team-member-overlay team-member-overlay--acted">
+              <Clock className="h-5 w-5" />
             </div>
           )}
         </div>
