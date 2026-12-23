@@ -13,28 +13,20 @@ export function DraftScreen({
   onConfirmTeam,
 }) {
   return (
-    <div>
-      <header>
-        <span>
-          Preparação
-        </span>
-        <h1>
-          Monte sua Equipe
-        </h1>
-        <p>
+    <div className="draft-screen">
+      <header className="draft-header">
+        <span className="draft-badge">Preparação</span>
+        <h1 className="draft-title">Monte sua Equipe</h1>
+        <p className="draft-subtitle">
           Escolha {GAME_CONFIG.TEAM_SIZE} dos {GAME_CONFIG.POOL_SIZE} Pokémon
           para enfrentar o Boss
         </p>
       </header>
 
-      <div>
-        <aside>
-          <div>
-            <BossCard boss={boss} variant="draft" />
-          </div>
-        </aside>
+      <div className="flex flex-col gap-6">
+        <BossCard boss={boss} variant="draft" />
 
-        <section>
+        <section className="draft-grid">
           {pool.map((pokemon) => {
             const isSelected = selectedUids.includes(pokemon.uid);
             const isLimitReached =
@@ -55,18 +47,15 @@ export function DraftScreen({
 
       <footer>
         <div>
-          <div>
-            Selecionados:{" "}
-            <strong>
-              {selectedUids.length}/{GAME_CONFIG.TEAM_SIZE}
-            </strong>
-          </div>
-
+          Selecionados:
+          <strong>
+            {selectedUids.length}/{GAME_CONFIG.TEAM_SIZE}
+          </strong>
           <Button
             icon={Swords}
-            OnClick={onConfirmTeam}
+            onClick={onConfirmTeam}
             disabled={!canConfirmTeam}
-            Text="INICIAR BATALHA"
+            text="INICIAR BATALHA"
           />
         </div>
       </footer>

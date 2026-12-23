@@ -187,6 +187,30 @@
   .boss-level {
     @apply px-5 py-1 rounded-full bg-preto-800/80 border border-cinza-700 text-cinza-100 text-xs sm:text-sm font-semibold tracking-wide;
   }
+
+  .draft-screen {
+    @apply flex flex-col w-full max-w-2xl mx-auto min-h-screen px-4 py-8 gap-6;
+  }
+
+  .draft-header {
+    @apply flex flex-col items-center text-center gap-2;
+  }
+
+  .draft-badge {
+    @apply px-4 py-1 rounded-full bg-vermelho-700/30 border border-vermelho-500/40 text-vermelho-100 text-xs font-bold tracking-[0.2em] uppercase;
+  }
+
+  .draft-title {
+    @apply font-display font-black text-3xl sm:text-4xl tracking-wider uppercase text-color-texto;
+  }
+
+  .draft-subtitle {
+    @apply text-sm sm:text-base text-cinza-100;
+  }
+
+  .draft-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-3.5;
+  }
 }
 
 @layer utilities {
