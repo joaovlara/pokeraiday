@@ -807,6 +807,52 @@
   .team-member-overlay--acted {
     @apply bg-black/40 text-neutral-300;
   }
+
+  /* Registro da Batalha (BattleLog) */
+  .battle-log {
+    @apply flex flex-col w-full h-full min-h-0 p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
+  }
+
+  .battle-log-title {
+    @apply mb-2 shrink-0 text-sm font-bold text-color-texto;
+  }
+
+  .battle-log-list {
+    @apply max-h-28 flex-1 space-y-1 overflow-y-auto text-xs text-cinza-100 lg:max-h-none;
+  }
+
+  .battle-log-empty {
+    @apply text-cinza-100/70 italic;
+  }
+
+  /* Variações por tipo de entrada */
+  .battle-log-item--player {
+    @apply text-emerald-400;
+  }
+
+  .battle-log-item--boss {
+    @apply text-vermelho-100;
+  }
+
+  .battle-log-item--faint {
+    @apply text-vermelho-500 font-semibold;
+  }
+
+  .battle-log-item--victory {
+    @apply text-yellow-400 font-bold;
+  }
+
+  .battle-log-item--miss {
+    @apply text-cinza-100/70 italic;
+  }
+
+  .battle-log-item--round {
+    @apply mt-1 border-t border-cinza-700/50 pt-1.5 font-semibold text-cinza-100;
+  }
+
+  .battle-log-item--info {
+    @apply text-cinza-100;
+  }
 }
 
 /* =========================================================
