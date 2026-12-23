@@ -880,7 +880,134 @@
   .battle-log-item--info {
     @apply text-cinza-100;
   }
+
+  /* Tela de Resultado (ResultScreen) */
+  .result-screen {
+    --result-accent: #10b981;
+    --result-glow: rgba(16, 185, 129, 0.2);
+    @apply relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
+  }
+
+  .result-screen--victory {
+    --result-accent: #34d399;
+    --result-glow: rgba(16, 185, 129, 0.22);
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        rgba(16, 185, 129, 0.14) 0%,
+        transparent 45%
+      ),
+      var(--color-preto-950);
+  }
+
+  .result-screen--defeat {
+    --result-accent: #ef4444;
+    --result-glow: rgba(220, 38, 38, 0.22);
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        rgba(220, 38, 38, 0.14) 0%,
+        transparent 45%
+      ),
+      var(--color-preto-950);
+  }
+
+  .result-card {
+    @apply flex flex-col items-center w-full max-w-sm text-center;
+  }
+
+  /* Anel duplo com o ícone */
+  .result-icon-outer {
+    @apply flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full mb-6;
+    border: 1px solid color-mix(in srgb, var(--result-accent) 28%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--result-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .result-icon-inner {
+    @apply flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full;
+    border: 1.5px solid
+      color-mix(in srgb, var(--result-accent) 60%, transparent);
+    background-color: color-mix(in srgb, var(--result-accent) 10%, transparent);
+    color: var(--result-accent);
+    box-shadow: 0 0 24px var(--result-glow);
+  }
+
+  .result-title {
+    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto leading-none mb-2.5;
+  }
+
+  .result-subtitle {
+    @apply text-sm sm:text-base text-cinza-100 mb-6;
+  }
+
+  .result-subtitle strong {
+    @apply font-extrabold uppercase text-color-texto;
+  }
+
+  /* Palco e anéis do Boss */
+  .result-stage {
+    @apply relative flex flex-col items-center justify-end w-full h-56 sm:h-64 mb-8;
+  }
+
+  .result-stage-glow {
+    @apply absolute inset-0 m-auto w-56 h-56 rounded-full pointer-events-none;
+    background: radial-gradient(circle, var(--result-glow) 0%, transparent 70%);
+    filter: blur(18px);
+  }
+
+  .result-pedestal {
+    @apply relative z-10 flex items-center justify-center w-64 sm:w-72 h-14 sm:h-16 rounded-[50%] pointer-events-none;
+    border: 1px solid color-mix(in srgb, var(--result-accent) 28%, transparent);
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--result-accent) 14%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .result-pedestal-inner {
+    @apply w-[70%] h-[68%] rounded-[50%];
+    border: 1px solid color-mix(in srgb, var(--result-accent) 45%, transparent);
+  }
+
+  .result-sprite-wrap {
+    @apply absolute bottom-5 z-20 flex items-end justify-center w-44 h-44 sm:w-52 sm:h-52 pointer-events-none;
+  }
+
+  .result-sprite {
+    @apply w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)];
+  }
+
+  .result-sprite--defeated {
+    @apply grayscale brightness-90 contrast-110;
+  }
+
+  /* Estatísticas (Rodadas / Sobreviventes) */
+  .result-stats {
+    @apply grid grid-cols-2 w-full py-5 mb-6 border-t border-cinza-700/40;
+  }
+
+  .result-stat {
+    @apply flex flex-col items-center justify-center gap-1;
+  }
+
+  .result-stat + .result-stat {
+    @apply border-l border-cinza-700/40;
+  }
+
+  .result-stat-label {
+    @apply text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-cinza-100;
+  }
+
+  .result-stat-value {
+    @apply font-display text-2xl sm:text-3xl font-black text-color-texto leading-none;
+  }
 }
+
 
 /* =========================================================
   Animações

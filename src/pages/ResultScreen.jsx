@@ -7,57 +7,71 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
   const bossName = boss.name.replace(/-/g, " ");
 
   return (
-    <div>
-      <div>
-        <div>
-          {isVictory ? (
-            <Trophy />
-          ) : (
-            <Skull />
-          )}
+    <div
+      className={`result-screen ${
+        isVictory ? "result-screen--victory" : "result-screen--defeat"
+      }`}
+    >
+      <div className="result-card">
+        <div className="result-icon-outer">
+          <div className="result-icon-inner">
+            {isVictory ? (
+              <Trophy className="w-8 h-8 sm:w-9 sm:h-9" />
+            ) : (
+              <Skull className="w-8 h-8 sm:w-9 sm:h-9" />
+            )}
+          </div>
         </div>
 
-        <h1>
+        <h1 className="result-title">
           {isVictory ? "Vitória!" : "Derrota"}
         </h1>
 
-        <p>
-          {isVictory
-            ? `Você derrotou ${bossName}!`
-            : `${bossName} venceu a Raid.`}
+        <p className="result-subtitle">
+          {isVictory ? (
+            <>
+              Você derrotou <strong>{bossName}</strong>!
+            </>
+          ) : (
+            <>
+              <strong>{bossName}</strong> venceu a Raid.
+            </>
+          )}
         </p>
 
-        {/* Sprite 3D do Boss (sem pixelated) */}
-        <div>
-          <PokemonSprite
-            pokemon={boss}
-            pixelated={false}
-          />
+        {/* Sprite do Boss */}
+        <div className="result-stage">
+          <div className="result-stage-glow" />
+          <div className="result-pedestal">
+            <div className="result-pedestal-inner" />
+          </div>
+          <div className="result-sprite-wrap">
+            <PokemonSprite
+              pokemon={boss}
+              pixelated={false}
+              className={`result-sprite ${
+                isVictory ? "result-sprite--defeated" : ""
+              }`}
+            />
+          </div>
         </div>
 
-        <div>
-          <div>
-            <span>
-              Rodadas
-            </span>
-            <span>
-              {round}
-            </span>
+        <div className="result-stats">
+          <div className="result-stat">
+            <span className="result-stat-label">Rodadas</span>
+            <span className="result-stat-value">{round}</span>
           </div>
-          <div>
-            <span>
-              Sobreviventes
-            </span>
-            <span>
-              {aliveCount}/5
-            </span>
+          <div className="result-stat">
+            <span className="result-stat-label">Sobreviventes</span>
+            <span className="result-stat-value">{aliveCount}/5</span>
           </div>
         </div>
 
         <Button
           icon={RotateCcw}
-          OnClick={onRestart}
-          Text="JOGAR NOVAMENTE"
+          onClick={onRestart}
+          text="JOGAR NOVAMENTE"
+          className="button-default button-primary"
         />
       </div>
     </div>
