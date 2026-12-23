@@ -131,7 +131,8 @@
   .button-primary {
     @apply rounded-full font-bold uppercase tracking-wider text-color-texto;
     @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/80;
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
+    box-shadow: 0 6px 20px
+      color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
     @apply hover:from-vermelho-500 hover:to-vermelho-600 hover:text-color-texto active:scale-[0.99];
     @apply focus-visible:ring-vermelho-500;
   }
@@ -202,12 +203,14 @@
 
   .health-bar-fill--boss {
     @apply bg-gradient-to-r from-vermelho-700 to-vermelho-500;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
+    box-shadow: 0 0 10px
+      color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
   }
 
   .health-bar-fill--player {
     @apply bg-gradient-to-r from-verde-600 to-verde-500;
-    box-shadow: 0 0 10px color-mix(in srgb, var(--color-verde-500) 45%, transparent);
+    box-shadow: 0 0 10px
+      color-mix(in srgb, var(--color-verde-500) 45%, transparent);
   }
 
   /* Arena, sprite e identificação do chefe */
@@ -248,12 +251,14 @@
 
   .boss-arena--draft .boss-ring-outer {
     @apply w-40 h-40 sm:w-44 sm:h-44 -translate-y-2;
-    border: 1.5px solid color-mix(in srgb, var(--color-result-red) 55%, transparent);
+    border: 1.5px solid
+      color-mix(in srgb, var(--color-result-red) 55%, transparent);
   }
 
   .boss-arena--draft .boss-ring-inner {
     @apply w-48 h-48 sm:w-52 sm:h-52 -translate-y-2;
-    border: 1px solid color-mix(in srgb, var(--color-result-red) 16%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--color-result-red) 16%, transparent);
   }
 
   .boss-pedestal {
@@ -271,7 +276,8 @@
       color-mix(in srgb, var(--color-vermelho-500) 6%, transparent) 55%,
       transparent 75%
     );
-    border: 1px solid color-mix(in srgb, var(--color-result-red) 28%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--color-result-red) 28%, transparent);
   }
 
   .boss-pedestal-ring {
@@ -280,15 +286,18 @@
 
   .boss-arena--draft .boss-pedestal-ring {
     @apply flex items-center justify-center w-[82%] h-[74%];
-    border: 1.5px solid color-mix(in srgb, var(--color-danger-soft) 85%, transparent);
+    border: 1.5px solid
+      color-mix(in srgb, var(--color-danger-soft) 85%, transparent);
     box-shadow:
       0 0 12px color-mix(in srgb, var(--color-result-red) 75%, transparent),
-      inset 0 0 10px color-mix(in srgb, var(--color-result-red) 45%, transparent);
+      inset 0 0 10px
+        color-mix(in srgb, var(--color-result-red) 45%, transparent);
   }
 
   .boss-pedestal-inner {
     @apply w-[70%] h-[68%] rounded-[50%];
-    border: 1px solid color-mix(in srgb, var(--color-vermelho-100) 65%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--color-vermelho-100) 65%, transparent);
   }
 
   .boss-sprite-wrapper {
@@ -380,8 +389,10 @@
         var(--color-preto-900) 0%,
         var(--color-preto-950) 100%
       );
-    border: 1px solid color-mix(in srgb, var(--color-vermelho-500) 20%, transparent);
-    box-shadow: 0 8px 32px color-mix(in srgb, var(--color-black) 50%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--color-vermelho-500) 20%, transparent);
+    box-shadow: 0 8px 32px
+      color-mix(in srgb, var(--color-black) 50%, transparent);
   }
 
   .boss-draft-level {
@@ -449,7 +460,8 @@
 
   .pokemon-draft-card--selected {
     @apply border-azul-500 bg-azul-500/20;
-    box-shadow: 0 0 16px color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
+    box-shadow: 0 0 16px
+      color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
     @apply hover:border-azul-500 hover:bg-azul-500/25;
   }
 
@@ -487,7 +499,8 @@
   .draft-footer {
     @apply flex items-end justify-between gap-4 w-full shrink-0 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl;
     @apply bg-preto-900/95 border border-cinza-700/60;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-black) 45%, transparent);
+    box-shadow: 0 8px 24px
+      color-mix(in srgb, var(--color-black) 45%, transparent);
   }
 
   .draft-footer-left {
@@ -588,12 +601,18 @@
 
   .boss-battle-name {
     @apply font-display font-black text-2xl sm:text-4xl leading-none tracking-wide uppercase text-white;
-    filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--color-black) 85%, transparent));
+    filter: drop-shadow(
+      0 2px 8px color-mix(in srgb, var(--color-black) 85%, transparent)
+    );
   }
 
   .boss-battle-level {
     @apply inline-flex items-center whitespace-nowrap px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90;
-    background: color-mix(in srgb, var(--color-surface-overlay) 65%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--color-surface-overlay) 65%,
+      transparent
+    );
     border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
   }
 
@@ -688,7 +707,8 @@
 
   .moves-header-dot {
     @apply w-2 h-2 rounded-full bg-verde-500;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--color-green-500) 80%, transparent);
+    box-shadow: 0 0 8px
+      color-mix(in srgb, var(--color-green-500) 80%, transparent);
   }
 
   .moves-header-hint {
@@ -928,13 +948,21 @@
   /* Tela de Resultado (ResultScreen) */
   .result-screen {
     --result-accent: var(--color-result-green);
-    --result-glow: color-mix(in srgb, var(--color-result-green) 20%, transparent);
+    --result-glow: color-mix(
+      in srgb,
+      var(--color-result-green) 20%,
+      transparent
+    );
     @apply relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
   }
 
   .result-screen--victory {
     --result-accent: var(--color-result-green-light);
-    --result-glow: color-mix(in srgb, var(--color-result-green) 22%, transparent);
+    --result-glow: color-mix(
+      in srgb,
+      var(--color-result-green) 22%,
+      transparent
+    );
     background:
       radial-gradient(
         circle at 50% 0%,
@@ -1024,7 +1052,9 @@
 
   .result-sprite {
     @apply w-full h-full object-contain;
-    filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--color-black) 85%, transparent));
+    filter: drop-shadow(
+      0 14px 22px color-mix(in srgb, var(--color-black) 85%, transparent)
+    );
   }
 
   .result-sprite--defeated {
@@ -1106,7 +1136,8 @@
 
   .next-round-popup {
     @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95;
-    box-shadow: 0 12px 40px color-mix(in srgb, var(--color-black) 65%, transparent);
+    box-shadow: 0 12px 40px
+      color-mix(in srgb, var(--color-black) 65%, transparent);
     animation: next-round-pop 0.14s ease-out;
   }
 
@@ -1140,6 +1171,60 @@
   .next-round-sub {
     @apply text-xs text-cinza-100 mt-0.5;
   }
+
+  /* Modal de Regras (RulesModal) */
+  .rules-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm;
+  }
+
+  .rules-card {
+    @apply flex flex-col w-full max-w-md max-h-[85dvh] rounded-2xl border border-cinza-700/60 bg-preto-900/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)] overflow-hidden;
+    animation: next-round-pop 0.16s ease-out;
+  }
+
+  .rules-header {
+    @apply flex items-center justify-between gap-3 px-5 py-4 border-b border-cinza-700/40 bg-preto-800/50 shrink-0;
+  }
+
+  .rules-title {
+    @apply font-display font-bold text-xl tracking-wide uppercase text-color-texto;
+  }
+
+  .rules-close-btn {
+    @apply flex items-center justify-center w-8 h-8 rounded-full text-cinza-100 bg-preto-800/80 border border-cinza-700/50;
+    @apply hover:text-color-texto hover:bg-cinza-700/60 active:scale-95;
+  }
+
+  .rules-list {
+    @apply flex flex-col divide-y divide-cinza-700/30 px-5 py-2 overflow-y-auto text-sm leading-relaxed text-cinza-100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cinza-700) transparent;
+  }
+
+  .rules-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .rules-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .rules-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-cinza-700);
+    border-radius: 9999px;
+  }
+
+  .rules-item {
+    @apply flex flex-col gap-1 py-3.5;
+  }
+
+  .rules-item-title {
+    @apply font-bold text-color-texto text-sm sm:text-base;
+  }
+
+  .rules-footer {
+    @apply px-5 py-4 border-t border-cinza-700/40 bg-preto-900 shrink-0;
+  }
 }
 
 /* =========================================================
@@ -1148,12 +1233,20 @@
 @keyframes boss-sprite-pulse {
   0%,
   100% {
-    filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent))
-      drop-shadow(0 0 4px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent));
+    filter: drop-shadow(
+        0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent)
+      )
+      drop-shadow(
+        0 0 4px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent)
+      );
   }
   50% {
-    filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent))
-      drop-shadow(0 0 12px color-mix(in srgb, var(--color-vermelho-500) 65%, transparent));
+    filter: drop-shadow(
+        0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent)
+      )
+      drop-shadow(
+        0 0 12px color-mix(in srgb, var(--color-vermelho-500) 65%, transparent)
+      );
   }
 }
 
@@ -1201,20 +1294,28 @@
   100% {
     background-color: var(--color-preto-800);
     border-color: var(--color-cinza-700);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-vermelho-500) 0%, transparent);
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-vermelho-500) 0%, transparent);
   }
   25%,
   65% {
-    background-color: color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--color-vermelho-500) 28%,
+      transparent
+    );
     border-color: var(--color-vermelho-500);
-    box-shadow: 0 0 22px color-mix(in srgb, var(--color-vermelho-500) 55%, transparent);
+    box-shadow: 0 0 22px
+      color-mix(in srgb, var(--color-vermelho-500) 55%, transparent);
   }
 }
 
 @keyframes boss-sprite-hit {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 color-mix(in srgb, var(--color-red-500) 0%, transparent));
+    filter: drop-shadow(
+      0 0 0 color-mix(in srgb, var(--color-red-500) 0%, transparent)
+    );
     transform: translateX(0) scale(1);
   }
   12%,
@@ -1232,8 +1333,12 @@
   70% {
     filter: brightness(1.7) sepia(1) saturate(5) hue-rotate(-35deg)
       drop-shadow(0 0 10px var(--color-hit-red))
-      drop-shadow(0 0 28px color-mix(in srgb, var(--color-red-500) 95%, transparent))
-      drop-shadow(0 0 52px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent));
+      drop-shadow(
+        0 0 28px color-mix(in srgb, var(--color-red-500) 95%, transparent)
+      )
+      drop-shadow(
+        0 0 52px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent)
+      );
   }
 }
 
