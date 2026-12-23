@@ -9,7 +9,7 @@ export function PokemonSprite({ pokemon, pixelated = true, className = "" }) {
       src={src}
       alt={alt}
       loading="lazy"
-      className={`${pixelated ? "pixelated" : ""} ${className}`.trim()}
+      className={`object-contain ${pixelated ? "pixelated" : ""} ${className}`}
     />
   );
 }

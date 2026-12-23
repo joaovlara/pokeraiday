@@ -47,8 +47,7 @@
   --color-sucesso: #16803c;
   --color-aviso: #b45309;
 
-  /* Cores Gerais*/
-
+  /* Cores Gerais */
   --color-color-texto: #ffffff;
 
   /* Animações */
@@ -97,9 +96,6 @@
   }
 
   .game-header {
-    @apply w-full flex justify-center items-center;
-  }
-  .game-header {
     @apply w-full flex flex-col justify-center items-center gap-3;
   }
 
@@ -118,16 +114,13 @@
   .badge {
     @apply px-5 py-1 rounded-full bg-vermelho-700 text-cinza-50 text-xs sm:text-sm font-bold tracking-widest uppercase border border-vermelho-500/40;
   }
+
   .boss-card {
     @apply relative flex flex-col items-center justify-center w-full max-w-md mx-auto py-6 px-4 overflow-hidden;
   }
 
   .boss-arena {
     @apply relative flex flex-col items-center justify-end w-full h-80 sm:h-96 mb-5;
-  }
-
-  .boss-glow {
-    @apply absolute inset-0 m-auto w-72 h-72 rounded-full bg-vermelho-700/35 blur-3xl pointer-events-none;
   }
 
   .boss-ring {
@@ -155,6 +148,34 @@
     @apply absolute bottom-6 z-20 flex items-end justify-center pointer-events-none;
   }
 
+  /* Pulsar vermelho forte contornando o sprite do Pokémon */
+  .boss-sprite-pulse {
+    animation: boss-sprite-pulse 1.8s ease-in-out infinite;
+  }
+
+  /* Luz vermelha bem forte passando dentro da silhueta do sprite */
+  .boss-sprite-shine {
+    @apply absolute inset-0 pointer-events-none z-30;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    background: linear-gradient(
+      120deg,
+      transparent 20%,
+      rgba(255, 45, 45, 0.95) 45%,
+      rgba(255, 255, 255, 0.9) 50%,
+      rgba(255, 45, 45, 0.95) 55%,
+      transparent 80%
+    );
+    background-size: 250% 250%;
+    animation: boss-sprite-sweep 2s ease-in-out infinite;
+    mix-blend-mode: screen;
+    filter: brightness(1.3);
+  }
+
   .boss-info {
     @apply flex items-center justify-center gap-3 mb-3;
   }
@@ -172,5 +193,66 @@
   .pixelated {
     image-rendering: pixelated;
     image-rendering: crisp-edges;
+  }
+
+  .animate-boss-float {
+    animation: boss-float 3.5s ease-in-out infinite;
+  }
+}
+
+@keyframes boss-sprite-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85))
+      drop-shadow(0 0 8px rgba(220, 38, 38, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85))
+      drop-shadow(0 0 24px rgba(255, 40, 40, 1))
+      drop-shadow(0 0 40px rgba(220, 38, 38, 0.9));
+  }
+}
+
+@keyframes boss-sprite-sweep {
+  0% {
+    background-position: 160% 160%;
+  }
+  100% {
+    background-position: -60% -60%;
+  }
+}
+
+@keyframes boss-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hit-flash {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(2.2);
+  }
+}
+
+@keyframes hit-flash-red {
+  0%,
+  100% {
+    background-color: var(--color-preto-800);
+    border-color: var(--color-cinza-700);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+  25%,
+  65% {
+    background-color: rgba(220, 38, 38, 0.28);
+    border-color: var(--color-vermelho-500);
+    box-shadow: 0 0 22px rgba(220, 38, 38, 0.55);
   }
 }

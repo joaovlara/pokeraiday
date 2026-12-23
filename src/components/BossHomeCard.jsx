@@ -2,21 +2,39 @@ import { TypeIcon } from "./TypeIcon";
 import { PokemonSprite } from "./PokemonSprite";
 
 export function BossHomeCard({ boss }) {
+  const spriteSrc = boss?.sprite || boss?.officialArtwork;
+
   return (
     <section className="boss-card">
       <div className="boss-arena">
-        <div aria-hidden="true" className="boss-glow" />
+        {/* Anéis finos concêntricos atrás do boss */}
         <div aria-hidden="true" className="boss-ring boss-ring-outer" />
         <div aria-hidden="true" className="boss-ring boss-ring-inner" />
 
+        {/* Pedestal 3D com borda neon vermelha */}
         <div aria-hidden="true" className="boss-pedestal">
           <div className="boss-pedestal-ring" />
         </div>
+
+        {/* Sprite do Pokémon posicionado sobre o pedestal */}
         <div className="boss-sprite-wrapper">
-          <PokemonSprite
-            pokemon={boss}
-            className="w-72 h-72 sm:w-80 sm:h-80 object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.85)]"
-          />
+          <div className="relative w-72 h-72 sm:w-80 sm:h-80">
+            <PokemonSprite
+              pokemon={boss}
+              pixelated
+              className="w-full h-full object-contain boss-sprite-pulse"
+            />
+
+            {/* Camada de luz vermelha recortada exatamente no formato do sprite */}
+            <div
+              aria-hidden="true"
+              className="boss-sprite-shine"
+              style={{
+                WebkitMaskImage: `url(${spriteSrc})`,
+                maskImage: `url(${spriteSrc})`,
+              }}
+            />
+          </div>
         </div>
       </div>
 
