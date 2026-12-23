@@ -285,13 +285,13 @@
   }
 
   .boss-arena:not(.boss-arena--draft, .boss-arena--battle) .boss-ring-outer {
-    width: calc(var(--arena) * 0.9);
-    height: calc(var(--arena) * 0.9);
+    @apply size-[calc(var(--arena)*0.9)];
+    @apply lg:size-[calc(var(--home-arena)*0.95)] lg:translate-none;
   }
 
   .boss-arena:not(.boss-arena--draft, .boss-arena--battle) .boss-ring-inner {
-    width: calc(var(--arena) * 0.7);
-    height: calc(var(--arena) * 0.7);
+    @apply size-[calc(var(--arena)*0.7)];
+    @apply lg:size-[calc(var(--home-arena)*0.75)] lg:translate-none;
   }
 
   .boss-pedestal {
@@ -667,14 +667,20 @@
   /* BossArena centralizada normalmente no fundo */
   .boss-arena--battle {
     @apply relative z-0 flex items-center justify-center w-48 sm:w-56 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
-    --arena: clamp(8rem, 23dvh, 16rem);
-    height: var(--arena);
+    @apply [--arena:clamp(8rem,23dvh,16rem)] h-(--arena);
+    @apply lg:[--arena:clamp(11rem,50dvh,26rem)] lg:w-full lg:translate-none;
+  }
+
+  .boss-arena--battle .boss-ring-outer {
+    @apply lg:size-[calc(var(--arena)*0.9)];
+  }
+
+  .boss-arena--battle .boss-ring-inner {
+    @apply lg:size-[calc(var(--arena)*0.7)];
   }
 
   .boss-sprite-size--battle {
-    @apply relative;
-    width: calc(var(--arena) * 0.85);
-    height: calc(var(--arena) * 0.85);
+    @apply relative size-[calc(var(--arena)*0.85)];
   }
 
   /* Cartão do Pokémon ativo na batalha */
@@ -684,8 +690,12 @@
 
   .active-pokemon-sprite-wrap {
     @apply relative flex items-center justify-center shrink-0;
-    width: clamp(5rem, 13dvh, 8rem);
-    height: clamp(5rem, 13dvh, 8rem);
+    @apply size-[clamp(5rem,13dvh,8rem)];
+    @apply lg:size-[clamp(8rem,24dvh,13rem)];
+  }
+
+  .active-pokemon-sprite-wrap img {
+    @apply lg:size-full lg:object-contain;
   }
 
   /* Base/anel verde embaixo do sprite */
@@ -1003,7 +1013,7 @@
       var(--color-result-green) 20%,
       transparent
     );
-    @apply relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
+    @apply relative flex justify-center w-full h-dvh px-5 py-[clamp(0.75rem,3dvh,2rem)] overflow-x-hidden overflow-y-auto bg-preto-950;
   }
 
   .result-screen--victory {
@@ -1035,12 +1045,12 @@
   }
 
   .result-card {
-    @apply flex flex-col items-center w-full max-w-sm text-center;
+    @apply flex flex-col items-center w-full max-w-sm my-auto text-center;
   }
 
   /* Anel duplo com o ícone */
   .result-icon-outer {
-    @apply flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full mb-6;
+    @apply flex items-center justify-center size-[clamp(4rem,13dvh,7rem)] shrink-0 rounded-full mb-[clamp(0.5rem,2.5dvh,1.5rem)];
     @apply border border-(--result-accent)/28;
     background: radial-gradient(
       circle,
@@ -1050,7 +1060,7 @@
   }
 
   .result-icon-inner {
-    @apply flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full;
+    @apply flex items-center justify-center size-[72%] rounded-full;
     @apply border-[1.5px] border-(--result-accent)/60;
     @apply bg-(--result-accent)/10;
     color: var(--result-accent);
@@ -1058,11 +1068,11 @@
   }
 
   .result-title {
-    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto leading-none mb-2.5;
+    @apply font-display font-black text-[clamp(1.875rem,6dvh,3rem)] tracking-wider uppercase text-color-texto leading-none mb-[clamp(0.25rem,1.2dvh,0.625rem)];
   }
 
   .result-subtitle {
-    @apply text-sm sm:text-base text-cinza-100 mb-6;
+    @apply text-sm sm:text-base text-cinza-100 mb-[clamp(0.5rem,2.5dvh,1.5rem)];
   }
 
   .result-subtitle strong {
@@ -1071,17 +1081,17 @@
 
   /* Palco e anéis do Boss */
   .result-stage {
-    @apply relative flex flex-col items-center justify-end w-full h-56 sm:h-64 mb-8;
+    @apply relative flex flex-col items-center justify-end w-full h-[clamp(8rem,28dvh,16rem)] shrink-0 mb-[clamp(0.75rem,3dvh,2rem)];
   }
 
   .result-stage-glow {
-    @apply absolute inset-0 m-auto w-56 h-56 rounded-full pointer-events-none;
+    @apply absolute inset-0 m-auto h-full aspect-square rounded-full pointer-events-none;
     background: radial-gradient(circle, var(--result-glow) 0%, transparent 70%);
     @apply blur-[18px];
   }
 
   .result-pedestal {
-    @apply relative z-10 flex items-center justify-center w-64 sm:w-72 h-14 sm:h-16 rounded-[50%] pointer-events-none;
+    @apply relative z-10 flex items-center justify-center w-64 sm:w-72 h-[22%] rounded-[50%] pointer-events-none;
     @apply border border-(--result-accent)/28;
     background: radial-gradient(
       ellipse at center,
@@ -1096,7 +1106,7 @@
   }
 
   .result-sprite-wrap {
-    @apply absolute bottom-5 z-20 flex items-end justify-center w-44 h-44 sm:w-52 sm:h-52 pointer-events-none;
+    @apply absolute bottom-[9%] z-20 flex items-end justify-center h-[80%] aspect-square pointer-events-none;
   }
 
   .result-sprite {
@@ -1110,7 +1120,7 @@
 
   /* Estatísticas (Rodadas / Sobreviventes) */
   .result-stats {
-    @apply grid grid-cols-2 w-full py-5 mb-6 border-t border-cinza-700/40;
+    @apply grid grid-cols-2 w-full py-[clamp(0.5rem,2dvh,1.25rem)] mb-[clamp(0.5rem,2.5dvh,1.5rem)] border-t border-cinza-700/40;
   }
 
   .result-stat {
