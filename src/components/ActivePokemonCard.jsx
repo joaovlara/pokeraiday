@@ -1,8 +1,14 @@
 import { HealthBar } from "./HealthBar";
 import { TypeIcon } from "./TypeIcon";
 import { PokemonSprite } from "./PokemonSprite";
+import { NextRoundPopup } from "./NextRoundPopup";
 
-export function ActivePokemonCard({ pokemon, isHit = false, isAttacking = false }) {
+export function ActivePokemonCard({
+  pokemon,
+  isHit = false,
+  isAttacking = false,
+  onNextRound,
+}) {
   return (
     <div className={isHit ? "animate-hit-red" : ""}>
       {pokemon ? (
@@ -43,9 +49,7 @@ export function ActivePokemonCard({ pokemon, isHit = false, isAttacking = false 
           </div>
         </div>
       ) : (
-        <p className="active-pokemon-waiting">
-          Aguardando contra-ataque do Boss...
-        </p>
+        <NextRoundPopup onNextRound={onNextRound} />
       )}
     </div>
   );

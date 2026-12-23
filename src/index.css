@@ -1051,6 +1051,49 @@
   .loading-message {
     @apply text-sm sm:text-base font-medium text-cinza-100 text-center animate-pulse;
   }
+
+  /* Popup de Próxima Rodada */
+  .next-round-overlay {
+    --nr-accent: var(--color-azul-500);
+    --nr-glow: rgba(37, 99, 235, 0.25);
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] pointer-events-none;
+  }
+
+  .next-round-popup {
+    @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)];
+    animation: next-round-pop 0.14s ease-out;
+  }
+
+  .next-round-icon-outer {
+    @apply flex items-center justify-center w-16 h-16 rounded-full mb-3;
+    border: 1px solid color-mix(in srgb, var(--nr-accent) 25%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--nr-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .next-round-icon-inner {
+    @apply flex items-center justify-center w-11 h-11 rounded-full;
+    border: 1.5px solid color-mix(in srgb, var(--nr-accent) 50%, transparent);
+    background-color: color-mix(in srgb, var(--nr-accent) 10%, transparent);
+    color: var(--nr-accent);
+    box-shadow: 0 0 20px var(--nr-glow);
+  }
+
+  .next-round-hourglass {
+    @apply w-5 h-5;
+    animation: hourglass-flip 0.7s ease-in-out infinite;
+  }
+
+  .next-round-label {
+    @apply font-display font-bold text-lg tracking-wider uppercase text-color-texto;
+  }
+
+  .next-round-sub {
+    @apply text-xs text-cinza-100 mt-0.5;
+  }
 }
 
 /* =========================================================
@@ -1145,5 +1188,30 @@
       drop-shadow(0 0 10px rgba(255, 20, 20, 1))
       drop-shadow(0 0 28px rgba(255, 0, 0, 0.95))
       drop-shadow(0 0 52px rgba(220, 38, 38, 0.85));
+  }
+}
+
+@keyframes hourglass-flip {
+  0%,
+  35% {
+    transform: rotate(0deg);
+  }
+  50%,
+  85% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes next-round-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
