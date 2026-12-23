@@ -59,7 +59,7 @@
 
 @layer base {
   body {
-    @apply bg-preto-900 text-color-texto;
+    @apply bg-preto-950 text-color-texto;
   }
 
   h1 {
@@ -81,6 +81,19 @@
     @apply flex items-center justify-center gap-2 w-full py-3 text-sm sm:py-4 sm:text-base rounded-lg bg-cinza-700 text-color-texto;
     @apply hover:bg-cinza-100 hover:text-preto-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul-500 focus-visible:ring-offset-2 focus-visible:ring-offset-preto-900;
     @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-cinza-700 disabled:hover:text-color-texto;
+  }
+
+  .button-primary {
+    @apply rounded-full font-bold uppercase tracking-wider text-color-texto;
+    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/80 shadow-[0_6px_20px_rgba(220,38,38,0.45)];
+    @apply hover:from-vermelho-500 hover:to-vermelho-600 hover:text-color-texto active:scale-[0.99];
+    @apply focus-visible:ring-vermelho-500;
+  }
+
+  .button-secondary {
+    @apply rounded-full font-semibold text-color-texto;
+    @apply bg-preto-800/80 border border-cinza-700;
+    @apply hover:bg-cinza-700/80 hover:text-color-texto active:scale-[0.99];
   }
 
   .game-header {

@@ -9,19 +9,30 @@ export function HomeScreen({ boss, onChallenge }) {
   const [showRules, setShowRules] = useState(false);
 
   return (
-    <main className="page-shell">
+    <main className="page-shell items-center justify-between max-w-md mx-auto">
       <GameHeader />
-      <BossHomeCard boss={boss} />
-      <div className="space-y-3">
-        <Button 
-          icon={Swords} 
-          OnClick={onChallenge} 
-          Text="DESAFIAR" />
+
+      <div className="flex-1 flex items-center justify-center w-full">
+        <BossHomeCard boss={boss} />
+      </div>
+
+      <div className="w-full space-y-3">
+        <Button
+          icon={Swords}
+          OnClick={onChallenge}
+          Text="DESAFIAR"
+          Class="button-primary"
+        />
         <Button
           icon={HelpCircle}
           OnClick={() => setShowRules(true)}
           Text="Como Jogar?"
+          Class="button-secondary"
         />
+
+        <p className="pt-2 text-center text-xs text-cinza-100/70">
+          Dica: Escolha bem seus Pokémon, cada rodada conta!
+        </p>
       </div>
 
       <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} />
