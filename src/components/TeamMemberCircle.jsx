@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock, Sword } from "lucide-react";
 import { PokemonSprite } from "./PokemonSprite";
 
 export function TeamMemberCircle({
@@ -62,6 +62,15 @@ export function TeamMemberCircle({
           )}
         </div>
       </div>
+
+      {isHit && (
+        <span
+          aria-hidden="true"
+          className="team-member-status team-member-status--hit"
+        >
+          <Sword className="h-3.5 w-3.5" strokeWidth={2.5} />
+        </span>
+      )}
     </button>
   );
 }

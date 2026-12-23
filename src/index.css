@@ -973,6 +973,16 @@
     @apply bg-black/40 text-neutral-300;
   }
 
+  .team-member-status {
+    @apply pointer-events-none absolute -right-1 -bottom-1 z-30 flex h-6 w-6 items-center justify-center rounded-full border-2 border-preto-950 shadow-lg;
+  }
+
+  .team-member-status--hit {
+    @apply bg-vermelho-500 text-white;
+    box-shadow: 0 0 12px
+      color-mix(in srgb, var(--color-vermelho-500) 75%, transparent);
+  }
+
   /* Registro da Batalha (BattleLog) */
   .battle-log {
     @apply flex flex-col w-full h-full min-h-0 p-3 sm:p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
