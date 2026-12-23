@@ -1,6 +1,7 @@
 import { Swords } from "lucide-react";
 import { BossDraftCard } from "../components/BossDraftCard";
-import { PokemonCard } from "../components/PokemonCard";
+import { PokemonDraftCard } from "../components/PokemonDraftCard";
+import { PokemonSprite } from "../components/PokemonSprite";
 import { Button } from "../components/Button";
 import { GAME_CONFIG } from "../utils/constants";
 
@@ -12,6 +13,10 @@ export function DraftScreen({
   onToggleSelection,
   onConfirmTeam,
 }) {
+  const selectedTeam = selectedUids
+    .map((uid) => pool.find((p) => p.uid === uid))
+    .filter(Boolean);
+
   return (
     <div className="draft-screen">
       <header className="draft-header">
@@ -23,7 +28,7 @@ export function DraftScreen({
         </p>
       </header>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-5">
         <BossDraftCard boss={boss} />
 
         <section className="draft-grid">
@@ -33,7 +38,7 @@ export function DraftScreen({
               selectedUids.length >= GAME_CONFIG.TEAM_SIZE && !isSelected;
 
             return (
-              <PokemonCard
+              <PokemonDraftCard
                 key={pokemon.uid}
                 pokemon={pokemon}
                 isSelected={isSelected}
@@ -45,19 +50,45 @@ export function DraftScreen({
         </section>
       </div>
 
-      <footer>
-        <div>
-          Selecionados:
-          <strong>
-            {selectedUids.length}/{GAME_CONFIG.TEAM_SIZE}
-          </strong>
-          <Button
-            icon={Swords}
-            onClick={onConfirmTeam}
-            disabled={!canConfirmTeam}
-            text="INICIAR BATALHA"
-          />
+      <footer className="draft-footer">
+        <div className="draft-footer-left">
+          <div className="draft-footer-count">
+            Selecionados:{" "}
+            <strong>
+              {selectedUids.length}/{GAME_CONFIG.TEAM_SIZE}
+            </strong>
+          </div>
+
+          <div className="draft-footer-slots">
+            {Array.from({ length: GAME_CONFIG.TEAM_SIZE }).map((_, index) => {
+              const member = selectedTeam[index];
+              return (
+                <div
+                  key={member ? member.uid : `empty-${index}`}
+                  className={`draft-footer-slot ${
+                    member ? "draft-footer-slot--filled" : ""
+                  }`}
+                >
+                  {member && (
+                    <PokemonSprite
+                      pokemon={member}
+                      pixelated
+                      className="w-8 h-8 object-contain"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
+
+        <Button
+          icon={Swords}
+          onClick={onConfirmTeam}
+          disabled={!canConfirmTeam}
+          text="INICIAR BATALHA"
+          className="button-primary !w-auto px-6 sm:px-8 py-3 shrink-0"
+        />
       </footer>
     </div>
   );
