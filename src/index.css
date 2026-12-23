@@ -416,22 +416,17 @@
     @apply grid grid-cols-2 gap-3;
   }
 
-  /* Rodapé com contador, miniaturas e botão */
   .draft-footer {
-    @apply flex items-center justify-between gap-4 w-full px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl;
+    @apply flex items-end justify-between gap-4 w-full shrink-0 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl;
     @apply bg-preto-900/95 border border-cinza-700/60 shadow-[0_8px_24px_rgba(0,0,0,0.45)];
   }
 
   .draft-footer-left {
-    @apply flex flex-col gap-2 min-w-0;
+    @apply flex flex-col gap-2 shrink-0;
   }
 
   .draft-footer-count {
-    @apply text-sm text-cinza-100 leading-none;
-  }
-
-  .draft-footer-count strong {
-    @apply font-bold text-color-texto;
+    @apply text-sm text-cinza-100 leading-none whitespace-nowrap;
   }
 
   .draft-footer-slots {
@@ -439,12 +434,23 @@
   }
 
   .draft-footer-slot {
-    @apply flex items-center justify-center w-9 h-9 rounded-lg border overflow-hidden;
+    @apply flex items-center justify-center w-9 h-9 aspect-square shrink-0 rounded-lg border overflow-hidden;
     @apply bg-preto-800/80 border-cinza-700/70;
   }
 
   .draft-footer-slot--filled {
-    @apply border-vermelho-500/60 bg-vermelho-700/15;
+    @apply border-azul-500/70 bg-azul-500/15;
+  }
+
+  /* Botão de iniciar batalha ajustado à largura restante */
+  .draft-btn {
+    @apply inline-flex items-center justify-center gap-2 w-auto flex-1 max-w-xs px-4 sm:px-6 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white whitespace-nowrap;
+    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/90;
+    box-shadow:
+      0 6px 20px rgba(220, 38, 38, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    @apply hover:from-vermelho-500 hover:to-vermelho-600 active:scale-[0.98];
+    @apply disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:from-vermelho-500 disabled:hover:to-vermelho-700 disabled:active:scale-100;
   }
 }
 

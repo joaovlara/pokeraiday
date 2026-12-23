@@ -1,8 +1,6 @@
-import { Swords } from "lucide-react";
 import { BossDraftCard } from "../components/BossDraftCard";
 import { PokemonDraftCard } from "../components/PokemonDraftCard";
-import { PokemonSprite } from "../components/PokemonSprite";
-import { Button } from "../components/Button";
+import { DraftFooter } from "../components/DraftFooter";
 import { GAME_CONFIG } from "../utils/constants";
 
 export function DraftScreen({
@@ -28,10 +26,10 @@ export function DraftScreen({
         </p>
       </header>
 
-      <div className="flex flex-col gap-5">
-
-        {/* BOSS */}
-        <BossDraftCard boss={boss} />
+      <div className="flex flex-col gap-3 flex-1 min-h-0 min-w-0 w-full">
+        <div className="shrink-0 w-full">
+          <BossDraftCard boss={boss} />
+        </div>
 
         <section className="draft-grid">
           {pool.map((pokemon) => {
@@ -52,46 +50,12 @@ export function DraftScreen({
         </section>
       </div>
 
-      <footer className="draft-footer">
-        <div className="draft-footer-left">
-          <div className="draft-footer-count">
-            Selecionados:{" "}
-            <strong>
-              {selectedUids.length}/{GAME_CONFIG.TEAM_SIZE}
-            </strong>
-          </div>
-
-          <div className="draft-footer-slots">
-            {Array.from({ length: GAME_CONFIG.TEAM_SIZE }).map((_, index) => {
-              const member = selectedTeam[index];
-              return (
-                <div
-                  key={member ? member.uid : `empty-${index}`}
-                  className={`draft-footer-slot ${
-                    member ? "draft-footer-slot--filled" : ""
-                  }`}
-                >
-                  {member && (
-                    <PokemonSprite
-                      pokemon={member}
-                      pixelated
-                      className="w-8 h-8 object-contain"
-                    />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <Button
-          icon={Swords}
-          onClick={onConfirmTeam}
-          disabled={!canConfirmTeam}
-          text="INICIAR BATALHA"
-          className="button-primary w-auto px-6 sm:px-8 py-3 shrink-0"
-        />
-      </footer>
+      <DraftFooter
+        selectedTeam={selectedTeam}
+        teamSize={GAME_CONFIG.TEAM_SIZE}
+        canConfirmTeam={canConfirmTeam}
+        onConfirmTeam={onConfirmTeam}
+      />
     </div>
   );
 }
