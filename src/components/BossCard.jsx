@@ -1,17 +1,16 @@
 import { TypeIcon } from "./TypeIcon";
 import { HealthBar } from "./HealthBar";
 import { PokemonSprite } from "./PokemonSprite";
+import { BossArena } from "./BossArena";
 
 export function BossCard({
   boss,
   variant = "home", // 'home' | 'draft' | 'battle'
   isHit = false,
 }) {
-  const isBattle = variant === "battle";
-  const isDraft = variant === "draft";
   const spriteSrc = boss?.sprite || boss?.officialArtwork;
 
-  if (isBattle) {
+  if (variant === "battle") {
     return (
       <section>
         {/* Topo: Nome + Nível + Etiqueta */}
@@ -49,7 +48,7 @@ export function BossCard({
     );
   }
 
-  if (isDraft) {
+  if (variant === "draft") {
     return (
       <section className="boss-draft-card">
         <span className="boss-draft-level">Nível {boss.level}</span>
@@ -99,40 +98,7 @@ export function BossCard({
           )}
         </div>
 
-        {/* Coluna direita: mini arena + sprite animado */}
-        <div className="boss-draft-arena">
-          <div
-            aria-hidden="true"
-            className="boss-draft-ring boss-draft-ring-outer"
-          />
-          <div
-            aria-hidden="true"
-            className="boss-draft-ring boss-draft-ring-inner"
-          />
-
-          <div aria-hidden="true" className="boss-draft-pedestal">
-            <div className="boss-draft-pedestal-ring" />
-          </div>
-
-          <div className="boss-draft-sprite-wrapper animate-boss-float">
-            <div className="relative w-40 h-40 sm:w-44 sm:h-44">
-              <PokemonSprite
-                pokemon={boss}
-                pixelated
-                className="w-full h-full object-contain boss-sprite-pulse"
-              />
-
-              <div
-                aria-hidden="true"
-                className="boss-sprite-shine"
-                style={{
-                  WebkitMaskImage: `url(${spriteSrc})`,
-                  maskImage: `url(${spriteSrc})`,
-                }}
-              />
-            </div>
-          </div>
-        </div>
+        <BossArena boss={boss} variant="draft" />
       </section>
     );
   }
