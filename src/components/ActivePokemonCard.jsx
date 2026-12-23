@@ -4,26 +4,32 @@ import { PokemonSprite } from "./PokemonSprite";
 
 export function ActivePokemonCard({ pokemon, isHit = false }) {
   return (
-    <div>
+    <div className={isHit ? "animate-hit-red" : ""}>
       {pokemon ? (
-        <div>
-          {/* Caixa do Sprite em destaque */}
-          <div>
-            <PokemonSprite pokemon={pokemon} />
+        <div className="active-pokemon-card">
+          {/* Caixa do Sprite em destaque com anel verde na base */}
+          <div className="active-pokemon-sprite-wrap">
+            <div className="active-pokemon-ring" />
+            <div className="relative z-10 w-full h-full flex items-center justify-center">
+              <PokemonSprite pokemon={pokemon} />
+            </div>
           </div>
 
-          {/* Info: Nome, Tipos, Nível e HP */}
-          <div>
-            <div>
-              <div>
-                <h3>{pokemon.name.replace(/-/g, " ")}</h3>
-                <div>
-                  {pokemon.types.map((type) => (
-                    <TypeIcon key={type} type={type} size="md" />
-                  ))}
-                </div>
+          {/* Info: Nome, Nível, Tipos e HP */}
+          <div className="active-pokemon-info">
+            <div className="active-pokemon-header">
+              <div className="active-pokemon-title-group">
+                <h3 className="active-pokemon-name">
+                  {pokemon.name.replace(/-/g, " ")}
+                </h3>
+                <span className="active-pokemon-level">Nv. {pokemon.level}</span>
               </div>
-              <span>Nv. {pokemon.level}</span>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                {pokemon.types.map((type) => (
+                  <TypeIcon key={type} type={type} size="md" />
+                ))}
+              </div>
             </div>
 
             <HealthBar
@@ -34,7 +40,9 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
           </div>
         </div>
       ) : (
-        <p>Aguardando contra-ataque do Boss...</p>
+        <p className="active-pokemon-waiting">
+          Aguardando contra-ataque do Boss...
+        </p>
       )}
     </div>
   );

@@ -564,6 +564,46 @@
   .boss-sprite-size--battle {
     @apply relative w-40 h-40 sm:w-48 sm:h-48;
   }
+
+  /* Cartão do Pokémon ativo na batalha */
+  .active-pokemon-card {
+    @apply flex items-center gap-3 sm:gap-4 w-full py-2 sm:py-3 rounded-2xl;
+  }
+
+  .active-pokemon-sprite-wrap {
+    @apply relative flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 shrink-0;
+  }
+
+  /* Base/anel verde embaixo do sprite */
+  .active-pokemon-ring {
+    @apply absolute bottom-1 w-16 h-5 sm:w-20 sm:h-6 rounded-[50%] border border-verde-500/80 bg-verde-500/10 shadow-[0_0_16px_rgba(34,197,94,0.4)] pointer-events-none;
+  }
+
+  .active-pokemon-info {
+    @apply flex flex-col justify-center flex-1 min-w-0 gap-2;
+  }
+
+  .active-pokemon-header {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .active-pokemon-title-group {
+    @apply flex items-center gap-2 min-w-0;
+  }
+
+  .active-pokemon-name {
+    @apply font-display font-bold text-xl sm:text-2xl leading-none text-white truncate;
+  }
+
+  .active-pokemon-level {
+    @apply inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90 shrink-0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .active-pokemon-waiting {
+    @apply w-full py-6 text-center text-sm sm:text-base font-medium text-cinza-100/80;
+  }
 }
 
 /* =========================================================
