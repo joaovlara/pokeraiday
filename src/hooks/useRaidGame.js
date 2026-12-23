@@ -26,14 +26,23 @@ export function useRaidGame() {
   // Estados visuais rápidos para animações (screen shake / flash)
   const [bossHit, setBossHit] = useState(false);
   const [hitPokemonUid, setHitPokemonUid] = useState(null);
+  const [attackingPokemonUid, setAttackingPokemonUid] = useState(null);
 
   // Evita que um setTimeout dispare após reiniciar a partida
   const bossTimeoutRef = useRef(null);
+  const attackTimeoutRef = useRef(null);
 
   const clearBossTimer = () => {
     if (bossTimeoutRef.current) {
       clearTimeout(bossTimeoutRef.current);
       bossTimeoutRef.current = null;
+    }
+  };
+
+  const clearAttackTimer = () => {
+    if (attackTimeoutRef.current) {
+      clearTimeout(attackTimeoutRef.current);
+      attackTimeoutRef.current = null;
     }
   };
 
@@ -49,6 +58,8 @@ export function useRaidGame() {
    */
   const startNewRaid = useCallback(async () => {
     clearBossTimer();
+    clearAttackTimer();
+    setAttackingPokemonUid(null);
     setPhase("loading");
     setError(null);
     setSelectedUids([]);
@@ -71,7 +82,10 @@ export function useRaidGame() {
 
   useEffect(() => {
     startNewRaid();
-    return () => clearBossTimer();
+    return () => {
+      clearBossTimer();
+      clearAttackTimer();
+    };
   }, [startNewRaid]);
 
   /**
@@ -214,11 +228,19 @@ export function useRaidGame() {
    */
   const attackBoss = useCallback(
     (pokemonUid, move) => {
-      if (phase !== "battle" || turn !== "player" || !boss) return;
+      if (
+        phase !== "battle" ||
+        turn !== "player" ||
+        !boss ||
+        attackingPokemonUid
+      ) {
+        return;
+      }
 
       const attacker = team.find((p) => p.uid === pokemonUid);
       if (!attacker || attacker.currentHp <= 0 || attacker.hasActed) return;
 
+      setAttackingPokemonUid(pokemonUid);
       const result = calculateDamage(attacker, boss, move);
       const appliedDamage = Math.min(result.damage, boss.currentHp);
       const newBossHp = Math.max(0, boss.currentHp - appliedDamage);
@@ -264,21 +286,29 @@ export function useRaidGame() {
 
       // Verifica vitória imediata
       if (newBossHp === 0) {
-        setPhase("victory");
-        addLog(`${formatName(boss.name)} foi derrotado! Vitória!`, "victory");
+        attackTimeoutRef.current = setTimeout(() => {
+          attackTimeoutRef.current = null;
+          setAttackingPokemonUid(null);
+          setPhase("victory");
+          addLog(`${formatName(boss.name)} foi derrotado! Vitória!`, "victory");
+        }, 500);
         return;
       }
 
       // Verifica se ainda há Pokémon vivos que não atacaram nesta rodada
       const nextReady = updatedTeam.find((p) => p.currentHp > 0 && !p.hasActed);
-      if (nextReady) {
-        setActivePokemonUid(nextReady.uid);
-      } else {
-        setActivePokemonUid(null);
-        executeBossTurn(updatedTeam, updatedBoss);
-      }
+      attackTimeoutRef.current = setTimeout(() => {
+        attackTimeoutRef.current = null;
+        setAttackingPokemonUid(null);
+        if (nextReady) {
+          setActivePokemonUid(nextReady.uid);
+        } else {
+          setActivePokemonUid(null);
+          executeBossTurn(updatedTeam, updatedBoss);
+        }
+      }, 500);
     },
-    [phase, turn, boss, team, addLog, executeBossTurn]
+    [phase, turn, boss, team, addLog, executeBossTurn, attackingPokemonUid]
   );
 
   /**
@@ -286,13 +316,13 @@ export function useRaidGame() {
    */
   const selectActivePokemon = useCallback(
     (uid) => {
-      if (turn !== "player") return;
+      if (turn !== "player" || attackingPokemonUid) return;
       const target = team.find((p) => p.uid === uid);
       if (target && target.currentHp > 0 && !target.hasActed) {
         setActivePokemonUid(uid);
       }
     },
-    [team, turn]
+    [team, turn, attackingPokemonUid]
   );
 
   const activePokemon = team.find((p) => p.uid === activePokemonUid) || null;
@@ -312,6 +342,7 @@ export function useRaidGame() {
     battleLog,
     bossHit,
     hitPokemonUid,
+    attackingPokemonUid,
     aliveCount,
     canConfirmTeam: selectedUids.length === GAME_CONFIG.TEAM_SIZE,
     startNewRaid,

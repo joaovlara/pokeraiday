@@ -2,7 +2,7 @@ import { HealthBar } from "./HealthBar";
 import { TypeIcon } from "./TypeIcon";
 import { PokemonSprite } from "./PokemonSprite";
 
-export function ActivePokemonCard({ pokemon, isHit = false }) {
+export function ActivePokemonCard({ pokemon, isHit = false, isAttacking = false }) {
   return (
     <div className={isHit ? "animate-hit-red" : ""}>
       {pokemon ? (
@@ -11,7 +11,10 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
           <div className="active-pokemon-sprite-wrap">
             <div className="active-pokemon-ring" />
             <div className="relative z-10 w-full h-full flex items-center justify-center">
-              <PokemonSprite pokemon={pokemon} />
+              <PokemonSprite
+                pokemon={pokemon}
+                className={`w-full h-full ${isAttacking ? "pokemon-attack-grow" : ""}`}
+              />
             </div>
           </div>
 

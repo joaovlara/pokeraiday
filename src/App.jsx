@@ -44,6 +44,7 @@ export default function App() {
           battleLog={game.battleLog}
           bossHit={game.bossHit}
           hitPokemonUid={game.hitPokemonUid}
+          attackingPokemonUid={game.attackingPokemonUid}
           onSelectPokemon={game.selectActivePokemon}
           onAttack={game.attackBoss}
         />

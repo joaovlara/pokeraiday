@@ -14,6 +14,7 @@ export function BattleScreen({
   battleLog,
   bossHit,
   hitPokemonUid,
+  attackingPokemonUid,
   onSelectPokemon,
   onAttack,
 }) {
@@ -48,13 +49,14 @@ export function BattleScreen({
               <ActivePokemonCard
                 pokemon={activePokemon}
                 isHit={activePokemon?.uid === hitPokemonUid}
+                isAttacking={activePokemon?.uid === attackingPokemonUid}
               />
             </div>
 
             <div className="shrink-0">
               <MovesGrid
                 moves={activePokemon?.moves}
-                disabled={isBossTurn || !activePokemon}
+                disabled={isBossTurn || !activePokemon || !!attackingPokemonUid}
                 onAttack={(move) => onAttack(activePokemon.uid, move)}
               />
             </div>
@@ -73,7 +75,7 @@ export function BattleScreen({
               key={pokemon.uid}
               pokemon={pokemon}
               isSelected={pokemon.uid === activePokemonUid && !isBossTurn}
-              disabled={isBossTurn}
+              disabled={isBossTurn || !!attackingPokemonUid}
               isHit={pokemon.uid === hitPokemonUid}
               onClick={() => onSelectPokemon(pokemon.uid)}
             />

@@ -1,4 +1,4 @@
-import { ChevronRight, Pointer } from "lucide-react";
+import { Pointer } from "lucide-react";
 import { TypeIcon } from "./TypeIcon";
 import { typeMap } from "../utils/typeMap";
 
@@ -37,7 +37,7 @@ export function MovesGrid({ moves = [], disabled = false, onAttack }) {
               type="button"
               disabled={disabled}
               onClick={() => onAttack(move)}
-              className="group relative flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+              className="group relative flex items-center justify-between gap-3 min-h-[84px] sm:min-h-[96px] px-4 sm:px-5 py-4 sm:py-5 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
                 background: `linear-gradient(90deg, color-mix(in srgb, ${accentColor} 18%, #111318) 0%, color-mix(in srgb, ${accentColor} 6%, #0d0f14) 100%)`,
                 border: `1px solid color-mix(in srgb, ${accentColor} 28%, transparent)`,
@@ -48,14 +48,13 @@ export function MovesGrid({ moves = [], disabled = false, onAttack }) {
                 <span className="text-sm sm:text-base font-bold text-white capitalize truncate leading-tight">
                   {move.name.replace(/-/g, " ")}
                 </span>
-                <span className="text-xs text-gray-300/80 leading-tight">
+                <span className="text-sm text-gray-300/85 leading-tight">
                   Power: {move.power}
                 </span>
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0">
                 <TypeIcon type={move.type} size="md" />
-                <ChevronRight className="w-4 h-4 text-gray-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-white" />
               </div>
             </button>
           );
