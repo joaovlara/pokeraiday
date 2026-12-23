@@ -16,7 +16,7 @@ export function HomeScreen({ boss, onChallenge }) {
         <BossHomeCard boss={boss} />
       </div>
 
-      <div className="w-full space-y-3">
+      <div className="w-full space-y-6">
         <Button
           icon={Swords}
           OnClick={onChallenge}

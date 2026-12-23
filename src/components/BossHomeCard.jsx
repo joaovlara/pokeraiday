@@ -6,6 +6,14 @@ export function BossHomeCard({ boss }) {
 
   return (
     <section className="boss-card">
+      <div className="boss-info">
+        <h2 className="boss-name">{boss.name.replace(/-/g, " ")}</h2>
+        <div className="flex items-center gap-2">
+          {boss.types.map((type) => (
+            <TypeIcon key={type} type={type} size="lg" />
+          ))}
+        </div>
+      </div>
       <div className="boss-arena">
         {/* Anéis finos concêntricos atrás do boss */}
         <div aria-hidden="true" className="boss-ring boss-ring-outer" />
@@ -17,7 +25,7 @@ export function BossHomeCard({ boss }) {
         </div>
 
         {/* Sprite do Pokémon posicionado sobre o pedestal */}
-        <div className="boss-sprite-wrapper">
+        <div className="boss-sprite-wrapper animate-boss-float">
           <div className="relative w-72 h-72 sm:w-80 sm:h-80">
             <PokemonSprite
               pokemon={boss}
@@ -35,15 +43,6 @@ export function BossHomeCard({ boss }) {
               }}
             />
           </div>
-        </div>
-      </div>
-
-      <div className="boss-info">
-        <h2 className="boss-name">{boss.name.replace(/-/g, " ")}</h2>
-        <div className="flex items-center gap-2">
-          {boss.types.map((type) => (
-            <TypeIcon key={type} type={type} size="lg" />
-          ))}
         </div>
       </div>
       <span className="boss-level">Nv. {boss.level}</span>
