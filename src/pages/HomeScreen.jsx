@@ -16,21 +16,23 @@ export function HomeScreen({ boss, onChallenge }) {
         <BossHomeCard boss={boss} />
       </div>
 
-      <div className="w-full space-y-6">
-        <Button
-          icon={Swords}
-          OnClick={onChallenge}
-          Text="DESAFIAR"
-          Class="button-primary"
-        />
-        <Button
-          icon={HelpCircle}
-          OnClick={() => setShowRules(true)}
-          Text="Como Jogar?"
-          Class="button-secondary"
-        />
+      <div className="w-full space-y-6 lg:space-y-3">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-3">
+          <Button
+            icon={Swords}
+            OnClick={onChallenge}
+            Text="DESAFIAR"
+            Class="button-primary"
+          />
+          <Button
+            icon={HelpCircle}
+            OnClick={() => setShowRules(true)}
+            Text="Como Jogar?"
+            Class="button-secondary"
+          />
+        </div>
 
-        <p className="pt-2 text-center text-xs text-cinza-100/70">
+        <p className="pt-2 lg:pt-0 text-center text-xs text-cinza-100/70">
           Dica: Escolha bem seus Pokémon, cada rodada conta!
         </p>
       </div>
