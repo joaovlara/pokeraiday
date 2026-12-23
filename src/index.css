@@ -561,7 +561,7 @@
      Tela de Batalha (BattleScreen) — Layout
      ========================================================= */
   .battle-screen {
-    @apply flex flex-col w-full max-w-md lg:max-w-5xl mx-auto h-dvh overflow-x-hidden overflow-y-auto px-4 py-3 sm:px-5 sm:py-4 gap-3;
+    @apply flex flex-col w-full max-w-md lg:max-w-5xl mx-auto h-dvh overflow-x-hidden overflow-y-auto lg:overflow-hidden px-4 py-2 sm:px-5 sm:py-3 gap-2 sm:gap-3;
   }
 
   .battle-header {
@@ -593,7 +593,7 @@
   }
 
   .battle-main {
-    @apply flex flex-col lg:flex-1 shrink-0 min-h-0 min-w-0 gap-3;
+    @apply flex flex-col lg:flex-1 shrink-0 lg:shrink min-h-0 min-w-0 gap-2 sm:gap-3 lg:overflow-x-hidden lg:overflow-y-auto;
   }
 
   .battle-team {
@@ -644,20 +644,26 @@
 
   /* BossArena centralizada normalmente no fundo */
   .boss-arena--battle {
-    @apply relative z-0 flex items-center justify-center w-48 h-48 sm:w-56 sm:h-52 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
+    @apply relative z-0 flex items-center justify-center w-48 sm:w-56 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
+    --arena: clamp(8rem, 23dvh, 16rem);
+    height: var(--arena);
   }
 
   .boss-sprite-size--battle {
-    @apply relative w-40 h-40 sm:w-48 sm:h-48;
+    @apply relative;
+    width: calc(var(--arena) * 0.85);
+    height: calc(var(--arena) * 0.85);
   }
 
   /* Cartão do Pokémon ativo na batalha */
   .active-pokemon-card {
-    @apply flex items-center gap-3 sm:gap-4 w-full py-2 sm:py-3 rounded-2xl;
+    @apply flex items-center gap-3 sm:gap-4 w-full py-0 sm:py-1 rounded-2xl;
   }
 
   .active-pokemon-sprite-wrap {
-    @apply relative flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 shrink-0;
+    @apply relative flex items-center justify-center shrink-0;
+    width: clamp(5rem, 13dvh, 8rem);
+    height: clamp(5rem, 13dvh, 8rem);
   }
 
   /* Base/anel verde embaixo do sprite */
@@ -745,7 +751,7 @@
   /* Card individual de ataque */
   .move-card {
     --move-color: var(--color-fallback-type);
-    @apply relative flex items-center justify-between gap-2 sm:gap-2.5 min-w-0 min-h-[76px] sm:min-h-[84px] px-2.5 sm:px-4 py-3.5 sm:py-4 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
+    @apply relative flex items-center justify-between gap-2 sm:gap-2.5 min-w-0 min-h-[clamp(56px,9dvh,84px)] px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
     background: linear-gradient(
       90deg,
       color-mix(in srgb, var(--move-color) 18%, var(--color-surface-900)) 0%,
@@ -798,7 +804,7 @@
   }
 
   .player-action-panel {
-    @apply relative flex flex-col gap-4 sm:gap-5 pb-3;
+    @apply relative flex flex-col gap-2 sm:gap-3 pb-1;
     background: radial-gradient(
       ellipse 70% 60% at 50% 50%,
       color-mix(in srgb, var(--color-cinza-50) 5%, transparent) 0%,
@@ -848,7 +854,7 @@
 
   /* Anel externo com conic-gradient controlado pelas variáveis */
   .team-member-ring {
-    @apply flex items-center justify-center h-16 w-16 p-[3.5px] rounded-full sm:h-20 sm:w-20 lg:h-24 lg:w-24 lg:p-[4.5px];
+    @apply flex items-center justify-center h-14 w-14 p-[3.5px] rounded-full sm:h-20 sm:w-20 lg:size-[clamp(3.5rem,11dvh,6rem)] lg:p-[4.5px];
     background: conic-gradient(
       var(--ring-color) var(--hp-percent),
       var(--ring-bg) var(--hp-percent) 100%
