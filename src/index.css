@@ -531,11 +531,11 @@
 
   /* Cartão do chefe na batalha: boss centralizado e info flutuando por cima */
   .boss-battle-card {
-    @apply relative flex items-center justify-center w-full min-h-[180px] sm:min-h-[210px] py-2 sm:py-3 rounded-2xl;
+    @apply relative flex flex-col items-center justify-center w-full py-2 sm:py-3 rounded-2xl;
   }
 
   .boss-battle-info {
-    @apply absolute top-2 left-0 z-10 flex flex-col items-start gap-2 w-full max-w-[230px] sm:max-w-[270px] pointer-events-none;
+    @apply absolute top-2 left-0 z-30 flex flex-col items-start gap-2 w-full max-w-[230px] sm:max-w-[270px] pointer-events-none;
   }
 
   .boss-battle-name-row {
@@ -553,12 +553,12 @@
   }
 
   .boss-battle-hp {
-    @apply w-full mt-0.5;
+    @apply relative z-20 w-full mt-2;
   }
 
   /* BossArena centralizada normalmente no fundo */
   .boss-arena--battle {
-    @apply relative z-0 flex items-center justify-center w-48 h-48 sm:w-56 sm:h-52 mb-0 shrink-0 pointer-events-none;
+    @apply relative z-0 flex items-center justify-center w-48 h-48 sm:w-56 sm:h-52 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
   }
 
   .boss-sprite-size--battle {

@@ -4,14 +4,18 @@ import { HealthBar } from "./HealthBar";
 
 export function BossBattleCard({ boss, isHit = false }) {
   return (
-    <section className={`boss-battle-card ${isHit ? "animate-hit-red" : ""}`}>
-      {/* Coluna esquerda: informações do Boss */}
+    <section
+      className={`boss-battle-card ${isHit ? "animate-hit-red" : ""}`}
+    >
+      {/* Topo flutuante: etiqueta, nome, tipos e nível */}
       <div className="boss-battle-info">
         <div>
           <span className="boss-draft-label">Raid Boss</span>
 
           <div className="boss-battle-name-row">
-            <h2 className="boss-battle-name">{boss.name.replace(/-/g, " ")}</h2>
+            <h2 className="boss-battle-name">
+              {boss.name.replace(/-/g, " ")}
+            </h2>
 
             <div className="flex items-center gap-1.5">
               {boss.types.map((type) => (
@@ -22,18 +26,19 @@ export function BossBattleCard({ boss, isHit = false }) {
         </div>
 
         <span className="boss-battle-level">Nv. {boss.level}</span>
-
-        <div className="boss-battle-hp">
-          <HealthBar
-            current={boss.currentHp ?? boss.hp ?? boss.maxHp}
-            max={boss.maxHp}
-            variant="boss"
-          />{" "}
-        </div>
       </div>
 
-      {/* Coluna direita: arena reutilizável com o sprite do boss */}
+      {/* Arena centralizada (levemente à direita) */}
       <BossArena boss={boss} size="battle" />
+
+      {/* Barra de HP abaixo do boss */}
+      <div className="boss-battle-hp">
+        <HealthBar
+          current={boss.currentHp ?? boss.hp ?? boss.maxHp}
+          max={boss.maxHp}
+          variant="boss"
+        />
+      </div>
     </section>
   );
 }
