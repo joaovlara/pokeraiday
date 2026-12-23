@@ -41,7 +41,11 @@ export function BattleScreen({
         {/* Coluna Principal: Boss, Pokémon Ativo, Golpes e Log */}
         <div className="battle-main">
           <div className="shrink-0">
-            <BossBattleCard boss={boss} isHit={bossHit} />
+            <BossBattleCard
+              boss={boss}
+              isHit={bossHit}
+              isAttacking={isBossTurn}
+            />
           </div>
 
           <div className="player-action-panel">
@@ -50,6 +54,7 @@ export function BattleScreen({
                 pokemon={activePokemon}
                 isHit={activePokemon?.uid === hitPokemonUid}
                 isAttacking={activePokemon?.uid === attackingPokemonUid}
+                isTargeted={isBossTurn}
               />
             </div>
 
@@ -76,6 +81,7 @@ export function BattleScreen({
               pokemon={pokemon}
               isSelected={pokemon.uid === activePokemonUid && !isBossTurn}
               disabled={isBossTurn || !!attackingPokemonUid}
+              isTargeted={isBossTurn && pokemon.uid === activePokemonUid}
               isHit={pokemon.uid === hitPokemonUid}
               onClick={() => onSelectPokemon(pokemon.uid)}
             />

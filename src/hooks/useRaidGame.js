@@ -137,15 +137,15 @@ export function useRaidGame() {
   const executeBossTurn = useCallback(
     (currentTeam, currentBoss) => {
       setTurn("boss");
+      const aliveTargets = currentTeam.filter((p) => p.currentHp > 0);
+      if (aliveTargets.length === 0) {
+        setPhase("defeat");
+        return;
+      }
 
+      const target = aliveTargets[randomInt(0, aliveTargets.length - 1)];
+      setActivePokemonUid(target.uid);
       bossTimeoutRef.current = setTimeout(() => {
-        const aliveTargets = currentTeam.filter((p) => p.currentHp > 0);
-        if (aliveTargets.length === 0) {
-          setPhase("defeat");
-          return;
-        }
-
-        const target = aliveTargets[randomInt(0, aliveTargets.length - 1)];
         const bossMoves = Array.isArray(currentBoss.moves) ? currentBoss.moves : [];
 
         let appliedDamage = 0;
@@ -157,7 +157,7 @@ export function useRaidGame() {
 
           if (!result.missed && !result.isStatus && result.multiplier !== 0) {
             setHitPokemonUid(target.uid);
-            setTimeout(() => setHitPokemonUid(null), 400);
+            setTimeout(() => setHitPokemonUid(null), 700);
           }
 
           if (result.missed) {

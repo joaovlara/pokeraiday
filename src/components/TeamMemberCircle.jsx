@@ -6,6 +6,7 @@ export function TeamMemberCircle({
   isSelected = false,
   disabled = false,
   isHit = false,
+  isTargeted = false,
   onClick,
 }) {
   const isDead = pokemon.currentHp <= 0;
@@ -35,6 +36,7 @@ export function TeamMemberCircle({
         isSelected && "team-member-btn--selected",
         isDead && "team-member-btn--dead",
         hasActed && "team-member-btn--acted",
+        isTargeted && "team-member-btn--targeted",
         isHit && "team-member-btn--hit animate-hit-red",
       ]
         .filter(Boolean)

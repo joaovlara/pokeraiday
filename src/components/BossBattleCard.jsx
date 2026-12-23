@@ -2,7 +2,7 @@ import { BossArena } from "./BossArena";
 import { TypeIcon } from "./TypeIcon";
 import { HealthBar } from "./HealthBar";
 
-export function BossBattleCard({ boss, isHit = false }) {
+export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
   return (
     <section className="boss-battle-card">
       {/* Topo flutuante: etiqueta, nome, tipos e nível */}
@@ -27,7 +27,12 @@ export function BossBattleCard({ boss, isHit = false }) {
       </div>
 
       {/* Arena centralizada (levemente à direita) */}
-      <BossArena boss={boss} size="battle" isHit={isHit} />
+      <BossArena
+        boss={boss}
+        size="battle"
+        isHit={isHit}
+        isAttacking={isAttacking}
+      />
 
       {/* Barra de HP abaixo do boss */}
       <div className="boss-battle-hp">

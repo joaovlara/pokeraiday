@@ -694,6 +694,16 @@
     @apply lg:size-[clamp(8rem,24dvh,13rem)];
   }
 
+  .active-pokemon-sprite-wrap--targeted::after {
+    content: "";
+    @apply absolute inset-[8%] rounded-full border-2 border-vermelho-500 pointer-events-none;
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--color-vermelho-500) 70%, transparent),
+      inset 0 0 12px
+        color-mix(in srgb, var(--color-vermelho-500) 35%, transparent);
+    animation: boss-target-pulse 900ms ease-in-out infinite;
+  }
+
   .active-pokemon-sprite-wrap img {
     @apply lg:size-full lg:object-contain;
   }
@@ -751,6 +761,10 @@
 
   .boss-sprite-hit {
     @apply animate-[boss-sprite-hit_700ms_ease-in-out];
+  }
+
+  .boss-sprite-attacking {
+    animation: boss-attack-lunge 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   /* Container e cabeçalho dos golpes */
@@ -882,6 +896,14 @@
 
   .team-member-btn--hit {
     @apply z-20 scale-[1.16];
+  }
+
+  .team-member-btn--targeted {
+    @apply z-20;
+  }
+
+  .team-member-btn--targeted .team-member-ring {
+    animation: boss-target-pulse 900ms ease-in-out infinite;
   }
 
   /* Anel externo com conic-gradient controlado pelas variáveis */
@@ -1179,50 +1201,6 @@
     @apply text-sm sm:text-base font-medium text-cinza-100 text-center animate-pulse;
   }
 
-  /* Popup de Próxima Rodada */
-  .next-round-overlay {
-    --nr-accent: var(--color-azul-500);
-    --nr-glow: color-mix(in srgb, var(--color-azul-500) 25%, transparent);
-    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] pointer-events-none;
-  }
-
-  .next-round-popup {
-    @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95;
-    @apply shadow-[0_12px_40px_color-mix(in_srgb,var(--color-black)_65%,transparent)];
-    @apply animate-[next-round-pop_0.14s_ease-out];
-  }
-
-  .next-round-icon-outer {
-    @apply flex items-center justify-center w-16 h-16 rounded-full mb-3;
-    @apply border border-(--nr-accent)/25;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--nr-accent) 12%, transparent) 0%,
-      transparent 72%
-    );
-  }
-
-  .next-round-icon-inner {
-    @apply flex items-center justify-center w-11 h-11 rounded-full;
-    @apply border-[1.5px] border-(--nr-accent)/50;
-    @apply bg-(--nr-accent)/10;
-    color: var(--nr-accent);
-    @apply shadow-[0_0_20px_var(--nr-glow)];
-  }
-
-  .next-round-hourglass {
-    @apply w-5 h-5;
-    @apply animate-[hourglass-flip_0.7s_ease-in-out_infinite];
-  }
-
-  .next-round-label {
-    @apply font-display font-bold text-lg tracking-wider uppercase text-color-texto;
-  }
-
-  .next-round-sub {
-    @apply text-xs text-cinza-100 mt-0.5;
-  }
-
   /* Modal de Regras (RulesModal) */
   .rules-overlay {
     @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm;
@@ -1393,17 +1371,50 @@
   }
 }
 
-@keyframes hourglass-flip {
-  0%,
-  35% {
-    transform: rotate(0deg);
+@keyframes boss-attack-lunge {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1)
+      drop-shadow(0 0 5px
+        color-mix(in srgb, var(--color-vermelho-500) 35%, transparent));
   }
-  50%,
-  85% {
-    transform: rotate(180deg);
+  30% {
+    transform: translateY(-5px) scale(0.94);
+    filter: brightness(1.15)
+      drop-shadow(0 0 10px
+        color-mix(in srgb, var(--color-vermelho-500) 60%, transparent));
+  }
+  65% {
+    transform: translateY(28px) scale(1.16);
+    filter: brightness(1.35)
+      drop-shadow(0 0 18px
+        color-mix(in srgb, var(--color-vermelho-500) 85%, transparent));
+  }
+  82% {
+    transform: translateY(18px) scale(1.1);
+    filter: brightness(1.1)
+      drop-shadow(0 0 10px
+        color-mix(in srgb, var(--color-vermelho-500) 55%, transparent));
   }
   100% {
-    transform: rotate(360deg);
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes boss-target-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(
+      0 0 4px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent)
+    );
+  }
+  65% {
+    transform: scale(1.12);
+    filter: drop-shadow(
+      0 0 14px color-mix(in srgb, var(--color-vermelho-500) 90%, transparent)
+    );
   }
 }
 
