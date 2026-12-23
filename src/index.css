@@ -468,7 +468,7 @@
 
   /* Cartões dos Pokémon e estados da seleção */
   .pokemon-draft-card {
-    @apply relative flex flex-row-reverse items-center gap-2 sm:gap-3 w-full min-w-0 min-h-24 p-2.5 rounded-2xl text-left transition-all duration-150;
+    @apply relative flex flex-col items-stretch gap-2 w-full min-w-0 min-h-24 p-2.5 rounded-2xl text-left transition-all duration-150;
     @apply border border-cinza-700/60;
     background: linear-gradient(
       to top,
@@ -497,7 +497,7 @@
   }
 
   .pokemon-draft-check {
-    @apply absolute top-1.5 right-1.5 z-10 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
+    @apply ml-auto shrink-0 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
     @apply border-cinza-700 bg-preto-900/80;
   }
 
@@ -510,20 +510,20 @@
     @apply lg:size-20;
   }
 
-  .pokemon-draft-info {
-    @apply flex flex-col self-stretch justify-between gap-2 min-w-0 flex-1;
+  .pokemon-draft-body {
+    @apply flex items-center gap-2 sm:gap-3 w-full min-w-0;
   }
 
   .pokemon-draft-title-row {
-    @apply flex flex-wrap items-center justify-start gap-1.5;
+    @apply flex items-center gap-1.5 w-full min-w-0;
   }
 
   .pokemon-draft-types {
-    @apply flex flex-wrap items-center gap-1.5;
+    @apply flex flex-1 flex-wrap items-center gap-1.5 min-w-0;
   }
 
   .pokemon-draft-name {
-    @apply min-w-0 truncate text-sm sm:text-lg font-black capitalize text-left text-color-texto leading-tight;
+    @apply min-w-0 line-clamp-2 wrap-anywhere text-sm sm:text-lg font-black capitalize text-left text-color-texto leading-tight;
   }
 
   /* Grade sempre com 2 colunas como na referência */

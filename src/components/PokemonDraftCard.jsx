@@ -23,35 +23,32 @@ export function PokemonDraftCard({
         isSelected ? "pokemon-draft-card--selected" : ""
       }`}
     >
-      {/* Checkbox no canto superior esquerdo */}
-      <span
-        aria-hidden="true"
-        className={`pokemon-draft-check ${
-          isSelected ? "pokemon-draft-check--selected" : ""
-        }`}
-      >
-        {isSelected && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
-      </span>
-
-      {/* Sprite em GIF animado */}
-      <div className="pokemon-draft-sprite">
-        <PokemonSprite
-          pokemon={pokemon}
-          pixelated
-          className="w-full h-full object-contain"
-        />
+      {/* Linha de cima: nome, nível e checkbox */}
+      <div className="pokemon-draft-title-row">
+        <h3 className="pokemon-draft-name">
+          {pokemon.name.replace(/-/g, " ")}
+        </h3>
+        <span className="pokemon-draft-level">Nv. {pokemon.level}</span>
+        <span
+          aria-hidden="true"
+          className={`pokemon-draft-check ${
+            isSelected ? "pokemon-draft-check--selected" : ""
+          }`}
+        >
+          {isSelected && <Check className="w-3.5 h-3.5" strokeWidth={3} />}
+        </span>
       </div>
 
-      <div className="pokemon-draft-info">
-        {/* Nome e nível no canto superior direito */}
-        <div className="pokemon-draft-title-row">
-          <h3 className="pokemon-draft-name">
-            {pokemon.name.replace(/-/g, " ")}
-          </h3>
-          <span className="pokemon-draft-level">Nv. {pokemon.level}</span>
+      {/* Linha de baixo: sprite à esquerda, tipos à direita */}
+      <div className="pokemon-draft-body">
+        <div className="pokemon-draft-sprite">
+          <PokemonSprite
+            pokemon={pokemon}
+            pixelated
+            className="w-full h-full object-contain"
+          />
         </div>
 
-        {/* Badges de tipo ao lado do sprite */}
         <div className="pokemon-draft-types">
           {pokemon.types.map((type) => (
             <TypeBadge key={type} type={type} size="sm" />
