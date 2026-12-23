@@ -4,9 +4,7 @@ import { HealthBar } from "./HealthBar";
 
 export function BossBattleCard({ boss, isHit = false }) {
   return (
-    <section
-      className={`boss-battle-card ${isHit ? "animate-hit-red" : ""}`}
-    >
+    <section className="boss-battle-card">
       {/* Topo flutuante: etiqueta, nome, tipos e nível */}
       <div className="boss-battle-info">
         <div>
@@ -29,7 +27,7 @@ export function BossBattleCard({ boss, isHit = false }) {
       </div>
 
       {/* Arena centralizada (levemente à direita) */}
-      <BossArena boss={boss} size="battle" />
+      <BossArena boss={boss} size="battle" isHit={isHit} />
 
       {/* Barra de HP abaixo do boss */}
       <div className="boss-battle-hp">

@@ -27,7 +27,7 @@ const ARENA_SIZES = {
   },
 };
 
-export function BossArena({ boss, size = "home", className = "" }) {
+export function BossArena({ boss, size = "home", className = "", isHit = false }) {
   const spriteSrc = boss?.sprite || boss?.officialArtwork;
   const s = ARENA_SIZES[size] || ARENA_SIZES.home;
 
@@ -55,7 +55,7 @@ export function BossArena({ boss, size = "home", className = "" }) {
           <PokemonSprite
             pokemon={boss}
             pixelated
-            className="w-full h-full object-contain boss-sprite-pulse"
+            className={`w-full h-full object-contain boss-sprite-pulse ${isHit ? "boss-sprite-hit" : ""}`}
           />
 
           {/* Camada de luz vermelha recortada exatamente no formato do sprite */}

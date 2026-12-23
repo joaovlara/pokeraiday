@@ -626,6 +626,10 @@
     animation: pokemon-attack-grow 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
+  .boss-sprite-hit {
+    animation: boss-sprite-hit 700ms ease-in-out;
+  }
+
   /* Container e cabeçalho dos golpes */
   .moves-section {
     @apply flex flex-col gap-2.5 w-full;
@@ -944,5 +948,31 @@
     background-color: rgba(220, 38, 38, 0.28);
     border-color: var(--color-vermelho-500);
     box-shadow: 0 0 22px rgba(220, 38, 38, 0.55);
+  }
+}
+
+@keyframes boss-sprite-hit {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(255, 0, 0, 0));
+    transform: translateX(0) scale(1);
+  }
+  12%,
+  38%,
+  64%,
+  88% {
+    transform: translateX(-8px) rotate(-2deg) scale(1.06);
+  }
+  25%,
+  51%,
+  77% {
+    transform: translateX(8px) rotate(2deg) scale(1.06);
+  }
+  30%,
+  70% {
+    filter: brightness(1.7) sepia(1) saturate(5) hue-rotate(-35deg)
+      drop-shadow(0 0 10px rgba(255, 20, 20, 1))
+      drop-shadow(0 0 28px rgba(255, 0, 0, 0.95))
+      drop-shadow(0 0 52px rgba(220, 38, 38, 0.85));
   }
 }

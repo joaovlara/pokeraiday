@@ -247,7 +247,7 @@ export function useRaidGame() {
 
       if (!result.missed && !result.isStatus && appliedDamage > 0) {
         setBossHit(true);
-        setTimeout(() => setBossHit(false), 350);
+        setTimeout(() => setBossHit(false), 700);
       }
 
       if (result.missed) {
