@@ -378,7 +378,7 @@
 
   /* Cabeçalho e grade da seleção (draft) */
   .draft-screen {
-    @apply flex flex-col justify-between w-full max-w-2xl mx-auto h-dvh overflow-x-hidden overflow-y-auto px-3 py-2 sm:px-4 sm:py-4 gap-2 sm:gap-3;
+    @apply flex flex-col justify-between w-full max-w-2xl mx-auto min-h-dvh px-3 py-2 sm:px-4 sm:py-4 gap-2 sm:gap-3;
   }
 
   .draft-header {
@@ -464,7 +464,7 @@
 
   /* Cartões dos Pokémon e estados da seleção */
   .pokemon-draft-card {
-    @apply relative flex items-center gap-2 sm:gap-3.5 w-full min-w-0 px-2.5 pt-6 pb-1.5 sm:p-3.5 sm:pt-7 rounded-2xl text-left transition-all duration-150;
+    @apply relative flex flex-row-reverse items-center gap-2 sm:gap-3 w-full min-w-0 min-h-24 p-2.5 rounded-2xl text-left transition-all duration-150;
     @apply border border-cinza-700/60;
     background: linear-gradient(
       to top,
@@ -488,13 +488,13 @@
   }
 
   .pokemon-draft-level {
-    @apply absolute top-1.5 sm:top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none;
+    @apply shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none;
     @apply bg-preto-800/90 border border-cinza-700/70 text-cinza-100;
   }
 
   .pokemon-draft-check {
-    @apply absolute top-1.5 sm:top-2.5 right-2.5 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
-    @apply border-cinza-700 bg-transparent;
+    @apply absolute top-1.5 right-1.5 z-10 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
+    @apply border-cinza-700 bg-preto-900/80;
   }
 
   .pokemon-draft-check--selected {
@@ -502,15 +502,23 @@
   }
 
   .pokemon-draft-sprite {
-    @apply flex items-center justify-center w-10 h-10 sm:w-16 sm:h-16 shrink-0;
+    @apply flex items-center justify-center w-14 h-14 sm:w-20 sm:h-20 shrink-0;
   }
 
   .pokemon-draft-info {
-    @apply flex flex-col items-start justify-center gap-1 sm:gap-1.5 min-w-0 flex-1;
+    @apply flex flex-col self-stretch justify-between gap-2 min-w-0 flex-1;
+  }
+
+  .pokemon-draft-title-row {
+    @apply flex flex-wrap items-center justify-start gap-1.5;
+  }
+
+  .pokemon-draft-types {
+    @apply flex flex-wrap items-center gap-1.5;
   }
 
   .pokemon-draft-name {
-    @apply text-sm sm:text-lg font-black capitalize text-color-texto leading-tight truncate w-full;
+    @apply min-w-0 truncate text-sm sm:text-lg font-black capitalize text-left text-color-texto leading-tight;
   }
 
   /* Grade sempre com 2 colunas como na referência */
