@@ -69,9 +69,9 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
 
         <Button
           icon={RotateCcw}
-          onClick={onRestart}
-          text="JOGAR NOVAMENTE"
-          className="button-default button-primary"
+          OnClick={onRestart}
+          Text="JOGAR NOVAMENTE"
+          Class="button-default button-primary"
         />
       </div>
     </div>

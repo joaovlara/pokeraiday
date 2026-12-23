@@ -1006,8 +1006,52 @@
   .result-stat-value {
     @apply font-display text-2xl sm:text-3xl font-black text-color-texto leading-none;
   }
-}
 
+  /* Tela de Carregamento (LoadingScreen) */
+  .loading-screen {
+    --loading-accent: var(--color-azul-500);
+    --loading-glow: rgba(37, 99, 235, 0.22);
+    @apply relative flex flex-col items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
+    background:
+      radial-gradient(
+        circle at 50% 45%,
+        rgba(37, 99, 235, 0.14) 0%,
+        transparent 45%
+      ),
+      var(--color-preto-950);
+  }
+
+  .loading-icon-outer {
+    @apply flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full mb-5;
+    border: 1px solid color-mix(in srgb, var(--loading-accent) 25%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--loading-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .loading-icon-inner {
+    @apply flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full;
+    border: 1.5px solid
+      color-mix(in srgb, var(--loading-accent) 50%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--loading-accent) 10%,
+      transparent
+    );
+    color: var(--loading-accent);
+    box-shadow: 0 0 24px var(--loading-glow);
+  }
+
+  .loading-spinner {
+    @apply w-7 h-7 sm:w-8 sm:h-8 animate-spin;
+  }
+
+  .loading-message {
+    @apply text-sm sm:text-base font-medium text-cinza-100 text-center animate-pulse;
+  }
+}
 
 /* =========================================================
   Animações
