@@ -618,6 +618,87 @@
   .animate-boss-float {
     animation: boss-float 3.5s ease-in-out infinite;
   }
+
+  /* Container e cabeçalho dos golpes */
+  .moves-section {
+    @apply flex flex-col gap-2.5 w-full;
+  }
+
+  .moves-header {
+    @apply flex items-center justify-between px-0.5;
+  }
+
+  .moves-header-title {
+    @apply flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-white;
+  }
+
+  .moves-header-dot {
+    @apply w-2 h-2 rounded-full bg-verde-500 shadow-[0_0_8px_rgba(34,197,94,0.8)];
+  }
+
+  .moves-header-hint {
+    @apply flex items-center gap-1.5 text-xs text-cinza-400;
+  }
+
+  /* Grid 2x2 */
+  .moves-grid {
+    @apply grid grid-cols-2 gap-2.5 sm:gap-3 w-full;
+  }
+
+  /* Card individual de ataque */
+  .move-card {
+    --move-color: #9ca3af;
+    @apply relative flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--move-color) 18%, #111318) 0%,
+      color-mix(in srgb, var(--move-color) 6%, #0d0f14) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--move-color) 28%, transparent);
+    border-left: 4px solid var(--move-color);
+  }
+
+  .move-card:hover:not(:disabled) {
+    @apply scale-[1.02];
+    border-color: color-mix(in srgb, var(--move-color) 55%, transparent);
+    border-left-color: var(--move-color);
+  }
+
+  .move-card:active:not(:disabled) {
+    @apply scale-[0.98];
+  }
+
+  .move-card:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .move-card-info {
+    @apply flex flex-col gap-0.5 min-w-0;
+  }
+
+  .move-card-name {
+    @apply text-sm sm:text-base font-bold text-white capitalize truncate leading-tight;
+  }
+
+  .move-card-power {
+    @apply text-xs text-cinza-300/80 leading-tight;
+  }
+
+  .move-card-right {
+    @apply flex items-center gap-1.5 shrink-0;
+  }
+
+  .move-card-chevron {
+    @apply w-4 h-4 text-cinza-400 transition-transform duration-150;
+  }
+
+  .move-card:hover:not(:disabled) .move-card-chevron {
+    @apply translate-x-0.5 text-white;
+  }
+
+  .moves-empty {
+    @apply w-full py-6 text-center text-sm text-cinza-400 rounded-xl border border-cinza-700/40 bg-preto-800/50;
+  }
 }
 
 /* =========================================================
