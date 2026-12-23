@@ -1413,36 +1413,25 @@
       --arena: clamp(9rem, 100dvh - 23rem, 20rem);
     }
 
-    /* Draft: chefe à esquerda, Pokémon à direita, rodapé embaixo */
+    /* Draft: mesma disposição do mobile, só que mais larga */
     .draft-screen {
-      display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-rows: auto minmax(0, 1fr) auto;
-      column-gap: 1.5rem;
       max-width: 72rem;
-      height: 100dvh;
-      min-height: 0;
-      overflow: hidden;
+      gap: 0.75rem;
     }
 
-    .draft-screen > :is(.draft-header, :has(.draft-header)) {
-      grid-area: 1 / 1;
+    .draft-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
     }
 
-    .draft-screen > :is(.boss-draft-card, :has(.boss-draft-card)) {
-      grid-area: 2 / 1;
-      align-self: start;
+    .pokemon-draft-card {
+      min-height: 6.5rem;
+      padding: 0.75rem;
     }
 
-    .draft-screen > :is(.draft-grid, :has(.draft-grid)) {
-      grid-area: 1 / 2 / 3 / 3;
-      min-height: 0;
-      overflow-y: auto;
-      align-content: center;
-    }
-
-    .draft-screen > :is(.draft-footer, :has(.draft-footer)) {
-      grid-area: 3 / 1 / 4 / 3;
+    .pokemon-draft-sprite {
+      width: 5rem;
+      height: 5rem;
     }
 
     /* Batalha: chefe à esquerda, seu Pokémon e golpes à direita */
