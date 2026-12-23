@@ -619,7 +619,7 @@
     animation: boss-float 3.5s ease-in-out infinite;
   }
 
-  /* Container e cabeçalho dos golpes */
+/* Container e cabeçalho dos golpes */
   .moves-section {
     @apply flex flex-col gap-2.5 w-full;
   }
@@ -637,7 +637,7 @@
   }
 
   .moves-header-hint {
-    @apply flex items-center gap-1.5 text-xs text-cinza-400;
+    @apply flex items-center gap-1.5 text-xs text-gray-400;
   }
 
   /* Grid 2x2 */
@@ -681,7 +681,7 @@
   }
 
   .move-card-power {
-    @apply text-xs text-cinza-300/80 leading-tight;
+    @apply text-xs text-gray-300/80 leading-tight;
   }
 
   .move-card-right {
@@ -689,7 +689,7 @@
   }
 
   .move-card-chevron {
-    @apply w-4 h-4 text-cinza-400 transition-transform duration-150;
+    @apply w-4 h-4 text-gray-400 transition-transform duration-150;
   }
 
   .move-card:hover:not(:disabled) .move-card-chevron {
@@ -697,7 +697,17 @@
   }
 
   .moves-empty {
-    @apply w-full py-6 text-center text-sm text-cinza-400 rounded-xl border border-cinza-700/40 bg-preto-800/50;
+    @apply w-full py-6 text-center text-sm text-gray-400 rounded-xl border border-cinza-700/40 bg-preto-800/50;
+  }
+
+  .player-action-panel {
+    @apply relative flex flex-col gap-3 sm:gap-4 p-3 sm:p-4;
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 50%,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(255, 255, 255, 0.015) 45%,
+      transparent 75%
+    );
   }
 }
 

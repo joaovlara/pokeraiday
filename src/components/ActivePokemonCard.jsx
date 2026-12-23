@@ -19,7 +19,7 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
           <div className="active-pokemon-info">
             <div className="active-pokemon-header">
               <div className="active-pokemon-title-group">
-                <h3 className="active-pokemon-name">
+                <h3 className="active-pokemon-name capitalize">
                   {pokemon.name.replace(/-/g, " ")}
                 </h3>
                 <span className="active-pokemon-level">Nv. {pokemon.level}</span>

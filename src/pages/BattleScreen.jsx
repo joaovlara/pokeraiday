@@ -43,19 +43,21 @@ export function BattleScreen({
             <BossBattleCard boss={boss} isHit={bossHit} />
           </div>
 
-          <div className="shrink-0">
-            <ActivePokemonCard
-              pokemon={activePokemon}
-              isHit={activePokemon?.uid === hitPokemonUid}
-            />
-          </div>
+          <div className="player-action-panel">
+            <div className="shrink-0">
+              <ActivePokemonCard
+                pokemon={activePokemon}
+                isHit={activePokemon?.uid === hitPokemonUid}
+              />
+            </div>
 
-          <div className="shrink-0">
-            <MovesGrid
-              moves={activePokemon?.moves}
-              disabled={isBossTurn || !activePokemon}
-              onAttack={(move) => onAttack(activePokemon.uid, move)}
-            />
+            <div className="shrink-0">
+              <MovesGrid
+                moves={activePokemon?.moves}
+                disabled={isBossTurn || !activePokemon}
+                onAttack={(move) => onAttack(activePokemon.uid, move)}
+              />
+            </div>
           </div>
 
           {/* No desktop o log ocupa só o espaço que sobra, com scroll interno */}
