@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { RULES_MODAL_TEXT } from "../utils/text";
+import { RULES_MODAL_TEXT } from "@data/text";
 import { Button } from "./Button";
 
 export function RulesModal({ isOpen, onClose }) {

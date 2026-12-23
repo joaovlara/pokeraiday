@@ -9,20 +9,21 @@ export function HomeScreen({ boss, onChallenge }) {
   const [showRules, setShowRules] = useState(false);
 
   return (
-    <main>
+    <main className="page-shell">
       <GameHeader />
       <BossHomeCard boss={boss} />
-      <Button
-        icon={Swords}
-        OnClick={onChallenge}
-        Text="DESAFIAR"
-      />
+      <div className="space-y-3">
+        <Button 
+          icon={Swords} 
+          OnClick={onChallenge} 
+          Text="DESAFIAR" />
+        <Button
+          icon={HelpCircle}
+          OnClick={() => setShowRules(true)}
+          Text="Como Jogar?"
+        />
+      </div>
 
-      <Button
-        icon={HelpCircle}
-        OnClick={() => setShowRules(true)}
-        Text="Como Jogar?"
-      />
       <RulesModal isOpen={showRules} onClose={() => setShowRules(false)} />
     </main>
   );

@@ -1,1 +1,96 @@
 @import "tailwindcss";
+
+@theme {
+  /* Fonts */
+  --font-display: "Rubik", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Colors */
+  --color-preto-950: #121212;
+  --color-preto-900: #181818;
+  --color-preto-800: #282828;
+  --color-cinza-700: #404040;
+  --color-cinza-100: #b3b3b3;
+  --color-cinza-50: #ffffff;
+
+  /* Vermelho — estados de erro e dano */
+  --color-vermelho-50: #fef2f2;
+  --color-vermelho-100: #fee2e2;
+  --color-vermelho-500: #dc2626;
+  --color-vermelho-600: #c81e1e;
+  --color-vermelho-700: #991b1b;
+
+  /* Azul — estados informativos e ações */
+  --color-azul-50: #eff6ff;
+  --color-azul-100: #dbeafe;
+  --color-azul-500: #2563eb;
+  --color-azul-600: #1d4ed8;
+  --color-azul-700: #1e40af;
+
+  /* Verde — estados de sucesso e vida */
+  --color-verde-50: #f0fdf4;
+  --color-verde-100: #dcfce7;
+  --color-verde-500: #16803c;
+  --color-verde-600: #166534;
+  --color-verde-700: #14532d;
+
+  /* Amarelo — atenção e aviso */
+  --color-laranja-50: #fefce8;
+  --color-laranja-100: #fef3c7;
+  --color-laranja-500: #b45309;
+  --color-laranja-600: #92400e;
+  --color-laranja-700: #78350f;
+
+  /* Aliases semânticos */
+  --color-erro: #dc2626;
+  --color-informativo: #2563eb;
+  --color-sucesso: #16803c;
+  --color-aviso: #b45309;
+
+  /* Cores Gerais*/
+
+  --color-color-texto: #ffffff;
+
+  /* Animações */
+  --animate-shake: shake 0.35s ease-in-out;
+  --animate-hit-flash: hit-flash 0.3s ease-in-out;
+  --animate-hit-red: shake 0.4s ease-in-out, hit-flash-red 0.55s ease-in-out;
+}
+
+@layer base {
+  body {
+    @apply bg-preto-900 text-color-texto;
+  }
+
+  h1 {
+    @apply font-bold text-3xl;
+  }
+
+  button,
+  a {
+    @apply cursor-pointer transition duration-150 ease-in-out;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply flex flex-col w-full min-h-screen p-6;
+  }
+
+  .button-default {
+    @apply flex items-center justify-center gap-2 w-full py-3 text-sm sm:py-4 sm:text-base rounded-lg bg-cinza-700 text-color-texto;
+    @apply hover:bg-cinza-100 hover:text-preto-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul-500 focus-visible:ring-offset-2 focus-visible:ring-offset-preto-900;
+    @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-cinza-700 disabled:hover:text-color-texto;
+  }
+
+  .game-header {
+    @apply w-full flex justify-center items-center
+  }
+}
+
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
