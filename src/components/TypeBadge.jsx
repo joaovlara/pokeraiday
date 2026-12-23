@@ -12,7 +12,7 @@ const SIZE_CLASSES = {
 };
 
 export function TypeBadge({ type, size = "sm", showLabel = true }) {
-  const info = typeMap[type] || { icon: null, color: "#64748B" };
+  const info = typeMap[type] || { icon: null, color: "var(--color-slate-500)" };
   const s = SIZE_CLASSES[size] || SIZE_CLASSES.sm;
 
   return (

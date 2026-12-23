@@ -1,7 +1,7 @@
 import { typeMap } from "../utils/typeMap";
 
 export function TypeIcon({ type, size = "md", showLabelBelow = false }) {
-  const info = typeMap[type] || { icon: null, color: "#525252" };
+  const info = typeMap[type] || { icon: null, color: "var(--color-neutral-600)" };
 
   const iconSizes = {
     sm: "h-7 w-7",

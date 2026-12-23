@@ -10,7 +10,7 @@ export function PokemonDraftCard({
   onClick,
 }) {
   const mainType = pokemon.types?.[0];
-  const typeColor = typeMap[mainType]?.color || "#64748B";
+  const typeColor = typeMap[mainType]?.color || "var(--color-slate-500)";
 
   return (
     <button

@@ -15,6 +15,40 @@
   --color-cinza-700: #404040;
   --color-cinza-100: #b3b3b3;
   --color-cinza-50: #ffffff;
+  --color-surface-950: #0d0f14;
+  --color-surface-900: #111318;
+  --color-surface-overlay: #0a0a0c;
+  --color-surface-ring: #2b2b2b;
+  --color-hp-high: #18b848;
+  --color-hp-mid: #eab308;
+  --color-hp-low: #dc1f1f;
+  --color-hit-red: #ff1414;
+  --color-sweep-red: #ff2d2d;
+  --color-result-green: #10b981;
+  --color-result-green-light: #34d399;
+  --color-result-red: #ef4444;
+  --color-danger-soft: #f87171;
+  --color-fallback-type: #9ca3af;
+
+  /* Cores oficiais usadas nos badges de tipo Pokémon */
+  --color-type-bug: #a8b820;
+  --color-type-dark: #705848;
+  --color-type-dragon: #7038f8;
+  --color-type-electric: #f8d030;
+  --color-type-fairy: #ee99ac;
+  --color-type-fighting: #c03028;
+  --color-type-fire: #f08030;
+  --color-type-flying: #a890f0;
+  --color-type-ghost: #705898;
+  --color-type-grass: #78c850;
+  --color-type-ground: #e0c068;
+  --color-type-ice: #98d8d8;
+  --color-type-normal: #a8a878;
+  --color-type-poison: #a040a0;
+  --color-type-psychic: #f85888;
+  --color-type-rock: #b8a038;
+  --color-type-steel: #b8b8d0;
+  --color-type-water: #6890f0;
 
   /* Vermelho — estados de erro e dano */
   --color-vermelho-50: #fef2f2;
@@ -96,7 +130,8 @@
 
   .button-primary {
     @apply rounded-full font-bold uppercase tracking-wider text-color-texto;
-    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/80 shadow-[0_6px_20px_rgba(220,38,38,0.45)];
+    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/80;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
     @apply hover:from-vermelho-500 hover:to-vermelho-600 hover:text-color-texto active:scale-[0.99];
     @apply focus-visible:ring-vermelho-500;
   }
@@ -166,11 +201,13 @@
   }
 
   .health-bar-fill--boss {
-    @apply bg-gradient-to-r from-vermelho-700 to-vermelho-500 shadow-[0_0_10px_rgba(220,38,38,0.45)];
+    @apply bg-gradient-to-r from-vermelho-700 to-vermelho-500;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
   }
 
   .health-bar-fill--player {
-    @apply bg-gradient-to-r from-verde-600 to-verde-500 shadow-[0_0_10px_rgba(22,128,60,0.45)];
+    @apply bg-gradient-to-r from-verde-600 to-verde-500;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-verde-500) 45%, transparent);
   }
 
   /* Arena, sprite e identificação do chefe */
@@ -190,8 +227,8 @@
     @apply absolute inset-0 m-auto w-44 h-44 rounded-full pointer-events-none;
     background: radial-gradient(
       circle,
-      rgba(239, 68, 68, 0.35) 0%,
-      rgba(220, 38, 38, 0.14) 45%,
+      color-mix(in srgb, var(--color-result-red) 35%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 45%,
       transparent 72%
     );
     filter: blur(10px);
@@ -211,27 +248,30 @@
 
   .boss-arena--draft .boss-ring-outer {
     @apply w-40 h-40 sm:w-44 sm:h-44 -translate-y-2;
-    border: 1.5px solid rgba(239, 68, 68, 0.55);
+    border: 1.5px solid color-mix(in srgb, var(--color-result-red) 55%, transparent);
   }
 
   .boss-arena--draft .boss-ring-inner {
     @apply w-48 h-48 sm:w-52 sm:h-52 -translate-y-2;
-    border: 1px solid rgba(239, 68, 68, 0.16);
+    border: 1px solid color-mix(in srgb, var(--color-result-red) 16%, transparent);
   }
 
   .boss-pedestal {
-    @apply relative z-10 flex items-center justify-center w-[92%] max-w-[360px] h-20 rounded-[50%] bg-gradient-to-b from-preto-800 to-preto-950 border-b-[6px] border-x border-cinza-700/60 shadow-[0_14px_30px_rgba(0,0,0,0.9),0_0_24px_rgba(220,38,38,0.3)];
+    @apply relative z-10 flex items-center justify-center w-[92%] max-w-[360px] h-20 rounded-[50%] bg-gradient-to-b from-preto-800 to-preto-950 border-b-[6px] border-x border-cinza-700/60;
+    box-shadow:
+      0 14px 30px color-mix(in srgb, var(--color-black) 90%, transparent),
+      0 0 24px color-mix(in srgb, var(--color-vermelho-500) 30%, transparent);
   }
 
   .boss-arena--draft .boss-pedestal {
     @apply w-52 sm:w-56 h-12;
     background: radial-gradient(
       ellipse at center,
-      rgba(220, 38, 38, 0.25) 0%,
-      rgba(220, 38, 38, 0.06) 55%,
+      color-mix(in srgb, var(--color-vermelho-500) 25%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 6%, transparent) 55%,
       transparent 75%
     );
-    border: 1px solid rgba(239, 68, 68, 0.28);
+    border: 1px solid color-mix(in srgb, var(--color-result-red) 28%, transparent);
   }
 
   .boss-pedestal-ring {
@@ -240,15 +280,15 @@
 
   .boss-arena--draft .boss-pedestal-ring {
     @apply flex items-center justify-center w-[82%] h-[74%];
-    border: 1.5px solid rgba(248, 113, 113, 0.85);
+    border: 1.5px solid color-mix(in srgb, var(--color-danger-soft) 85%, transparent);
     box-shadow:
-      0 0 12px rgba(239, 68, 68, 0.75),
-      inset 0 0 10px rgba(239, 68, 68, 0.45);
+      0 0 12px color-mix(in srgb, var(--color-result-red) 75%, transparent),
+      inset 0 0 10px color-mix(in srgb, var(--color-result-red) 45%, transparent);
   }
 
   .boss-pedestal-inner {
     @apply w-[70%] h-[68%] rounded-[50%];
-    border: 1px solid rgba(252, 165, 165, 0.65);
+    border: 1px solid color-mix(in srgb, var(--color-vermelho-100) 65%, transparent);
   }
 
   .boss-sprite-wrapper {
@@ -282,9 +322,9 @@
     background: linear-gradient(
       180deg,
       transparent 30%,
-      rgba(255, 45, 45, 0.9) 46%,
-      rgba(255, 255, 255, 0.75) 50%,
-      rgba(255, 45, 45, 0.9) 54%,
+      color-mix(in srgb, var(--color-sweep-red) 90%, transparent) 46%,
+      color-mix(in srgb, var(--color-cinza-50) 75%, transparent) 50%,
+      color-mix(in srgb, var(--color-sweep-red) 90%, transparent) 54%,
       transparent 70%
     );
     background-size: 100% 250%;
@@ -332,22 +372,22 @@
     background:
       radial-gradient(
         circle at 78% 52%,
-        rgba(220, 38, 38, 0.14) 0%,
-        rgba(18, 18, 18, 0) 50%
+        color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 0%,
+        color-mix(in srgb, var(--color-preto-950) 0%, transparent) 50%
       ),
       linear-gradient(
         135deg,
         var(--color-preto-900) 0%,
         var(--color-preto-950) 100%
       );
-    border: 1px solid rgba(220, 38, 38, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    border: 1px solid color-mix(in srgb, var(--color-vermelho-500) 20%, transparent);
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--color-black) 50%, transparent);
   }
 
   .boss-draft-level {
     @apply absolute top-5 right-5 z-30 px-4 py-1 rounded-full text-xs font-semibold text-white/95;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--color-white) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
     backdrop-filter: blur(6px);
   }
 
@@ -356,7 +396,7 @@
   }
 
   .boss-draft-label {
-    @apply text-xs sm:text-[13px] font-extrabold tracking-[0.14em] uppercase text-[#ef4444] mb-1.5;
+    @apply text-xs sm:text-[13px] font-extrabold tracking-[0.14em] uppercase text-vermelho-500 mb-1.5;
   }
 
   .boss-draft-name {
@@ -385,8 +425,8 @@
 
   .boss-draft-weaknesses {
     @apply inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--color-white) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
   }
 
   /* Cartões dos Pokémon e estados da seleção */
@@ -397,7 +437,7 @@
       to top,
       color-mix(
           in srgb,
-          var(--card-type-color, #64748b) 18%,
+          var(--card-type-color, var(--color-slate-500)) 18%,
           var(--color-preto-900)
         )
         0%,
@@ -408,7 +448,8 @@
   }
 
   .pokemon-draft-card--selected {
-    @apply border-azul-500 bg-azul-500/20 shadow-[0_0_16px_rgba(220,38,38,0.28)];
+    @apply border-azul-500 bg-azul-500/20;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
     @apply hover:border-azul-500 hover:bg-azul-500/25;
   }
 
@@ -445,7 +486,8 @@
 
   .draft-footer {
     @apply flex items-end justify-between gap-4 w-full shrink-0 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl;
-    @apply bg-preto-900/95 border border-cinza-700/60 shadow-[0_8px_24px_rgba(0,0,0,0.45)];
+    @apply bg-preto-900/95 border border-cinza-700/60;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--color-black) 45%, transparent);
   }
 
   .draft-footer-left {
@@ -474,8 +516,8 @@
     @apply inline-flex items-center justify-center gap-2 w-auto flex-1 max-w-xs px-4 sm:px-6 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white whitespace-nowrap;
     @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/90;
     box-shadow:
-      0 6px 20px rgba(220, 38, 38, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      0 6px 20px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-white) 25%, transparent);
     @apply hover:from-vermelho-500 hover:to-vermelho-600 active:scale-[0.98];
     @apply disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:from-vermelho-500 disabled:hover:to-vermelho-700 disabled:active:scale-100;
   }
@@ -545,13 +587,14 @@
   }
 
   .boss-battle-name {
-    @apply font-display font-black text-2xl sm:text-4xl leading-none tracking-wide uppercase text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)];
+    @apply font-display font-black text-2xl sm:text-4xl leading-none tracking-wide uppercase text-white;
+    filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--color-black) 85%, transparent));
   }
 
   .boss-battle-level {
     @apply inline-flex items-center whitespace-nowrap px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90;
-    background: rgba(10, 10, 12, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--color-surface-overlay) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
   }
 
   .boss-battle-hp {
@@ -599,8 +642,8 @@
 
   .active-pokemon-level {
     @apply inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90 shrink-0;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--color-white) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
   }
 
   .active-pokemon-waiting {
@@ -644,7 +687,8 @@
   }
 
   .moves-header-dot {
-    @apply w-2 h-2 rounded-full bg-verde-500 shadow-[0_0_8px_rgba(34,197,94,0.8)];
+    @apply w-2 h-2 rounded-full bg-verde-500;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-green-500) 80%, transparent);
   }
 
   .moves-header-hint {
@@ -658,12 +702,12 @@
 
   /* Card individual de ataque */
   .move-card {
-    --move-color: #9ca3af;
+    --move-color: var(--color-fallback-type);
     @apply relative flex items-center justify-between gap-2.5 min-h-[76px] sm:min-h-[84px] px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--move-color) 18%, #111318) 0%,
-      color-mix(in srgb, var(--move-color) 6%, #0d0f14) 100%
+      color-mix(in srgb, var(--move-color) 18%, var(--color-surface-900)) 0%,
+      color-mix(in srgb, var(--move-color) 6%, var(--color-surface-950)) 100%
     );
     border: 1px solid color-mix(in srgb, var(--move-color) 28%, transparent);
     border-left: 4px solid var(--move-color);
@@ -715,16 +759,16 @@
     @apply relative flex flex-col gap-4 sm:gap-5 pb-3;
     background: radial-gradient(
       ellipse 70% 60% at 50% 50%,
-      rgba(255, 255, 255, 0.05) 0%,
-      rgba(255, 255, 255, 0.015) 45%,
+      color-mix(in srgb, var(--color-cinza-50) 5%, transparent) 0%,
+      color-mix(in srgb, var(--color-cinza-50) 1.5%, transparent) 45%,
       transparent 75%
     );
   }
 
   /* Círculo de seleção do time na batalha */
   .team-member-btn {
-    --ring-color: #18b848;
-    --ring-bg: #2b2b2b;
+    --ring-color: var(--color-hp-high);
+    --ring-bg: var(--color-surface-ring);
     --hp-percent: 100%;
     @apply relative flex items-center justify-center rounded-full shrink-0 transition-all duration-200 focus:outline-none cursor-pointer;
     @apply hover:scale-105 disabled:cursor-not-allowed disabled:hover:scale-100;
@@ -732,15 +776,15 @@
 
   /* Variações de cor do anel de HP */
   .team-member-btn--hp-high {
-    --ring-color: #18b848;
+    --ring-color: var(--color-hp-high);
   }
 
   .team-member-btn--hp-mid {
-    --ring-color: #eab308;
+    --ring-color: var(--color-hp-mid);
   }
 
   .team-member-btn--hp-low {
-    --ring-color: #dc1f1f;
+    --ring-color: var(--color-hp-low);
   }
 
   /* Estados do botão */
@@ -774,7 +818,7 @@
   }
 
   .team-member-btn--hit .team-member-ring {
-    background: #dc1f1f;
+    background: var(--color-hp-low);
   }
 
   /* Miolo escuro / estados de fundo */
@@ -791,7 +835,7 @@
   }
 
   .team-member-btn--hit .team-member-inner {
-    background-color: rgba(220, 31, 31, 0.45);
+    background-color: color-mix(in srgb, var(--color-hp-low) 45%, transparent);
   }
 
   /* Sprites maiores */
@@ -883,30 +927,30 @@
 
   /* Tela de Resultado (ResultScreen) */
   .result-screen {
-    --result-accent: #10b981;
-    --result-glow: rgba(16, 185, 129, 0.2);
+    --result-accent: var(--color-result-green);
+    --result-glow: color-mix(in srgb, var(--color-result-green) 20%, transparent);
     @apply relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
   }
 
   .result-screen--victory {
-    --result-accent: #34d399;
-    --result-glow: rgba(16, 185, 129, 0.22);
+    --result-accent: var(--color-result-green-light);
+    --result-glow: color-mix(in srgb, var(--color-result-green) 22%, transparent);
     background:
       radial-gradient(
         circle at 50% 0%,
-        rgba(16, 185, 129, 0.14) 0%,
+        color-mix(in srgb, var(--color-result-green) 14%, transparent) 0%,
         transparent 45%
       ),
       var(--color-preto-950);
   }
 
   .result-screen--defeat {
-    --result-accent: #ef4444;
-    --result-glow: rgba(220, 38, 38, 0.22);
+    --result-accent: var(--color-result-red);
+    --result-glow: color-mix(in srgb, var(--color-result-red) 22%, transparent);
     background:
       radial-gradient(
         circle at 50% 0%,
-        rgba(220, 38, 38, 0.14) 0%,
+        color-mix(in srgb, var(--color-result-red) 14%, transparent) 0%,
         transparent 45%
       ),
       var(--color-preto-950);
@@ -979,7 +1023,8 @@
   }
 
   .result-sprite {
-    @apply w-full h-full object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)];
+    @apply w-full h-full object-contain;
+    filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--color-black) 85%, transparent));
   }
 
   .result-sprite--defeated {
@@ -1010,12 +1055,12 @@
   /* Tela de Carregamento (LoadingScreen) */
   .loading-screen {
     --loading-accent: var(--color-azul-500);
-    --loading-glow: rgba(37, 99, 235, 0.22);
+    --loading-glow: color-mix(in srgb, var(--color-azul-500) 22%, transparent);
     @apply relative flex flex-col items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
     background:
       radial-gradient(
         circle at 50% 45%,
-        rgba(37, 99, 235, 0.14) 0%,
+        color-mix(in srgb, var(--color-azul-500) 14%, transparent) 0%,
         transparent 45%
       ),
       var(--color-preto-950);
@@ -1055,12 +1100,13 @@
   /* Popup de Próxima Rodada */
   .next-round-overlay {
     --nr-accent: var(--color-azul-500);
-    --nr-glow: rgba(37, 99, 235, 0.25);
+    --nr-glow: color-mix(in srgb, var(--color-azul-500) 25%, transparent);
     @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] pointer-events-none;
   }
 
   .next-round-popup {
-    @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)];
+    @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95;
+    box-shadow: 0 12px 40px color-mix(in srgb, var(--color-black) 65%, transparent);
     animation: next-round-pop 0.14s ease-out;
   }
 
@@ -1102,12 +1148,12 @@
 @keyframes boss-sprite-pulse {
   0%,
   100% {
-    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85))
-      drop-shadow(0 0 4px rgba(220, 38, 38, 0.35));
+    filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent))
+      drop-shadow(0 0 4px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent));
   }
   50% {
-    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.85))
-      drop-shadow(0 0 12px rgba(220, 38, 38, 0.65));
+    filter: drop-shadow(0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent))
+      drop-shadow(0 0 12px color-mix(in srgb, var(--color-vermelho-500) 65%, transparent));
   }
 }
 
@@ -1155,20 +1201,20 @@
   100% {
     background-color: var(--color-preto-800);
     border-color: var(--color-cinza-700);
-    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-vermelho-500) 0%, transparent);
   }
   25%,
   65% {
-    background-color: rgba(220, 38, 38, 0.28);
+    background-color: color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
     border-color: var(--color-vermelho-500);
-    box-shadow: 0 0 22px rgba(220, 38, 38, 0.55);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-vermelho-500) 55%, transparent);
   }
 }
 
 @keyframes boss-sprite-hit {
   0%,
   100% {
-    filter: drop-shadow(0 0 0 rgba(255, 0, 0, 0));
+    filter: drop-shadow(0 0 0 color-mix(in srgb, var(--color-red-500) 0%, transparent));
     transform: translateX(0) scale(1);
   }
   12%,
@@ -1185,9 +1231,9 @@
   30%,
   70% {
     filter: brightness(1.7) sepia(1) saturate(5) hue-rotate(-35deg)
-      drop-shadow(0 0 10px rgba(255, 20, 20, 1))
-      drop-shadow(0 0 28px rgba(255, 0, 0, 0.95))
-      drop-shadow(0 0 52px rgba(220, 38, 38, 0.85));
+      drop-shadow(0 0 10px var(--color-hit-red))
+      drop-shadow(0 0 28px color-mix(in srgb, var(--color-red-500) 95%, transparent))
+      drop-shadow(0 0 52px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent));
   }
 }
 

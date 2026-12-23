@@ -16,7 +16,7 @@ export function MovesGrid({ moves = [], disabled = false, onAttack }) {
       {/* Cabeçalho acima dos ataques */}
       <div className="flex items-center justify-between px-0.5">
         <span className="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-white">
-          <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
+          <span className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_color-mix(in_srgb,var(--color-green-500)_80%,transparent)]" />
           Escolha um ataque
         </span>
         <span className="flex items-center gap-1.5 text-xs text-gray-400">
@@ -29,7 +29,7 @@ export function MovesGrid({ moves = [], disabled = false, onAttack }) {
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full">
         {moves.map((move, idx) => {
           const typeInfo = typeMap[move.type?.toLowerCase()];
-          const accentColor = typeInfo?.color ?? "#9ca3af";
+          const accentColor = typeInfo?.color ?? "var(--color-fallback-type)";
 
           return (
             <button
@@ -39,7 +39,7 @@ export function MovesGrid({ moves = [], disabled = false, onAttack }) {
               onClick={() => onAttack(move)}
               className="group relative flex items-center justify-between gap-3 min-h-[84px] sm:min-h-[96px] px-4 sm:px-5 py-4 sm:py-5 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
               style={{
-                background: `linear-gradient(90deg, color-mix(in srgb, ${accentColor} 18%, #111318) 0%, color-mix(in srgb, ${accentColor} 6%, #0d0f14) 100%)`,
+                background: `linear-gradient(90deg, color-mix(in srgb, ${accentColor} 18%, var(--color-surface-900)) 0%, color-mix(in srgb, ${accentColor} 6%, var(--color-surface-950)) 100%)`,
                 border: `1px solid color-mix(in srgb, ${accentColor} 28%, transparent)`,
                 borderLeft: `4px solid ${accentColor}`,
               }}
