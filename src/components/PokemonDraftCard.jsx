@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { TypeBadge } from "./TypeBadge";
 import { PokemonSprite } from "./PokemonSprite";
+import { typeMap } from "../utils/typeMap";
 
 export function PokemonDraftCard({
   pokemon,
@@ -8,11 +9,15 @@ export function PokemonDraftCard({
   disabled = false,
   onClick,
 }) {
+  const mainType = pokemon.types?.[0];
+  const typeColor = typeMap[mainType]?.color || "#64748B";
+
   return (
     <button
       type="button"
       disabled={disabled}
       onClick={onClick}
+      style={{ "--card-type-color": typeColor }}
       className={`pokemon-draft-card ${
         isSelected ? "pokemon-draft-card--selected" : ""
       }`}

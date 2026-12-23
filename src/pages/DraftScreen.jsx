@@ -29,6 +29,8 @@ export function DraftScreen({
       </header>
 
       <div className="flex flex-col gap-5">
+
+        {/* BOSS */}
         <BossDraftCard boss={boss} />
 
         <section className="draft-grid">
@@ -87,7 +89,7 @@ export function DraftScreen({
           onClick={onConfirmTeam}
           disabled={!canConfirmTeam}
           text="INICIAR BATALHA"
-          className="button-primary !w-auto px-6 sm:px-8 py-3 shrink-0"
+          className="button-primary w-auto px-6 sm:px-8 py-3 shrink-0"
         />
       </footer>
     </div>
