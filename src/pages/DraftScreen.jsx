@@ -1,5 +1,5 @@
 import { Swords } from "lucide-react";
-import { BossCard } from "../components/BossCard";
+import { BossDraftCard } from "../components/BossDraftCard";
 import { PokemonCard } from "../components/PokemonCard";
 import { Button } from "../components/Button";
 import { GAME_CONFIG } from "../utils/constants";
@@ -24,7 +24,7 @@ export function DraftScreen({
       </header>
 
       <div className="flex flex-col gap-6">
-        <BossCard boss={boss} variant="draft" />
+        <BossDraftCard boss={boss} />
 
         <section className="draft-grid">
           {pool.map((pokemon) => {

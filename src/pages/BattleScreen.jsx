@@ -1,4 +1,4 @@
-import { BossCard } from "../components/BossCard";
+import { BossBattleCard } from "../components/BossBattleCard";
 import { ActivePokemonCard } from "../components/ActivePokemonCard";
 import { TeamMemberCircle } from "../components/TeamMemberCircle";
 import { MovesGrid } from "../components/MovesGrid";
@@ -37,7 +37,7 @@ export function BattleScreen({
         {/* Coluna Principal: Boss, Pokémon Ativo, Golpes e Log */}
         <div>
           <div>
-            <BossCard boss={boss} variant="battle" isHit={bossHit} />
+            <BossBattleCard boss={boss} isHit={bossHit} />
           </div>
 
           <div>

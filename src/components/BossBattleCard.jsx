@@ -1,32 +1,32 @@
+import { BossArena } from "./BossArena";
 import { TypeIcon } from "./TypeIcon";
 import { HealthBar } from "./HealthBar";
-import { PokemonSprite } from "./PokemonSprite";
 
 export function BossBattleCard({ boss, isHit = false }) {
   return (
-    <section>
+    <section className={isHit ? "animate-hit-red" : ""}>
       {/* Topo: Nome + Nível + Etiqueta */}
-      <div>
+      <div className="flex items-start justify-between">
         <div>
-          <span>Raid Boss</span>
-          <h2>{boss.name.replace(/-/g, " ")}</h2>
+          <span className="boss-draft-label">Raid Boss</span>
+          <h2 className="boss-name text-2xl sm:text-3xl">
+            {boss.name.replace(/-/g, " ")}
+          </h2>
         </div>
 
-        <span>Nível {boss.level}</span>
+        <span className="boss-level">Nível {boss.level}</span>
       </div>
 
-      {/* Sprite em GIF animado */}
-      <div>
-        <PokemonSprite pokemon={boss} />
-      </div>
+      {/* Arena reutilizável com o sprite do boss */}
+      <BossArena boss={boss} size="battle" />
 
       {/* Barra de HP + Ícones de tipo na mesma linha */}
-      <div>
-        <div>
+      <div className="flex items-center gap-3">
+        <div className="flex-1">
           <HealthBar current={boss.currentHp} max={boss.maxHp} variant="boss" />
         </div>
 
-        <div>
+        <div className="flex items-center gap-2">
           {boss.types.map((type) => (
             <TypeIcon key={type} type={type} size="md" />
           ))}
