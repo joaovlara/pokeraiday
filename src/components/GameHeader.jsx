@@ -1,15 +1,14 @@
-
 export function GameHeader() {
   return (
-    <header className="flex flex-col justify-center items-center space-y-3">
+    <header className="game-header">
       <h1 className="game-title">
-        POKÉ<span className="highlight">RAIDAY</span>
+        POKÉ<span className="text-vermelho-500">RAIDAY</span>
       </h1>
 
       <div className="badge-container">
-        <span className=""></span>
+        <span className="badge-line" />
         <div className="badge">DESAFIO DO DIA</div>
-        <span className=""></span>
+        <span className="badge-line" />
       </div>
     </header>
   );

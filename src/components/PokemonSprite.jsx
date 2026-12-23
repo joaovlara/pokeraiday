@@ -1,4 +1,4 @@
-export function PokemonSprite({ pokemon, pixelated = true }) {
+export function PokemonSprite({ pokemon, pixelated = true, className = "" }) {
   if (!pokemon) return null;
 
   const src = pokemon.sprite || pokemon.officialArtwork;
@@ -9,6 +9,7 @@ export function PokemonSprite({ pokemon, pixelated = true }) {
       src={src}
       alt={alt}
       loading="lazy"
+      className={`${pixelated ? "pixelated" : ""} ${className}`.trim()}
     />
   );
 }

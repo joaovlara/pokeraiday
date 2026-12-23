@@ -84,7 +84,74 @@
   }
 
   .game-header {
-    @apply w-full flex justify-center items-center
+    @apply w-full flex justify-center items-center;
+  }
+  .game-header {
+    @apply w-full flex flex-col justify-center items-center gap-3;
+  }
+
+  .game-title {
+    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto;
+  }
+
+  .badge-container {
+    @apply w-full max-w-md flex items-center justify-center gap-3;
+  }
+
+  .badge-line {
+    @apply flex-1 h-[2px] bg-vermelho-500;
+  }
+
+  .badge {
+    @apply px-5 py-1 rounded-full bg-vermelho-700 text-cinza-50 text-xs sm:text-sm font-bold tracking-widest uppercase border border-vermelho-500/40;
+  }
+  .boss-card {
+    @apply relative flex flex-col items-center justify-center w-full max-w-md mx-auto py-6 px-4 overflow-hidden;
+  }
+
+  .boss-arena {
+    @apply relative flex flex-col items-center justify-end w-full h-72 sm:h-80 mb-5;
+  }
+
+  .boss-glow {
+    @apply absolute inset-0 m-auto w-72 h-72 rounded-full bg-vermelho-700/35 blur-3xl pointer-events-none;
+  }
+
+  .boss-ring {
+    @apply absolute inset-0 m-auto rounded-full border border-vermelho-500/20 pointer-events-none;
+  }
+
+  .boss-ring-outer {
+    @apply w-64 h-64 sm:w-72 sm:h-72 -translate-y-4;
+  }
+
+  .boss-ring-inner {
+    @apply w-48 h-48 sm:w-52 sm:h-52 -translate-y-4 border-vermelho-500/30;
+  }
+
+  /* Pedestal elíptico com efeito 3D e luz vermelha */
+  .boss-pedestal {
+    @apply relative z-10 flex items-center justify-center w-[92%] max-w-[360px] h-20 rounded-[50%] bg-gradient-to-b from-preto-800 to-preto-950 border-b-[6px] border-x border-cinza-700/60 shadow-[0_14px_30px_rgba(0,0,0,0.9),0_0_24px_rgba(220,38,38,0.3)];
+  }
+
+  .boss-pedestal-ring {
+    @apply w-[92%] h-[82%] rounded-[50%] border-2 border-vermelho-500 shadow-[0_0_14px_var(--color-vermelho-500),inset_0_0_14px_var(--color-vermelho-500)];
+  }
+
+  .boss-sprite-wrapper {
+    @apply absolute bottom-8 z-20 flex items-end justify-center pointer-events-none;
+  }
+
+  .boss-info {
+    @apply flex items-center justify-center gap-3 mb-3;
+  }
+
+  .boss-name {
+    @apply font-display font-black text-3xl sm:text-4xl tracking-wider uppercase text-color-texto;
+  }
+
+  .boss-level {
+    @apply px-5 py-1 rounded-full bg-preto-800/80 border border-cinza-700 text-cinza-100 text-xs sm:text-sm font-semibold tracking-wide;
   }
 }
 
