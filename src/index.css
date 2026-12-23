@@ -1,35 +1,93 @@
 @import "tailwindcss";
 
+/* =========================================================
+  Design tokens: tipografia, cores e animações
+  ========================================================= */
 @theme {
-  /* Paleta Sólida Moderna */
-  --color-bg-page: #0d0d0d;
-  --color-bg-card: #141414;
-  --color-bg-card-hover: #1e1e1e;
-  --color-bg-footer: rgba(13, 13, 13, 0.95);
-  --color-border-subtle: #2b2b2b;
-
-  --color-text-primary: #f5f5f5;
-  --color-text-secondary: #a3a3a3;
-  --color-text-muted: #737373;
-
-  --color-btn-danger: #8b1d1d;
-  --color-btn-danger-hover: #a52424;
-  --color-btn-neutral: #3a3a3a;
-  --color-btn-neutral-hover: #4a4a4a;
-
-  --color-hp-boss: #dc1f1f;
-  --color-hp-player: #18b848;
-  --color-hp-warn: #eab308;
-
-  /* Status / Badges */
-  --color-badge-danger-bg: rgba(220, 31, 31, 0.18);
-  --color-badge-danger-text: #ff6b6b;
-  --color-badge-success-bg: rgba(24, 184, 72, 0.18);
-  --color-badge-success-text: #4ade80;
-
-  /* Fontes */
+  /* Fonts */
   --font-display: "Rubik", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+
+  /* Colors */
+  --color-preto-950: #121212;
+  --color-preto-900: #181818;
+  --color-preto-800: #282828;
+  --color-cinza-700: #404040;
+  --color-cinza-100: #b3b3b3;
+  --color-cinza-50: #ffffff;
+  --color-surface-950: #0d0f14;
+  --color-surface-900: #111318;
+  --color-surface-overlay: #0a0a0c;
+  --color-surface-ring: #2b2b2b;
+  --color-hp-high: #18b848;
+  --color-hp-mid: #eab308;
+  --color-hp-low: #dc1f1f;
+  --color-hit-red: #ff1414;
+  --color-sweep-red: #ff2d2d;
+  --color-result-green: #10b981;
+  --color-result-green-light: #34d399;
+  --color-result-red: #ef4444;
+  --color-danger-soft: #f87171;
+  --color-fallback-type: #9ca3af;
+
+  /* Cores oficiais usadas nos badges de tipo Pokémon */
+  --color-type-bug: #a8b820;
+  --color-type-dark: #705848;
+  --color-type-dragon: #7038f8;
+  --color-type-electric: #f8d030;
+  --color-type-fairy: #ee99ac;
+  --color-type-fighting: #c03028;
+  --color-type-fire: #f08030;
+  --color-type-flying: #a890f0;
+  --color-type-ghost: #705898;
+  --color-type-grass: #78c850;
+  --color-type-ground: #e0c068;
+  --color-type-ice: #98d8d8;
+  --color-type-normal: #a8a878;
+  --color-type-poison: #a040a0;
+  --color-type-psychic: #f85888;
+  --color-type-rock: #b8a038;
+  --color-type-steel: #b8b8d0;
+  --color-type-water: #6890f0;
+
+  /* Vermelho — estados de erro e dano */
+  --color-vermelho-50: #fef2f2;
+  --color-vermelho-100: #fee2e2;
+  --color-vermelho-500: #dc2626;
+  --color-vermelho-600: #c81e1e;
+  --color-vermelho-700: #991b1b;
+
+  /* Azul — estados informativos e ações */
+  --color-azul-50: #eff6ff;
+  --color-azul-100: #dbeafe;
+  --color-azul-500: #2563eb;
+  --color-azul-600: #1d4ed8;
+  --color-azul-700: #1e40af;
+
+  --color-ciano-300: #59edf0;
+
+  /* Verde — estados de sucesso e vida */
+  --color-verde-50: #f0fdf4;
+  --color-verde-100: #dcfce7;
+  --color-verde-500: #16803c;
+  --color-verde-600: #166534;
+  --color-verde-700: #14532d;
+
+  /* Amarelo — atenção e aviso */
+  --color-laranja-50: #fefce8;
+  --color-laranja-100: #fef3c7;
+  --color-laranja-500: #b45309;
+  --color-laranja-600: #92400e;
+  --color-laranja-700: #78350f;
+
+  /* Aliases semânticos */
+  --color-erro: #dc2626;
+  --color-informativo: #2563eb;
+  --color-sucesso: #16803c;
+  --color-aviso: #b45309;
+
+  /* Cores Gerais */
+  --color-color-texto: #ffffff;
 
   /* Animações */
   --animate-shake: shake 0.35s ease-in-out;
@@ -37,101 +95,1187 @@
   --animate-hit-red: shake 0.4s ease-in-out, hit-flash-red 0.55s ease-in-out;
 }
 
+/* =========================================================
+  Estilos base globais
+  ========================================================= */
 @layer base {
   body {
-    @apply bg-bg-page text-text-primary font-body antialiased;
-    -webkit-tap-highlight-color: transparent;
+    @apply bg-preto-950 text-color-texto;
+  }
+
+  h1 {
+    @apply font-bold text-3xl;
+  }
+
+  button,
+  a {
+    @apply cursor-pointer transition duration-150 ease-in-out;
   }
 }
 
+/* =========================================================
+   Componentes reutilizáveis
+   ========================================================= */
 @layer components {
-  /* ===== Layout Base das Páginas ===== */
+  /* Layout geral, botões e cabeçalho */
   .page-shell {
-    @apply mx-auto flex min-h-screen w-full flex-col;
+    @apply flex flex-col w-full min-h-screen p-6;
   }
 
-  .page-footer-bar {
-    @apply fixed inset-x-0 bottom-0 border-t border-border-subtle bg-bg-footer backdrop-blur-sm;
+  .button-default {
+    @apply flex items-center justify-center gap-2 w-full py-3 text-sm sm:py-4 sm:text-base rounded-lg bg-cinza-700 text-color-texto;
+    @apply hover:bg-cinza-100 hover:text-preto-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul-500 focus-visible:ring-offset-2 focus-visible:ring-offset-preto-900;
+    @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-cinza-700 disabled:hover:text-color-texto;
   }
 
-  /* ===== Cards ===== */
-  .solid-card {
-    @apply rounded-xl border border-border-subtle bg-bg-card;
+  .button-primary {
+    @apply rounded-full font-bold uppercase tracking-wider text-color-texto;
+    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/80;
+    box-shadow: 0 6px 20px
+      color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
+    @apply hover:from-vermelho-500 hover:to-vermelho-600 hover:text-color-texto active:scale-[0.99];
+    @apply focus-visible:ring-vermelho-500;
   }
 
-  /* ===== Botões ===== */
-  .solid-btn {
-    @apply cursor-pointer rounded-[0.875rem] font-body font-bold transition duration-150 ease-in-out active:not-disabled:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45;
+  .button-secondary {
+    @apply rounded-full font-semibold text-color-texto;
+    @apply bg-preto-800/80 border border-cinza-700;
+    @apply hover:bg-cinza-700/80 hover:text-color-texto active:scale-[0.99];
   }
 
-  .solid-btn-danger {
-    @apply bg-btn-danger text-white hover:not-disabled:bg-btn-danger-hover;
+  .game-header {
+    @apply w-full flex flex-col justify-center items-center gap-3;
   }
 
-  .solid-btn-neutral {
-    @apply bg-btn-neutral text-white hover:not-disabled:bg-btn-neutral-hover;
+  .game-title {
+    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto;
   }
 
-  /* Botão de golpe na batalha */
-  .move-btn {
-    @apply cursor-pointer rounded-xl border border-border-subtle bg-bg-card transition duration-150 ease-in-out hover:not-disabled:bg-bg-card-hover active:not-disabled:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
+  .badge-container {
+    @apply w-full max-w-md flex items-center justify-center gap-3;
   }
 
-  /* ===== Badges / Selos ===== */
-  .section-badge {
-    @apply inline-block rounded-full border border-border-subtle bg-bg-card font-bold uppercase tracking-widest text-hp-boss;
+  .badge-line {
+    @apply flex-1 h-[2px] bg-vermelho-500;
   }
 
-  .turn-badge {
-    @apply rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider;
+  .badge {
+    @apply px-5 py-1 rounded-full bg-vermelho-700 text-cinza-50 text-xs sm:text-sm font-bold tracking-widest uppercase border border-vermelho-500/40;
   }
 
-  .turn-badge-boss {
-    @apply bg-badge-danger-bg text-badge-danger-text;
+  /* Badges e ícones de tipo */
+  .type-badge {
+    @apply inline-flex items-center justify-center rounded-md font-semibold text-white leading-none select-none;
   }
 
-  .turn-badge-player {
-    @apply bg-badge-success-bg text-badge-success-text;
+  .type-badge--sm {
+    @apply gap-1.5 px-2 py-1 text-xs;
   }
 
-  /* ===== Resultado ===== */
-  .result-icon-victory {
-    @apply bg-badge-success-bg text-hp-player;
+  .type-badge--md {
+    @apply gap-2 px-2.5 py-1.5 text-sm;
   }
 
-  .result-icon-defeat {
-    @apply bg-badge-danger-bg text-hp-boss;
+  .type-badge-icon--sm {
+    @apply w-3.5 h-3.5 object-contain shrink-0;
   }
 
-  .text-accent-boss {
-    @apply text-hp-boss;
+  .type-badge-icon--md {
+    @apply w-4 h-4 object-contain shrink-0;
+  }
+
+  /* Barra de vida (HealthBar) */
+  .health-bar {
+    @apply flex flex-col gap-1 w-full;
+  }
+
+  .health-bar-label {
+    @apply text-xs sm:text-sm font-medium text-cinza-100 leading-none;
+  }
+
+  .health-bar-track {
+    @apply w-full h-2.5 sm:h-3 rounded-full bg-preto-800/90 border border-cinza-700/50 overflow-hidden;
+  }
+
+  .health-bar-fill {
+    @apply h-full rounded-full transition-all duration-300 ease-out;
+  }
+
+  .health-bar-fill--boss {
+    @apply bg-gradient-to-r from-vermelho-700 to-vermelho-500;
+    box-shadow: 0 0 10px
+      color-mix(in srgb, var(--color-vermelho-500) 45%, transparent);
+  }
+
+  .health-bar-fill--player {
+    @apply bg-gradient-to-r from-verde-600 to-verde-500;
+    box-shadow: 0 0 10px
+      color-mix(in srgb, var(--color-verde-500) 45%, transparent);
+  }
+
+  /* Arena, sprite e identificação do chefe */
+  .boss-card {
+    @apply relative flex flex-col items-center justify-center w-full max-w-md mx-auto py-6 px-4 overflow-hidden;
+  }
+
+  .boss-arena {
+    @apply relative flex flex-col items-center justify-end w-full h-80 sm:h-96 mb-5;
+  }
+
+  .boss-arena--draft {
+    @apply w-36 h-40 sm:w-64 sm:h-52 mb-0 shrink-0;
+  }
+
+  .boss-aura {
+    @apply absolute inset-0 m-auto w-44 h-44 rounded-full pointer-events-none;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-result-red) 35%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 45%,
+      transparent 72%
+    );
+    filter: blur(10px);
+  }
+
+  .boss-ring {
+    @apply absolute inset-0 m-auto rounded-full border border-vermelho-500/20 pointer-events-none;
+  }
+
+  .boss-ring-outer {
+    @apply w-72 h-72 sm:w-80 sm:h-80 -translate-y-6;
+  }
+
+  .boss-ring-inner {
+    @apply w-56 h-56 sm:w-64 sm:h-64 -translate-y-6 border-vermelho-500/30;
+  }
+
+  .boss-arena--draft .boss-ring-outer {
+    @apply w-40 h-40 sm:w-44 sm:h-44 -translate-y-2;
+    border: 1.5px solid
+      color-mix(in srgb, var(--color-result-red) 55%, transparent);
+  }
+
+  .boss-arena--draft .boss-ring-inner {
+    @apply w-48 h-48 sm:w-52 sm:h-52 -translate-y-2;
+    border: 1px solid
+      color-mix(in srgb, var(--color-result-red) 16%, transparent);
+  }
+
+  .boss-pedestal {
+    @apply relative z-10 flex items-center justify-center w-[92%] max-w-[360px] h-20 rounded-[50%] bg-gradient-to-b from-preto-800 to-preto-950 border-b-[6px] border-x border-cinza-700/60;
+    box-shadow:
+      0 14px 30px color-mix(in srgb, var(--color-black) 90%, transparent),
+      0 0 24px color-mix(in srgb, var(--color-vermelho-500) 30%, transparent);
+  }
+
+  .boss-arena--draft .boss-pedestal {
+    @apply w-52 sm:w-56 h-12;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-vermelho-500) 25%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 6%, transparent) 55%,
+      transparent 75%
+    );
+    border: 1px solid
+      color-mix(in srgb, var(--color-result-red) 28%, transparent);
+  }
+
+  .boss-pedestal-ring {
+    @apply w-[92%] h-[82%] rounded-[50%] border-2 border-vermelho-500 shadow-[0_0_14px_var(--color-vermelho-500),inset_0_0_14px_var(--color-vermelho-500)];
+  }
+
+  .boss-arena--draft .boss-pedestal-ring {
+    @apply flex items-center justify-center w-[82%] h-[74%];
+    border: 1.5px solid
+      color-mix(in srgb, var(--color-danger-soft) 85%, transparent);
+    box-shadow:
+      0 0 12px color-mix(in srgb, var(--color-result-red) 75%, transparent),
+      inset 0 0 10px
+        color-mix(in srgb, var(--color-result-red) 45%, transparent);
+  }
+
+  .boss-pedestal-inner {
+    @apply w-[70%] h-[68%] rounded-[50%];
+    border: 1px solid
+      color-mix(in srgb, var(--color-vermelho-100) 65%, transparent);
+  }
+
+  .boss-sprite-wrapper {
+    @apply absolute bottom-6 z-20 flex items-end justify-center pointer-events-none;
+  }
+
+  .boss-arena--draft .boss-sprite-wrapper {
+    @apply bottom-2;
+  }
+
+  .boss-sprite-size--home {
+    @apply relative w-72 h-72 sm:w-80 sm:h-80;
+  }
+
+  .boss-sprite-size--draft {
+    @apply relative w-40 h-40 sm:w-44 sm:h-44;
+  }
+
+  .boss-sprite-pulse {
+    animation: boss-sprite-pulse 1.8s ease-in-out infinite;
+  }
+
+  .boss-sprite-shine {
+    @apply absolute inset-0 pointer-events-none z-30;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    background: linear-gradient(
+      180deg,
+      transparent 30%,
+      color-mix(in srgb, var(--color-sweep-red) 90%, transparent) 46%,
+      color-mix(in srgb, var(--color-cinza-50) 75%, transparent) 50%,
+      color-mix(in srgb, var(--color-sweep-red) 90%, transparent) 54%,
+      transparent 70%
+    );
+    background-size: 100% 250%;
+    animation: boss-sprite-sweep 4.5s ease-in-out infinite;
+    mix-blend-mode: screen;
+    filter: brightness(1.2);
+  }
+
+  .boss-info {
+    @apply flex items-center justify-center gap-3 mb-3;
+  }
+
+  .boss-name {
+    @apply font-display font-black text-3xl sm:text-4xl tracking-wider uppercase text-color-texto;
+  }
+
+  .boss-level {
+    @apply px-5 py-1 rounded-full bg-preto-800/80 border border-cinza-700 text-cinza-100 text-xs sm:text-sm font-semibold tracking-wide;
+  }
+
+  /* Cabeçalho e grade da seleção (draft) */
+  .draft-screen {
+    @apply flex flex-col justify-between w-full max-w-2xl mx-auto h-dvh overflow-hidden px-3 py-3 sm:px-4 sm:py-4 gap-3;
+  }
+
+  .draft-header {
+    @apply flex flex-col items-center text-center gap-2;
+  }
+
+  .draft-badge {
+    @apply px-4 py-1 rounded-full bg-vermelho-700/30 border border-vermelho-500/40 text-vermelho-100 text-xs font-bold tracking-[0.2em] uppercase;
+  }
+
+  .draft-title {
+    @apply font-display font-black text-3xl sm:text-4xl tracking-wider uppercase text-color-texto;
+  }
+
+  .draft-subtitle {
+    @apply text-sm sm:text-base text-cinza-100;
+  }
+
+  /* Cartão do chefe na seleção */
+  .boss-draft-card {
+    @apply relative flex flex-row items-center justify-between gap-3 sm:gap-6 w-full px-5 py-5 sm:px-8 sm:py-6 rounded-2xl overflow-hidden;
+    background:
+      radial-gradient(
+        circle at 78% 52%,
+        color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 0%,
+        color-mix(in srgb, var(--color-preto-950) 0%, transparent) 50%
+      ),
+      linear-gradient(
+        135deg,
+        var(--color-preto-900) 0%,
+        var(--color-preto-950) 100%
+      );
+    border: 1px solid
+      color-mix(in srgb, var(--color-vermelho-500) 20%, transparent);
+    box-shadow: 0 8px 32px
+      color-mix(in srgb, var(--color-black) 50%, transparent);
+  }
+
+  .boss-draft-level {
+    @apply absolute top-5 right-5 z-30 px-4 py-1 rounded-full text-xs font-semibold text-white/95;
+    background: color-mix(in srgb, var(--color-white) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .boss-draft-info {
+    @apply relative z-20 flex flex-col items-start justify-center flex-1 min-w-0;
+  }
+
+  .boss-draft-label {
+    @apply text-xs sm:text-[13px] font-extrabold tracking-[0.14em] uppercase text-vermelho-500 mb-1.5;
+  }
+
+  .boss-draft-name {
+    @apply font-display font-black text-4xl sm:text-[42px] leading-none tracking-wide uppercase text-white mb-3;
+  }
+
+  .boss-draft-stats {
+    @apply flex items-center gap-5 mt-3 mb-4;
+  }
+
+  .boss-draft-stat {
+    @apply flex flex-col;
+  }
+
+  .boss-draft-stat-label {
+    @apply text-[11px] font-medium tracking-wider uppercase text-slate-400 mb-0.5;
+  }
+
+  .boss-draft-stat-value {
+    @apply text-[22px] font-black text-white leading-tight;
+  }
+
+  .boss-draft-stat-dot {
+    @apply w-1 h-1 rounded-full bg-slate-500/80;
+  }
+
+  .boss-draft-weaknesses {
+    @apply inline-flex items-center px-3.5 py-1.5 rounded-lg text-xs font-medium text-slate-300;
+    background: color-mix(in srgb, var(--color-white) 7%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
+  }
+
+  /* Cartões dos Pokémon e estados da seleção */
+  .pokemon-draft-card {
+    @apply relative flex items-center gap-3.5 w-full p-3.5 pt-7 rounded-2xl text-left transition-all duration-150;
+    @apply border border-cinza-700/60;
+    background: linear-gradient(
+      to top,
+      color-mix(
+          in srgb,
+          var(--card-type-color, var(--color-slate-500)) 18%,
+          var(--color-preto-900)
+        )
+        0%,
+      var(--color-preto-900) 70%
+    );
+    @apply hover:border-cinza-100/50 hover:scale-[1.01];
+    @apply disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:border-cinza-700/60 disabled:hover:scale-100;
+  }
+
+  .pokemon-draft-card--selected {
+    @apply border-azul-500 bg-azul-500/20;
+    box-shadow: 0 0 16px
+      color-mix(in srgb, var(--color-vermelho-500) 28%, transparent);
+    @apply hover:border-azul-500 hover:bg-azul-500/25;
+  }
+
+  .pokemon-draft-level {
+    @apply absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none;
+    @apply bg-preto-800/90 border border-cinza-700/70 text-cinza-100;
+  }
+
+  .pokemon-draft-check {
+    @apply absolute top-2.5 right-2.5 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
+    @apply border-cinza-700 bg-transparent;
+  }
+
+  .pokemon-draft-check--selected {
+    @apply border-azul-500 bg-azul-500 text-white;
+  }
+
+  .pokemon-draft-sprite {
+    @apply flex items-center justify-center w-16 h-16 shrink-0;
+  }
+
+  .pokemon-draft-info {
+    @apply flex flex-col items-start justify-center gap-1.5 min-w-0 flex-1;
+  }
+
+  .pokemon-draft-name {
+    @apply text-base sm:text-lg font-black capitalize text-color-texto leading-tight truncate w-full;
+  }
+
+  /* Grade sempre com 2 colunas como na referência */
+  .draft-grid {
+    @apply grid grid-cols-2 gap-3;
+  }
+
+  .draft-footer {
+    @apply flex items-end justify-between gap-4 w-full shrink-0 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl;
+    @apply bg-preto-900/95 border border-cinza-700/60;
+    box-shadow: 0 8px 24px
+      color-mix(in srgb, var(--color-black) 45%, transparent);
+  }
+
+  .draft-footer-left {
+    @apply flex flex-col gap-2 shrink-0;
+  }
+
+  .draft-footer-count {
+    @apply text-sm text-cinza-100 leading-none whitespace-nowrap;
+  }
+
+  .draft-footer-slots {
+    @apply flex items-center gap-1.5;
+  }
+
+  .draft-footer-slot {
+    @apply flex items-center justify-center w-9 h-9 aspect-square shrink-0 rounded-lg border overflow-hidden;
+    @apply bg-preto-800/80 border-cinza-700/70;
+  }
+
+  .draft-footer-slot--filled {
+    @apply border-azul-500/70 bg-azul-500/15;
+  }
+
+  /* Botão de iniciar batalha ajustado à largura restante */
+  .draft-btn {
+    @apply inline-flex items-center justify-center gap-2 w-auto flex-1 max-w-xs px-4 sm:px-6 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white whitespace-nowrap;
+    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/90;
+    box-shadow:
+      0 6px 20px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--color-white) 25%, transparent);
+    @apply hover:from-vermelho-500 hover:to-vermelho-600 active:scale-[0.98];
+    @apply disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:from-vermelho-500 disabled:hover:to-vermelho-700 disabled:active:scale-100;
+  }
+
+  /* =========================================================
+     Tela de Batalha (BattleScreen) — Layout
+     ========================================================= */
+  .battle-screen {
+    @apply flex flex-col w-full max-w-md lg:max-w-5xl mx-auto h-dvh overflow-hidden px-4 py-3 sm:px-5 sm:py-4 gap-3;
+  }
+
+  .battle-header {
+    @apply flex items-center justify-between w-full shrink-0;
+  }
+
+  .battle-round {
+    @apply flex items-center gap-1.5 text-sm sm:text-base font-semibold text-cinza-100;
+  }
+
+  .battle-round strong {
+    @apply font-bold text-color-texto;
+  }
+
+  .battle-turn-badge {
+    @apply px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider border;
+  }
+
+  .battle-turn-badge--player {
+    @apply bg-verde-700/30 border-verde-500/60 text-verde-100;
+  }
+
+  .battle-turn-badge--boss {
+    @apply bg-vermelho-700/30 border-vermelho-500/60 text-vermelho-100;
+  }
+
+  .battle-layout {
+    @apply flex flex-col lg:flex-row flex-1 min-h-0 min-w-0 w-full gap-3 lg:gap-5;
+  }
+
+  .battle-main {
+    @apply flex flex-col lg:flex-1 shrink-0 min-h-0 min-w-0 gap-3;
+  }
+
+  .battle-team {
+    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-start gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1;
+  }
+
+  .battle-log-desktop {
+    @apply hidden lg:flex flex-col flex-1 min-h-0 overflow-y-auto;
+  }
+
+  .battle-log-mobile {
+    @apply flex lg:hidden flex-col shrink-0 h-30 overflow-hidden;
+  }
+
+  /* Cartão do chefe na batalha: boss centralizado e info flutuando por cima */
+  .boss-battle-card {
+    @apply relative flex flex-col items-center justify-center w-full rounded-2xl;
+  }
+
+  .boss-battle-info {
+    @apply absolute top-2 left-0 z-30 flex flex-col items-start gap-2 w-full max-w-[230px] sm:max-w-[270px] pointer-events-none;
+  }
+
+  .boss-battle-name-row {
+    @apply flex items-center flex-nowrap gap-2;
+  }
+
+  .boss-battle-name {
+    @apply font-display font-black text-2xl sm:text-4xl leading-none tracking-wide uppercase text-white;
+    filter: drop-shadow(
+      0 2px 8px color-mix(in srgb, var(--color-black) 85%, transparent)
+    );
+  }
+
+  .boss-battle-level {
+    @apply inline-flex items-center whitespace-nowrap px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90;
+    background: color-mix(
+      in srgb,
+      var(--color-surface-overlay) 65%,
+      transparent
+    );
+    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  }
+
+  .boss-battle-hp {
+    @apply relative z-20 w-full mt-2;
+  }
+
+  /* BossArena centralizada normalmente no fundo */
+  .boss-arena--battle {
+    @apply relative z-0 flex items-center justify-center w-48 h-48 sm:w-56 sm:h-52 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
+  }
+
+  .boss-sprite-size--battle {
+    @apply relative w-40 h-40 sm:w-48 sm:h-48;
+  }
+
+  /* Cartão do Pokémon ativo na batalha */
+  .active-pokemon-card {
+    @apply flex items-center gap-3 sm:gap-4 w-full py-2 sm:py-3 rounded-2xl;
+  }
+
+  .active-pokemon-sprite-wrap {
+    @apply relative flex items-center justify-center w-28 h-28 sm:w-32 sm:h-32 shrink-0;
+  }
+
+  /* Base/anel verde embaixo do sprite */
+  .active-pokemon-ring {
+    @apply absolute bottom-1 w-16 h-5 sm:w-20 sm:h-6 rounded-[50%] border border-verde-500/80 bg-verde-500/10 pointer-events-none;
+  }
+
+  .active-pokemon-info {
+    @apply flex flex-col justify-center flex-1 min-w-0 gap-2;
+  }
+
+  .active-pokemon-header {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .active-pokemon-title-group {
+    @apply flex items-center gap-2 min-w-0;
+  }
+
+  .active-pokemon-name {
+    @apply font-display font-bold text-xl sm:text-2xl leading-none text-white truncate;
+  }
+
+  .active-pokemon-level {
+    @apply inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90 shrink-0;
+    background: color-mix(in srgb, var(--color-white) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+  }
+
+  .active-pokemon-waiting {
+    @apply w-full py-6 text-center text-sm sm:text-base font-medium text-cinza-100/80;
   }
 }
 
+/* =========================================================
+   Utilitários
+   ========================================================= */
 @layer utilities {
   .pixelated {
     image-rendering: pixelated;
     image-rendering: crisp-edges;
   }
+
+  .animate-boss-float {
+    animation: boss-float 3.5s ease-in-out infinite;
+  }
+
+  .pokemon-attack-grow {
+    transform-origin: center bottom;
+    animation: pokemon-attack-grow 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .boss-sprite-hit {
+    animation: boss-sprite-hit 700ms ease-in-out;
+  }
+
+  /* Container e cabeçalho dos golpes */
+  .moves-section {
+    @apply flex flex-col gap-2.5 w-full;
+  }
+
+  .moves-header {
+    @apply flex items-center justify-between px-0.5;
+  }
+
+  .moves-header-title {
+    @apply flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-white;
+  }
+
+  .moves-header-dot {
+    @apply w-2 h-2 rounded-full bg-verde-500;
+    box-shadow: 0 0 8px
+      color-mix(in srgb, var(--color-green-500) 80%, transparent);
+  }
+
+  .moves-header-hint {
+    @apply flex items-center gap-1.5 text-xs text-gray-400;
+  }
+
+  /* Grid 2x2 */
+  .moves-grid {
+    @apply grid grid-cols-2 gap-3 sm:gap-3.5 w-full;
+  }
+
+  /* Card individual de ataque */
+  .move-card {
+    --move-color: var(--color-fallback-type);
+    @apply relative flex items-center justify-between gap-2.5 min-h-[76px] sm:min-h-[84px] px-3.5 sm:px-4 py-3.5 sm:py-4 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--move-color) 18%, var(--color-surface-900)) 0%,
+      color-mix(in srgb, var(--move-color) 6%, var(--color-surface-950)) 100%
+    );
+    border: 1px solid color-mix(in srgb, var(--move-color) 28%, transparent);
+    border-left: 4px solid var(--move-color);
+  }
+
+  .move-card:hover:not(:disabled) {
+    @apply scale-[1.02];
+    border-color: color-mix(in srgb, var(--move-color) 55%, transparent);
+    border-left-color: var(--move-color);
+  }
+
+  .move-card:active:not(:disabled) {
+    @apply scale-[0.98];
+  }
+
+  .move-card:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .move-card-info {
+    @apply flex flex-col gap-0.5 min-w-0;
+  }
+
+  .move-card-name {
+    @apply text-sm sm:text-base font-bold text-white capitalize truncate leading-tight;
+  }
+
+  .move-card-power {
+    @apply text-xs sm:text-sm text-gray-300/85 leading-tight;
+  }
+
+  .move-card-right {
+    @apply flex items-center gap-1.5 shrink-0;
+  }
+
+  .move-card-chevron {
+    @apply w-4 h-4 text-gray-400 transition-transform duration-150;
+  }
+
+  .move-card:hover:not(:disabled) .move-card-chevron {
+    @apply translate-x-0.5 text-white;
+  }
+
+  .moves-empty {
+    @apply w-full py-6 text-center text-sm text-gray-400 rounded-xl border border-cinza-700/40 bg-preto-800/50;
+  }
+
+  .player-action-panel {
+    @apply relative flex flex-col gap-4 sm:gap-5 pb-3;
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 50%,
+      color-mix(in srgb, var(--color-cinza-50) 5%, transparent) 0%,
+      color-mix(in srgb, var(--color-cinza-50) 1.5%, transparent) 45%,
+      transparent 75%
+    );
+  }
+
+  /* Círculo de seleção do time na batalha */
+  .team-member-btn {
+    --ring-color: var(--color-hp-high);
+    --ring-bg: var(--color-surface-ring);
+    --hp-percent: 100%;
+    @apply relative flex items-center justify-center rounded-full shrink-0 transition-all duration-200 focus:outline-none cursor-pointer;
+    @apply hover:scale-105 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  /* Variações de cor do anel de HP */
+  .team-member-btn--hp-high {
+    --ring-color: var(--color-hp-high);
+  }
+
+  .team-member-btn--hp-mid {
+    --ring-color: var(--color-hp-mid);
+  }
+
+  .team-member-btn--hp-low {
+    --ring-color: var(--color-hp-low);
+  }
+
+  /* Estados do botão */
+  .team-member-btn--selected {
+    @apply z-10 scale-[1.16];
+  }
+
+  .team-member-btn--dead {
+    @apply opacity-40 grayscale;
+  }
+
+  .team-member-btn--acted {
+    @apply opacity-50 grayscale;
+  }
+
+  .team-member-btn--hit {
+    @apply z-20 scale-[1.16];
+  }
+
+  /* Anel externo com conic-gradient controlado pelas variáveis */
+  .team-member-ring {
+    @apply flex items-center justify-center h-16 w-16 p-[3.5px] rounded-full sm:h-20 sm:w-20 lg:h-24 lg:w-24 lg:p-[4.5px];
+    background: conic-gradient(
+      var(--ring-color) var(--hp-percent),
+      var(--ring-bg) var(--hp-percent) 100%
+    );
+  }
+
+  .team-member-btn--dead .team-member-ring {
+    background: var(--ring-bg);
+  }
+
+  .team-member-btn--hit .team-member-ring {
+    background: var(--color-hp-low);
+  }
+
+  /* Miolo escuro / estados de fundo */
+  .team-member-inner {
+    @apply relative flex items-center justify-center h-full w-full p-1 rounded-full transition-colors duration-200 overflow-hidden bg-preto-950;
+  }
+
+  .team-member-btn--selected .team-member-inner {
+    @apply bg-preto-950;
+    background-image: linear-gradient(
+      color-mix(in srgb, var(--color-azul-500) 10%, transparent),
+      color-mix(in srgb, var(--color-azul-500) 35%, transparent)
+    );
+  }
+
+  .team-member-btn--hit .team-member-inner {
+    background-color: color-mix(in srgb, var(--color-hp-low) 45%, transparent);
+  }
+
+  /* Sprites maiores */
+  .team-member-sprite {
+    @apply h-full w-full transition-transform duration-200 scale-110;
+  }
+
+  .team-member-btn--selected .team-member-sprite,
+  .team-member-btn--hit .team-member-sprite {
+    @apply scale-[1.3];
+  }
+
+  /* Overlays de estado (morto / já agiu) */
+  .team-member-overlay {
+    @apply absolute inset-0 flex items-center justify-center rounded-full;
+  }
+
+  .team-member-overlay--dead {
+    @apply bg-black/50 text-red-500;
+  }
+
+  .team-member-overlay--acted {
+    @apply bg-black/40 text-neutral-300;
+  }
+
+  /* Registro da Batalha (BattleLog) */
+  .battle-log {
+    @apply flex flex-col w-full h-full min-h-0 p-3 sm:p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
+  }
+
+  .battle-log-title {
+    @apply mb-2 shrink-0 text-sm font-bold text-color-texto;
+  }
+
+  .battle-log-list {
+    @apply flex-1 min-h-0 space-y-1 overflow-y-auto pr-1.5 text-xs text-cinza-100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cinza-700) transparent;
+  }
+
+  .battle-log-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .battle-log-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .battle-log-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-cinza-700);
+    border-radius: 9999px;
+  }
+
+  .battle-log-list::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-cinza-100);
+  }
+  .battle-log-empty {
+    @apply text-cinza-100/70 italic;
+  }
+
+  /* Variações por tipo de entrada */
+  .battle-log-item--player {
+    @apply text-emerald-400;
+  }
+
+  .battle-log-item--boss {
+    @apply text-vermelho-100;
+  }
+
+  .battle-log-item--faint {
+    @apply text-vermelho-500 font-semibold;
+  }
+
+  .battle-log-item--victory {
+    @apply text-yellow-400 font-bold;
+  }
+
+  .battle-log-item--miss {
+    @apply text-cinza-100/70 italic;
+  }
+
+  .battle-log-item--round {
+    @apply mt-1 border-t border-cinza-700/50 pt-1.5 font-semibold text-cinza-100;
+  }
+
+  .battle-log-item--info {
+    @apply text-cinza-100;
+  }
+
+  /* Tela de Resultado (ResultScreen) */
+  .result-screen {
+    --result-accent: var(--color-result-green);
+    --result-glow: color-mix(
+      in srgb,
+      var(--color-result-green) 20%,
+      transparent
+    );
+    @apply relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
+  }
+
+  .result-screen--victory {
+    --result-accent: var(--color-result-green-light);
+    --result-glow: color-mix(
+      in srgb,
+      var(--color-result-green) 22%,
+      transparent
+    );
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        color-mix(in srgb, var(--color-result-green) 14%, transparent) 0%,
+        transparent 45%
+      ),
+      var(--color-preto-950);
+  }
+
+  .result-screen--defeat {
+    --result-accent: var(--color-result-red);
+    --result-glow: color-mix(in srgb, var(--color-result-red) 22%, transparent);
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        color-mix(in srgb, var(--color-result-red) 14%, transparent) 0%,
+        transparent 45%
+      ),
+      var(--color-preto-950);
+  }
+
+  .result-card {
+    @apply flex flex-col items-center w-full max-w-sm text-center;
+  }
+
+  /* Anel duplo com o ícone */
+  .result-icon-outer {
+    @apply flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full mb-6;
+    border: 1px solid color-mix(in srgb, var(--result-accent) 28%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--result-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .result-icon-inner {
+    @apply flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full;
+    border: 1.5px solid
+      color-mix(in srgb, var(--result-accent) 60%, transparent);
+    background-color: color-mix(in srgb, var(--result-accent) 10%, transparent);
+    color: var(--result-accent);
+    box-shadow: 0 0 24px var(--result-glow);
+  }
+
+  .result-title {
+    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto leading-none mb-2.5;
+  }
+
+  .result-subtitle {
+    @apply text-sm sm:text-base text-cinza-100 mb-6;
+  }
+
+  .result-subtitle strong {
+    @apply font-extrabold uppercase text-color-texto;
+  }
+
+  /* Palco e anéis do Boss */
+  .result-stage {
+    @apply relative flex flex-col items-center justify-end w-full h-56 sm:h-64 mb-8;
+  }
+
+  .result-stage-glow {
+    @apply absolute inset-0 m-auto w-56 h-56 rounded-full pointer-events-none;
+    background: radial-gradient(circle, var(--result-glow) 0%, transparent 70%);
+    filter: blur(18px);
+  }
+
+  .result-pedestal {
+    @apply relative z-10 flex items-center justify-center w-64 sm:w-72 h-14 sm:h-16 rounded-[50%] pointer-events-none;
+    border: 1px solid color-mix(in srgb, var(--result-accent) 28%, transparent);
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--result-accent) 14%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .result-pedestal-inner {
+    @apply w-[70%] h-[68%] rounded-[50%];
+    border: 1px solid color-mix(in srgb, var(--result-accent) 45%, transparent);
+  }
+
+  .result-sprite-wrap {
+    @apply absolute bottom-5 z-20 flex items-end justify-center w-44 h-44 sm:w-52 sm:h-52 pointer-events-none;
+  }
+
+  .result-sprite {
+    @apply w-full h-full object-contain;
+    filter: drop-shadow(
+      0 14px 22px color-mix(in srgb, var(--color-black) 85%, transparent)
+    );
+  }
+
+  .result-sprite--defeated {
+    @apply grayscale brightness-90 contrast-110;
+  }
+
+  /* Estatísticas (Rodadas / Sobreviventes) */
+  .result-stats {
+    @apply grid grid-cols-2 w-full py-5 mb-6 border-t border-cinza-700/40;
+  }
+
+  .result-stat {
+    @apply flex flex-col items-center justify-center gap-1;
+  }
+
+  .result-stat + .result-stat {
+    @apply border-l border-cinza-700/40;
+  }
+
+  .result-stat-label {
+    @apply text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-cinza-100;
+  }
+
+  .result-stat-value {
+    @apply font-display text-2xl sm:text-3xl font-black text-color-texto leading-none;
+  }
+
+  /* Tela de Carregamento (LoadingScreen) */
+  .loading-screen {
+    --loading-accent: var(--color-azul-500);
+    --loading-glow: color-mix(in srgb, var(--color-azul-500) 22%, transparent);
+    @apply relative flex flex-col items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
+    background:
+      radial-gradient(
+        circle at 50% 45%,
+        color-mix(in srgb, var(--color-azul-500) 14%, transparent) 0%,
+        transparent 45%
+      ),
+      var(--color-preto-950);
+  }
+
+  .loading-icon-outer {
+    @apply flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full mb-5;
+    border: 1px solid color-mix(in srgb, var(--loading-accent) 25%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--loading-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .loading-icon-inner {
+    @apply flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full;
+    border: 1.5px solid
+      color-mix(in srgb, var(--loading-accent) 50%, transparent);
+    background-color: color-mix(
+      in srgb,
+      var(--loading-accent) 10%,
+      transparent
+    );
+    color: var(--loading-accent);
+    box-shadow: 0 0 24px var(--loading-glow);
+  }
+
+  .loading-spinner {
+    @apply w-7 h-7 sm:w-8 sm:h-8 animate-spin;
+  }
+
+  .loading-message {
+    @apply text-sm sm:text-base font-medium text-cinza-100 text-center animate-pulse;
+  }
+
+  /* Popup de Próxima Rodada */
+  .next-round-overlay {
+    --nr-accent: var(--color-azul-500);
+    --nr-glow: color-mix(in srgb, var(--color-azul-500) 25%, transparent);
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-[2px] pointer-events-none;
+  }
+
+  .next-round-popup {
+    @apply flex flex-col items-center justify-center px-8 py-6 rounded-2xl border border-cinza-700/50 bg-preto-900/95;
+    box-shadow: 0 12px 40px
+      color-mix(in srgb, var(--color-black) 65%, transparent);
+    animation: next-round-pop 0.14s ease-out;
+  }
+
+  .next-round-icon-outer {
+    @apply flex items-center justify-center w-16 h-16 rounded-full mb-3;
+    border: 1px solid color-mix(in srgb, var(--nr-accent) 25%, transparent);
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--nr-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .next-round-icon-inner {
+    @apply flex items-center justify-center w-11 h-11 rounded-full;
+    border: 1.5px solid color-mix(in srgb, var(--nr-accent) 50%, transparent);
+    background-color: color-mix(in srgb, var(--nr-accent) 10%, transparent);
+    color: var(--nr-accent);
+    box-shadow: 0 0 20px var(--nr-glow);
+  }
+
+  .next-round-hourglass {
+    @apply w-5 h-5;
+    animation: hourglass-flip 0.7s ease-in-out infinite;
+  }
+
+  .next-round-label {
+    @apply font-display font-bold text-lg tracking-wider uppercase text-color-texto;
+  }
+
+  .next-round-sub {
+    @apply text-xs text-cinza-100 mt-0.5;
+  }
+
+  /* Modal de Regras (RulesModal) */
+  .rules-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm;
+  }
+
+  .rules-card {
+    @apply flex flex-col w-full max-w-md max-h-[85dvh] rounded-2xl border border-cinza-700/60 bg-preto-900/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)] overflow-hidden;
+    animation: next-round-pop 0.16s ease-out;
+  }
+
+  .rules-header {
+    @apply flex items-center justify-between gap-3 px-5 py-4 border-b border-cinza-700/40 bg-preto-800/50 shrink-0;
+  }
+
+  .rules-title {
+    @apply font-display font-bold text-xl tracking-wide uppercase text-color-texto;
+  }
+
+  .rules-close-btn {
+    @apply flex items-center justify-center w-8 h-8 rounded-full text-cinza-100 bg-preto-800/80 border border-cinza-700/50;
+    @apply hover:text-color-texto hover:bg-cinza-700/60 active:scale-95;
+  }
+
+  .rules-list {
+    @apply flex flex-col divide-y divide-cinza-700/30 px-5 py-2 overflow-y-auto text-sm leading-relaxed text-cinza-100;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-cinza-700) transparent;
+  }
+
+  .rules-list::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .rules-list::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .rules-list::-webkit-scrollbar-thumb {
+    background-color: var(--color-cinza-700);
+    border-radius: 9999px;
+  }
+
+  .rules-item {
+    @apply flex flex-col gap-1 py-3.5;
+  }
+
+  .rules-item-title {
+    @apply font-bold text-color-texto text-sm sm:text-base;
+  }
+
+  .rules-footer {
+    @apply px-5 py-4 border-t border-cinza-700/40 bg-preto-900 shrink-0;
+  }
 }
 
-/* ===== Keyframes de combate ===== */
-@keyframes shake {
+/* =========================================================
+  Animações
+  ========================================================= */
+@keyframes boss-sprite-pulse {
   0%,
   100% {
-    transform: translateX(0);
+    filter: drop-shadow(
+        0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent)
+      )
+      drop-shadow(
+        0 0 4px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent)
+      );
   }
-  20% {
-    transform: translateX(-8px);
+  50% {
+    filter: drop-shadow(
+        0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent)
+      )
+      drop-shadow(
+        0 0 12px color-mix(in srgb, var(--color-vermelho-500) 65%, transparent)
+      );
   }
-  40% {
-    transform: translateX(8px);
+}
+
+@keyframes boss-sprite-sweep {
+  0% {
+    background-position: 50% -120%;
   }
-  60% {
-    transform: translateX(-6px);
+  100% {
+    background-position: 50% 220%;
   }
-  80% {
-    transform: translateX(6px);
+}
+
+@keyframes boss-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pokemon-attack-grow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.4);
   }
 }
 
@@ -148,28 +1292,77 @@
 @keyframes hit-flash-red {
   0%,
   100% {
-    background-color: var(--color-bg-card);
-    border-color: var(--color-border-subtle);
-    box-shadow: 0 0 0 0 rgba(220, 31, 31, 0);
+    background-color: var(--color-preto-800);
+    border-color: var(--color-cinza-700);
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-vermelho-500) 0%, transparent);
   }
   25%,
   65% {
-    background-color: rgba(220, 31, 31, 0.28);
-    border-color: var(--color-hp-boss);
-    box-shadow: 0 0 22px rgba(220, 31, 31, 0.55);
+    background-color: color-mix(
+      in srgb,
+      var(--color-vermelho-500) 28%,
+      transparent
+    );
+    border-color: var(--color-vermelho-500);
+    box-shadow: 0 0 22px
+      color-mix(in srgb, var(--color-vermelho-500) 55%, transparent);
   }
 }
 
-@keyframes boss-float {
+@keyframes boss-sprite-hit {
   0%,
   100% {
-    transform: translateY(0px);
+    filter: drop-shadow(
+      0 0 0 color-mix(in srgb, var(--color-red-500) 0%, transparent)
+    );
+    transform: translateX(0) scale(1);
   }
-  50% {
-    transform: translateY(-10px);
+  12%,
+  38%,
+  64%,
+  88% {
+    transform: translateX(-8px) rotate(-2deg) scale(1.06);
+  }
+  25%,
+  51%,
+  77% {
+    transform: translateX(8px) rotate(2deg) scale(1.06);
+  }
+  30%,
+  70% {
+    filter: brightness(1.7) sepia(1) saturate(5) hue-rotate(-35deg)
+      drop-shadow(0 0 10px var(--color-hit-red))
+      drop-shadow(
+        0 0 28px color-mix(in srgb, var(--color-red-500) 95%, transparent)
+      )
+      drop-shadow(
+        0 0 52px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent)
+      );
   }
 }
 
-.animate-boss-float {
-  animation: boss-float 3.5s ease-in-out infinite;
+@keyframes hourglass-flip {
+  0%,
+  35% {
+    transform: rotate(0deg);
+  }
+  50%,
+  85% {
+    transform: rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes next-round-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

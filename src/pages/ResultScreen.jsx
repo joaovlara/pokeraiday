@@ -7,65 +7,71 @@ export function ResultScreen({ phase, boss, round, aliveCount, onRestart }) {
   const bossName = boss.name.replace(/-/g, " ");
 
   return (
-    <div className="page-shell max-w-md items-center justify-center px-5 py-8 text-center sm:max-w-lg sm:py-10 lg:max-w-xl lg:py-12">
-      <div className="solid-card flex w-full flex-col items-center p-6 sm:p-8 lg:p-10">
-        <div
-          className={`mb-4 flex h-16 w-16 items-center justify-center rounded-full sm:mb-5 sm:h-20 sm:w-20 lg:h-24 lg:w-24 ${
-            isVictory ? "result-icon-victory" : "result-icon-defeat"
-          }`}
-        >
-          {isVictory ? (
-            <Trophy className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12" />
-          ) : (
-            <Skull className="h-8 w-8 sm:h-10 sm:w-10 lg:h-12 lg:w-12" />
-          )}
+    <div
+      className={`result-screen ${
+        isVictory ? "result-screen--victory" : "result-screen--defeat"
+      }`}
+    >
+      <div className="result-card">
+        <div className="result-icon-outer">
+          <div className="result-icon-inner">
+            {isVictory ? (
+              <Trophy className="w-8 h-8 sm:w-9 sm:h-9" />
+            ) : (
+              <Skull className="w-8 h-8 sm:w-9 sm:h-9" />
+            )}
+          </div>
         </div>
 
-        <h1 className="font-display text-3xl font-black uppercase tracking-tight text-text-primary sm:text-4xl lg:text-5xl">
+        <h1 className="result-title">
           {isVictory ? "Vitória!" : "Derrota"}
         </h1>
 
-        <p className="mt-2 text-sm text-text-secondary sm:text-base lg:mt-3 lg:text-lg">
-          {isVictory
-            ? `Você derrotou ${bossName}!`
-            : `${bossName} venceu a Raid.`}
+        <p className="result-subtitle">
+          {isVictory ? (
+            <>
+              Você derrotou <strong>{bossName}</strong>!
+            </>
+          ) : (
+            <>
+              <strong>{bossName}</strong> venceu a Raid.
+            </>
+          )}
         </p>
 
-        {/* Sprite 3D do Boss (sem pixelated) */}
-        <div className="my-5 flex h-36 w-36 items-center justify-center sm:my-7 sm:h-44 sm:w-44 lg:my-8 lg:h-52 lg:w-52">
-          <PokemonSprite
-            pokemon={boss}
-            pixelated={false}
-            className={`max-h-full max-w-full ${
-              isVictory ? "opacity-40 grayscale" : ""
-            }`}
-          />
+        {/* Sprite do Boss */}
+        <div className="result-stage">
+          <div className="result-stage-glow" />
+          <div className="result-pedestal">
+            <div className="result-pedestal-inner" />
+          </div>
+          <div className="result-sprite-wrap">
+            <PokemonSprite
+              pokemon={boss}
+              pixelated={false}
+              className={`result-sprite ${
+                isVictory ? "result-sprite--defeated" : ""
+              }`}
+            />
+          </div>
         </div>
 
-        <div className="grid w-full grid-cols-2 gap-4 border-t border-border-subtle pt-5 text-center sm:pt-6">
-          <div>
-            <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
-              Rodadas
-            </span>
-            <span className="mt-0.5 block text-lg font-bold tabular-nums text-text-primary sm:text-xl lg:text-2xl">
-              {round}
-            </span>
+        <div className="result-stats">
+          <div className="result-stat">
+            <span className="result-stat-label">Rodadas</span>
+            <span className="result-stat-value">{round}</span>
           </div>
-          <div>
-            <span className="block text-[10px] uppercase tracking-wider text-text-muted sm:text-xs">
-              Sobreviventes
-            </span>
-            <span className="mt-0.5 block text-lg font-bold tabular-nums text-text-primary sm:text-xl lg:text-2xl">
-              {aliveCount}/5
-            </span>
+          <div className="result-stat">
+            <span className="result-stat-label">Sobreviventes</span>
+            <span className="result-stat-value">{aliveCount}/5</span>
           </div>
         </div>
 
         <Button
           icon={RotateCcw}
           OnClick={onRestart}
-          Class="solid-btn-danger mt-6 w-full py-3.5 text-sm sm:mt-8 sm:py-4 sm:text-base lg:text-lg"
           Text="JOGAR NOVAMENTE"
+          Class="button-default button-primary"
         />
       </div>
     </div>

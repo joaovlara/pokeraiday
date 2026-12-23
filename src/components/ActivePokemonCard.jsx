@@ -1,36 +1,44 @@
 import { HealthBar } from "./HealthBar";
 import { TypeIcon } from "./TypeIcon";
 import { PokemonSprite } from "./PokemonSprite";
+import { NextRoundPopup } from "./NextRoundPopup";
 
-export function ActivePokemonCard({ pokemon, isHit = false }) {
+export function ActivePokemonCard({
+  pokemon,
+  isHit = false,
+  isAttacking = false,
+  onNextRound,
+}) {
   return (
-    <div className={`solid-card p-6 sm:p-7 ${isHit ? "animate-hit-red" : ""}`}>
+    <div className={isHit ? "animate-hit-red" : ""}>
       {pokemon ? (
-        <div className="flex items-center gap-4 sm:gap-6">
-          {/* Caixa do Sprite em destaque */}
-          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-border-subtle bg-bg-card-hover p-2 sm:h-28 sm:w-28 lg:h-32 lg:w-32">
-            <PokemonSprite
-              pokemon={pokemon}
-              className="h-full w-full scale-125"
-            />
+        <div className="active-pokemon-card">
+          {/* Caixa do Sprite em destaque com anel verde na base */}
+          <div className="active-pokemon-sprite-wrap">
+            <div className="active-pokemon-ring" />
+            <div className="relative z-10 w-full h-full flex items-center justify-center">
+              <PokemonSprite
+                pokemon={pokemon}
+                className={`w-full h-full ${isAttacking ? "pokemon-attack-grow" : ""}`}
+              />
+            </div>
           </div>
 
-          {/* Info: Nome, Tipos, Nível e HP */}
-          <div className="min-w-0 flex-1">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                <h3 className="font-display truncate text-xl font-black capitalize text-text-primary sm:text-2xl lg:text-3xl">
+          {/* Info: Nome, Nível, Tipos e HP */}
+          <div className="active-pokemon-info">
+            <div className="active-pokemon-header">
+              <div className="active-pokemon-title-group">
+                <h3 className="active-pokemon-name capitalize">
                   {pokemon.name.replace(/-/g, " ")}
                 </h3>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  {pokemon.types.map((type) => (
-                    <TypeIcon key={type} type={type} size="md" />
-                  ))}
-                </div>
+                <span className="active-pokemon-level">Nv. {pokemon.level}</span>
               </div>
-              <span className="shrink-0 rounded-lg bg-bg-card-hover px-2.5 py-1 text-xs font-bold text-text-secondary sm:px-3 sm:py-1.5 sm:text-sm">
-                Nv. {pokemon.level}
-              </span>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                {pokemon.types.map((type) => (
+                  <TypeIcon key={type} type={type} size="md" />
+                ))}
+              </div>
             </div>
 
             <HealthBar
@@ -41,9 +49,7 @@ export function ActivePokemonCard({ pokemon, isHit = false }) {
           </div>
         </div>
       ) : (
-        <p className="py-8 text-center text-sm text-text-secondary">
-          Aguardando contra-ataque do Boss...
-        </p>
+        <NextRoundPopup onNextRound={onNextRound} />
       )}
     </div>
   );

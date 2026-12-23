@@ -7,23 +7,20 @@ export function HealthBar({
   const safeMax = Math.max(1, max);
   const percentage = Math.max(0, Math.min(100, (current / safeMax) * 100));
 
-  let barColor = variant === "boss" ? "bg-hp-boss" : "bg-emerald-500";
-  if (variant === "player" && percentage <= 25) {
-    barColor = "bg-hp-boss";
-  } else if (variant === "player" && percentage <= 50) {
-    barColor = "bg-yellow-500";
-  }
-
   return (
-    <div className="w-full">
+    <div className="health-bar">
       {showLabel && (
-        <div className="mb-1.5 text-xs font-medium tabular-nums text-text-secondary">
+        <div className="health-bar-label">
           HP: {current}/{max}
         </div>
       )}
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-bg-card-hover">
+      <div className="health-bar-track">
         <div
-          className={`h-full rounded-full transition-all duration-500 ease-out ${barColor}`}
+          className={`health-bar-fill ${
+            variant === "boss"
+              ? "health-bar-fill--boss"
+              : "health-bar-fill--player"
+          }`}
           style={{ width: `${percentage}%` }}
         />
       </div>
