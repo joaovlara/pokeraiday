@@ -4,10 +4,10 @@ import { Button } from "../components/Button";
 export function ErrorScreen({ message, onRetry }) {
   return (
     <div
-      className="relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950"
+      className="relative flex items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden"
       style={{
         background:
-          "radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 0%, transparent 45%), var(--color-preto-950)",
+          "radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 0%, transparent 45%), transparent",
       }}
     >
       <div className="flex flex-col items-center w-full max-w-sm p-6 sm:p-8 rounded-2xl text-center border border-vermelho-500/25 bg-preto-900/90 shadow-[0_8px_32px_color-mix(in_srgb,var(--color-black)_50%,transparent)]">

@@ -1055,7 +1055,7 @@
       var(--color-result-green) 20%,
       transparent
     );
-    @apply relative flex justify-center w-full h-dvh px-5 py-[clamp(0.75rem,3dvh,2rem)] overflow-x-hidden overflow-y-auto bg-preto-950;
+    @apply relative flex justify-center w-full h-dvh px-5 py-[clamp(0.75rem,3dvh,2rem)] overflow-x-hidden overflow-y-auto;
   }
 
   .result-screen--victory {
@@ -1071,7 +1071,7 @@
         color-mix(in srgb, var(--color-result-green) 14%, transparent) 0%,
         transparent 45%
       ),
-      var(--color-preto-950);
+      transparent;
   }
 
   .result-screen--defeat {
@@ -1083,7 +1083,7 @@
         color-mix(in srgb, var(--color-result-red) 14%, transparent) 0%,
         transparent 45%
       ),
-      var(--color-preto-950);
+      transparent;
   }
 
   .result-card {
@@ -1185,14 +1185,14 @@
   .loading-screen {
     --loading-accent: var(--color-azul-500);
     --loading-glow: color-mix(in srgb, var(--color-azul-500) 22%, transparent);
-    @apply relative flex flex-col items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden bg-preto-950;
+    @apply relative flex flex-col items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden;
     background:
       radial-gradient(
         circle at 50% 45%,
         color-mix(in srgb, var(--color-azul-500) 14%, transparent) 0%,
         transparent 45%
       ),
-      var(--color-preto-950);
+      transparent;
   }
 
   .loading-icon-outer {
