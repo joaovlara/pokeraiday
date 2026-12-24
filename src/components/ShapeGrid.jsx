@@ -15,6 +15,7 @@ const SQRT3 = Math.sqrt(3);
 const OFFSET = 32768;
 const FAR = 2.5;
 const MAX_PIXELS = 8e6;
+const FRAME_INTERVAL = 1000 / 30;
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -605,6 +606,10 @@ export default function ShapeGrid({
     const frame = now => {
       state.raf = 0;
       if (!state.alive) return;
+      if (state.last && now - state.last < FRAME_INTERVAL) {
+        state.raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = state.last ? Math.min(0.05, (now - state.last) / 1000) : 1 / 60;
       state.last = now;

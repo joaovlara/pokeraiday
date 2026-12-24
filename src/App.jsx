@@ -80,6 +80,7 @@ export default function App() {
           trail={1}
           glow={0.2}
           fade={0.6}
+          dpr={1}
         />
       </div>
       <div className="relative z-10">{screen}</div>
