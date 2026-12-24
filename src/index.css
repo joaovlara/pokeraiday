@@ -6,7 +6,8 @@
 @theme {
   /* Fonts */
   --font-display: "Rubik", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
+  --font-pokemon: "Press Start 2P", monospace;
 
   /* Colors */
   --color-preto-950: #121212;
@@ -100,7 +101,7 @@
   ========================================================= */
 @layer base {
   body {
-    @apply bg-preto-950 text-color-texto;
+    @apply bg-preto-950 text-color-texto font-body;
   }
 
   h1 {
@@ -728,6 +729,22 @@
 
   .active-pokemon-name {
     @apply font-display font-bold text-xl sm:text-2xl leading-none text-white truncate;
+  }
+
+  .pokemon-draft-name,
+  .active-pokemon-name {
+    font-family: var(--font-pokemon);
+  font-size: clamp(0.75rem, 0.78em, 1.125rem);
+    font-weight: 400;
+    letter-spacing: 0;
+  line-height: 1.7;
+  }
+
+  .boss-name,
+  .boss-draft-name,
+  .boss-battle-name,
+  .result-subtitle strong {
+  font-family: var(--font-display);
   }
 
   .active-pokemon-level {
