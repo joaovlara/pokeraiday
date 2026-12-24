@@ -923,10 +923,6 @@
     background: var(--ring-bg);
   }
 
-  .team-member-btn--hit .team-member-ring {
-    background: var(--color-hp-low);
-  }
-
   /* Miolo escuro / estados de fundo */
   .team-member-inner {
     @apply relative flex items-center justify-center h-full w-full p-1 rounded-full transition-colors duration-200 overflow-hidden bg-preto-950;
@@ -938,10 +934,6 @@
       color-mix(in srgb, var(--color-azul-500) 10%, transparent),
       color-mix(in srgb, var(--color-azul-500) 35%, transparent)
     );
-  }
-
-  .team-member-btn--hit .team-member-inner {
-    @apply bg-hp-low/45;
   }
 
   /* Sprites maiores */
