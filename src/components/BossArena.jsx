@@ -57,7 +57,7 @@ export function BossArena({
       <div
         className={`boss-sprite-wrapper animate-boss-float ${s.spriteWrapper}`}
       >
-        <div className={`relative ${s.sprite}`}>
+         <div className={`relative -scale-x-100 ${s.sprite}`}>
           <PokemonSprite
             pokemon={boss}
             pixelated
