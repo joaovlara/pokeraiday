@@ -28,18 +28,31 @@
     @apply hover:border-azul-500 hover:bg-azul-500/25;
   }
 
-  .pokemon-draft-level {
-    @apply shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold leading-none;
-    @apply bg-preto-800/90 border border-cinza-700/70 text-cinza-100;
+  .pokemon-draft-title-row {
+    @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 gap-y-1 w-full min-w-0;
+  }
+
+  .pokemon-draft-name {
+    @apply col-start-1 row-start-1 min-w-0 truncate capitalize text-left text-color-texto;
+    font-family: var(--font-pokemon);
+    font-size: clamp(0.5625rem, 2.6vw, 0.875rem);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.4;
   }
 
   .pokemon-draft-check {
-    @apply ml-auto shrink-0 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
+    @apply col-start-2 row-start-1 shrink-0 flex items-center justify-center w-5 h-5 rounded-md border transition-colors;
     @apply border-cinza-700 bg-preto-900/80;
   }
 
   .pokemon-draft-check--selected {
     @apply border-azul-500 bg-azul-500 text-white;
+  }
+
+  .pokemon-draft-level {
+    @apply col-span-full row-start-2 justify-self-start whitespace-nowrap px-1.5 py-0.5 rounded-full text-[10px] font-semibold leading-none;
+    @apply bg-preto-800/90 border border-cinza-700/70 text-cinza-100;
   }
 
   .pokemon-draft-sprite {
@@ -51,21 +64,8 @@
     @apply flex items-center gap-2 sm:gap-3 w-full min-w-0;
   }
 
-  .pokemon-draft-title-row {
-    @apply flex items-center gap-1.5 w-full min-w-0;
-  }
-
   .pokemon-draft-types {
     @apply flex flex-1 flex-wrap items-center gap-1.5 min-w-0;
-  }
-
-  .pokemon-draft-name {
-    @apply min-w-0 line-clamp-2 wrap-anywhere capitalize text-left text-color-texto;
-    font-family: var(--font-pokemon);
-    font-size: clamp(0.75rem, 0.78em, 1.125rem);
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.7;
   }
 
   /* ---- Battle: Pokémon ativo ---- */
