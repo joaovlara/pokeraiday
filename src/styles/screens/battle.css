@@ -63,6 +63,41 @@
     @apply flex lg:hidden flex-col shrink-0 h-30 overflow-hidden;
   }
 
+  /* Foco no ataque do boss (pequeno delay antes de escurecer) */
+  .battle-header,
+  .battle-active-slot,
+  .battle-moves-slot,
+  .battle-log-desktop,
+  .battle-log-mobile {
+    transition: opacity 250ms ease 0ms;
+  }
+
+  .battle-screen--boss-turn .battle-header,
+  .battle-screen--boss-turn .battle-active-slot--dimmed,
+  .battle-screen--boss-turn .battle-log-desktop,
+  .battle-screen--boss-turn .battle-log-mobile {
+    opacity: 0.25;
+    transition: opacity 250ms ease 150ms;
+  }
+
+  /* Compensa o opacity-50 do .move-card:disabled para ficar equilibrado (0.45 × 0.5 ≈ 0.23) */
+  .battle-screen--boss-turn .battle-moves-slot {
+    opacity: 0.45;
+    transition: opacity 250ms ease 150ms;
+  }
+
+  /* Mantém o delay só na opacidade para não atrasar o transform da seleção */
+  .battle-screen--boss-turn
+    .team-member-btn:not(.team-member-btn--targeted):not(
+      .team-member-btn--hit
+    ) {
+    opacity: 0.25;
+    transition-property: opacity, transform;
+    transition-duration: 250ms, 200ms;
+    transition-timing-function: ease, ease;
+    transition-delay: 150ms, 0ms;
+  }
+
   /* Painel de golpes */
   .moves-section {
     @apply flex flex-col gap-2.5 w-full;

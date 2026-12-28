@@ -19,9 +19,16 @@ export function BattleScreen({
   onAttack,
 }) {
   const isBossTurn = turn === "boss";
+  const targetedPokemonUid = hitPokemonUid || activePokemonUid;
+  const isActiveFocused =
+    Boolean(activePokemon) && activePokemon.uid === targetedPokemonUid;
 
   return (
-    <div className="battle-screen">
+    <div
+      className={`battle-screen ${
+        isBossTurn ? "battle-screen--boss-turn" : ""
+      }`}
+    >
       <header className="battle-header">
         <span className="battle-round">
           Rodada
@@ -49,16 +56,22 @@ export function BattleScreen({
           </div>
 
           <div className="player-action-panel">
-            <div className="shrink-0">
+            <div
+              className={`shrink-0 battle-active-slot ${
+                isBossTurn && !isActiveFocused
+                  ? "battle-active-slot--dimmed"
+                  : ""
+              }`}
+            >
               <ActivePokemonCard
                 pokemon={activePokemon}
                 isHit={activePokemon?.uid === hitPokemonUid}
                 isAttacking={activePokemon?.uid === attackingPokemonUid}
-                isTargeted={isBossTurn}
+                isTargeted={isBossTurn && isActiveFocused}
               />
             </div>
 
-            <div className="shrink-0">
+            <div className="shrink-0 battle-moves-slot">
               <MovesGrid
                 moves={activePokemon?.moves}
                 disabled={isBossTurn || !activePokemon || !!attackingPokemonUid}
@@ -81,7 +94,7 @@ export function BattleScreen({
               pokemon={pokemon}
               isSelected={pokemon.uid === activePokemonUid && !isBossTurn}
               disabled={isBossTurn || !!attackingPokemonUid}
-              isTargeted={isBossTurn && pokemon.uid === activePokemonUid}
+              isTargeted={isBossTurn && pokemon.uid === targetedPokemonUid}
               isHit={pokemon.uid === hitPokemonUid}
               onClick={() => onSelectPokemon(pokemon.uid)}
             />
