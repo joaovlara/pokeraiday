@@ -52,7 +52,7 @@
   }
 
   .battle-team {
-    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-center lg:gap-4 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1 lg:-order-1;
+    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-center lg:gap-2.5 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1 lg:-order-1;
   }
 
   .battle-log-desktop {

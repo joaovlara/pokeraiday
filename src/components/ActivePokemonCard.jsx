@@ -20,7 +20,7 @@ export function ActivePokemonCard({
           }`}
         >
           <div className="active-pokemon-ring" />
-          <div className="relative z-10 w-full h-full flex items-center justify-center">
+          <div className="relative z-10 w-full h-full flex items-center justify-center -scale-x-100">
             <PokemonSprite
               pokemon={pokemon}
               className={`w-full h-full ${isAttacking ? "pokemon-attack-grow" : ""}`}

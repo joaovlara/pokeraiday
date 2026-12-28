@@ -31,7 +31,7 @@ export function TeamMemberCircle({
       onClick={onClick}
       style={{ "--hp-percent": `${hpPercent}%` }}
       className={[
-        "team-member-btn",
+        "team-member-btn lg:size-[4.5rem]",
         hpStateClass,
         isSelected && "team-member-btn--selected",
         isDead && "team-member-btn--dead",
@@ -43,9 +43,12 @@ export function TeamMemberCircle({
         .join(" ")}
       title={`${pokemon.name.replace(/-/g, " ")} (Nv. ${pokemon.level}) - HP: ${pokemon.currentHp}/${pokemon.maxHp}`}
     >
-      <div className="team-member-ring">
-        <div className="team-member-inner">
-          <PokemonSprite pokemon={pokemon} className="team-member-sprite" />
+      <div className="team-member-ring lg:size-full">
+        <div className="team-member-inner lg:size-full">
+          <PokemonSprite
+            pokemon={pokemon}
+            className="team-member-sprite lg:size-[85%]"
+          />
 
           {isDead && (
             <div className="team-member-overlay team-member-overlay--dead">
@@ -57,7 +60,7 @@ export function TeamMemberCircle({
 
           {hasActed && (
             <div className="team-member-overlay team-member-overlay--acted">
-              <Clock className="text-yellow-400 h-5 w-5" />
+              <Clock className="text-yellow-400 h-5 w-5 lg:h-4 lg:w-4" />
             </div>
           )}
         </div>
@@ -68,7 +71,7 @@ export function TeamMemberCircle({
           aria-hidden="true"
           className="team-member-status team-member-status--hit"
         >
-          <Sword className="h-3.5 w-3.5" strokeWidth={2.5} />
+          <Sword className="h-3.5 w-3.5 lg:h-3 lg:w-3" strokeWidth={2.5} />
         </span>
       )}
     </button>
