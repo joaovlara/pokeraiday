@@ -16,16 +16,16 @@ export const ARENA_SIZES = {
     sprite: "w-36 h-36 sm:w-44 sm:h-44",
   },
   battle: {
-    container: "w-full h-64 sm:h-80 lg:h-[26rem] xl:h-[30rem]",
+    container: "w-full h-56 sm:h-72 lg:h-[26rem] xl:h-[30rem]",
     ringOuter:
-      "w-64 h-64 sm:w-72 sm:h-72 -translate-y-4 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] lg:-translate-y-6",
+      "w-56 h-56 sm:w-64 sm:h-64 -translate-y-3 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem] lg:-translate-y-6",
     ringInner:
-      "w-48 h-48 sm:w-56 sm:h-56 -translate-y-4 lg:w-72 lg:h-72 xl:w-80 xl:h-80 lg:-translate-y-6",
+      "w-40 h-40 sm:w-48 sm:h-48 -translate-y-3 lg:w-72 lg:h-72 xl:w-80 xl:h-80 lg:-translate-y-6",
     pedestal:
-      "w-[85%] max-w-[320px] h-16 border-b-[5px] lg:max-w-[420px] lg:h-20 xl:max-w-[460px] xl:h-24 lg:border-b-[6px]",
-    spriteWrapper: "bottom-4 lg:bottom-6",
+      "w-[85%] max-w-[260px] h-12 border-b-[4px] sm:max-w-[290px] sm:h-14 sm:border-b-[5px] lg:max-w-[420px] lg:h-20 xl:max-w-[460px] xl:h-24 lg:border-b-[6px]",
+    spriteWrapper: "bottom-3 lg:bottom-6",
     sprite:
-      "w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem]",
+      "w-48 h-48 sm:w-64 sm:h-64 lg:w-96 lg:h-96 xl:w-[26rem] xl:h-[26rem]",
   },
 };
 

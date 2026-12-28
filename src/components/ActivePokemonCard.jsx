@@ -40,7 +40,7 @@ export function ActivePokemonCard({
 
             <div className="flex items-center gap-1.5 shrink-0">
               {pokemon.types.map((type) => (
-                <TypeIcon key={type} type={type} size="md" />
+                <TypeIcon key={type} type={type} size="sm" />
               ))}
             </div>
           </div>
