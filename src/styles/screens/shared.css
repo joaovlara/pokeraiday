@@ -1,0 +1,35 @@
+/* =========================================================
+   Padrões compartilhados entre telas
+   ========================================================= */
+   
+@layer components {
+  .loading-icon-outer,
+  .result-icon-outer {
+    @apply flex items-center justify-center shrink-0 rounded-full;
+    border: 1px solid
+      color-mix(
+        in srgb,
+        var(--ring-accent) var(--ring-outer-alpha, 25%),
+        transparent
+      );
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ring-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .loading-icon-inner,
+  .result-icon-inner {
+    @apply flex items-center justify-center rounded-full;
+    border: 1.5px solid
+      color-mix(
+        in srgb,
+        var(--ring-accent) var(--ring-inner-alpha, 50%),
+        transparent
+      );
+    background-color: color-mix(in srgb, var(--ring-accent) 10%, transparent);
+    color: var(--ring-accent);
+    box-shadow: 0 0 24px var(--ring-glow);
+  }
+}

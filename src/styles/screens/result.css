@@ -1,43 +1,44 @@
 /* =========================================================
    Tela de Resultado (ResultScreen)
+   (os estilos base dos anéis ficam em shared.css)
    ========================================================= */
 @layer components {
   .result-screen {
     --result-accent: var(--color-result-green);
+    --result-glow-color: var(--color-result-green);
     --result-glow: color-mix(
       in srgb,
-      var(--color-result-green) 20%,
+      var(--result-glow-color) 20%,
       transparent
     );
+    --ring-accent: var(--result-accent);
+    --ring-glow: var(--result-glow);
+    --ring-outer-alpha: 28%;
+    --ring-inner-alpha: 60%;
     @apply relative flex justify-center w-full h-dvh px-5 py-[clamp(0.75rem,3dvh,2rem)] overflow-x-hidden overflow-y-auto;
+  }
+
+  .result-screen--victory,
+  .result-screen--defeat {
+    --result-glow: color-mix(
+      in srgb,
+      var(--result-glow-color) 22%,
+      transparent
+    );
+    background: radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--result-glow-color) 14%, transparent) 0%,
+      transparent 45%
+    );
   }
 
   .result-screen--victory {
     --result-accent: var(--color-result-green-light);
-    --result-glow: color-mix(
-      in srgb,
-      var(--color-result-green) 22%,
-      transparent
-    );
-    background:
-      radial-gradient(
-        circle at 50% 0%,
-        color-mix(in srgb, var(--color-result-green) 14%, transparent) 0%,
-        transparent 45%
-      ),
-      transparent;
   }
 
   .result-screen--defeat {
     --result-accent: var(--color-result-red);
-    --result-glow: color-mix(in srgb, var(--color-result-red) 22%, transparent);
-    background:
-      radial-gradient(
-        circle at 50% 0%,
-        color-mix(in srgb, var(--color-result-red) 14%, transparent) 0%,
-        transparent 45%
-      ),
-      transparent;
+    --result-glow-color: var(--color-result-red);
   }
 
   .result-card {
@@ -45,21 +46,11 @@
   }
 
   .result-icon-outer {
-    @apply flex items-center justify-center size-[clamp(4rem,13dvh,7rem)] shrink-0 rounded-full mb-[clamp(0.5rem,2.5dvh,1.5rem)];
-    @apply border border-(--result-accent)/28;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--result-accent) 12%, transparent) 0%,
-      transparent 72%
-    );
+    @apply size-[clamp(4rem,13dvh,7rem)] mb-[clamp(0.5rem,2.5dvh,1.5rem)];
   }
 
   .result-icon-inner {
-    @apply flex items-center justify-center size-[72%] rounded-full;
-    @apply border-[1.5px] border-(--result-accent)/60;
-    @apply bg-(--result-accent)/10;
-    color: var(--result-accent);
-    @apply shadow-[0_0_24px_var(--result-glow)];
+    @apply size-[72%];
   }
 
   .result-title {

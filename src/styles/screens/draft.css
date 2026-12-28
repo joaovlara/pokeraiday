@@ -57,11 +57,11 @@
   }
 
   .draft-btn {
-    @apply inline-flex items-center justify-center gap-2 w-auto flex-1 min-w-0 max-w-xs px-2 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-white text-center sm:whitespace-nowrap;
-    @apply bg-gradient-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/90;
+    @apply inline-flex items-center justify-center gap-2 w-auto flex-1 min-w-0 max-w-xs px-2 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider text-color-texto text-center sm:whitespace-nowrap;
+    @apply bg-linear-to-b from-vermelho-500 to-vermelho-700 border border-vermelho-500/90;
     box-shadow:
       0 6px 20px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent),
-      inset 0 1px 0 color-mix(in srgb, var(--color-white) 25%, transparent);
+      inset 0 1px 0 color-mix(in srgb, var(--color-cinza-50) 25%, transparent);
     @apply hover:from-vermelho-500 hover:to-vermelho-600 active:scale-[0.98];
     @apply disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:from-vermelho-500 disabled:hover:to-vermelho-700 disabled:active:scale-100;
   }

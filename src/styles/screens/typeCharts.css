@@ -7,30 +7,6 @@
     @apply flex flex-col gap-6 w-full max-w-4xl mx-auto px-4 py-6;
   }
 
-  .type-chart-top {
-    @apply flex flex-col gap-5;
-  }
-
-  .type-chart-back-btn {
-    @apply self-start inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm sm:text-base font-semibold bg-preto-900/90 border border-cinza-700 text-cinza-100 hover:bg-preto-800 hover:border-cinza-100/60 hover:text-color-texto active:scale-95 transition-colors cursor-pointer;
-  }
-
-  .type-chart-intro {
-    @apply flex flex-col items-center text-center gap-2.5;
-  }
-
-  .type-chart-eyebrow {
-    @apply px-4 py-1 rounded-full bg-vermelho-700/30 border border-vermelho-500/40 text-vermelho-100 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase;
-  }
-
-  .type-chart-title {
-    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto leading-tight;
-  }
-
-  .type-chart-subtitle {
-    @apply flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base text-cinza-100/80;
-  }
-
   .type-chart-card {
     @apply w-full rounded-2xl border border-cinza-700/70 p-0 overflow-clip;
     background: linear-gradient(
@@ -46,7 +22,7 @@
   }
 
   .type-chart-header {
-    @apply sticky top-0 z-10 border-b border-white/15 backdrop-blur-sm;
+    @apply sticky top-0 z-10 border-b border-cinza-50/15 backdrop-blur-sm;
     background: color-mix(
       in srgb,
       var(--color-preto-900) 92%,
@@ -54,13 +30,18 @@
     );
   }
 
-  .type-chart-col-heading {
-    @apply px-2.5 py-3 sm:px-4 sm:py-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-cinza-100/90 text-left;
-    @apply border-r border-white/10;
+  .type-chart-col-heading,
+  .type-chart-cell {
+    @apply border-r border-cinza-50/10;
   }
 
-  .type-chart-col-heading:last-child {
+  .type-chart-col-heading:last-child,
+  .type-chart-cell:last-child {
     @apply border-r-0;
+  }
+
+  .type-chart-col-heading {
+    @apply px-2.5 py-3 sm:px-4 sm:py-3.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-cinza-100/90 text-left;
   }
 
   .type-chart-body {
@@ -68,11 +49,11 @@
   }
 
   .type-chart-row {
-    @apply border-b border-white/10 transition-colors duration-150;
+    @apply border-b border-cinza-50/10 transition-colors duration-150;
   }
 
   .type-chart-row:nth-child(even) {
-    background: color-mix(in srgb, white 2.5%, transparent);
+    background: color-mix(in srgb, var(--color-cinza-50) 2.5%, transparent);
   }
 
   .type-chart-row:last-child {
@@ -94,11 +75,6 @@
 
   .type-chart-cell {
     @apply flex items-center px-2 py-2.5 sm:px-4 sm:py-3 min-w-0;
-    @apply border-r border-white/10;
-  }
-
-  .type-chart-cell:last-child {
-    @apply border-r-0;
   }
 
   .type-chart-cell--type {

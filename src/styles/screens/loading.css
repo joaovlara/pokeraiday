@@ -1,36 +1,25 @@
 /* =========================================================
    Tela de Carregamento (LoadingScreen)
+   (os estilos base dos anéis ficam em shared.css)
    ========================================================= */
 @layer components {
   .loading-screen {
-    --loading-accent: var(--color-azul-500);
-    --loading-glow: color-mix(in srgb, var(--color-azul-500) 22%, transparent);
+    --ring-accent: var(--color-azul-500);
+    --ring-glow: color-mix(in srgb, var(--ring-accent) 22%, transparent);
     @apply relative flex flex-col items-center justify-center w-full min-h-dvh px-5 py-8 overflow-hidden;
-    background:
-      radial-gradient(
-        circle at 50% 45%,
-        color-mix(in srgb, var(--color-azul-500) 14%, transparent) 0%,
-        transparent 45%
-      ),
-      transparent;
-  }
-
-  .loading-icon-outer {
-    @apply flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full mb-5;
-    @apply border border-(--loading-accent)/25;
     background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--loading-accent) 12%, transparent) 0%,
-      transparent 72%
+      circle at 50% 45%,
+      color-mix(in srgb, var(--ring-accent) 14%, transparent) 0%,
+      transparent 45%
     );
   }
 
+  .loading-icon-outer {
+    @apply w-20 h-20 sm:w-24 sm:h-24 mb-5;
+  }
+
   .loading-icon-inner {
-    @apply flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full;
-    @apply border-[1.5px] border-(--loading-accent)/50;
-    @apply bg-(--loading-accent)/10;
-    color: var(--loading-accent);
-    @apply shadow-[0_0_24px_var(--loading-glow)];
+    @apply w-14 h-14 sm:w-16 sm:h-16;
   }
 
   .loading-spinner {

@@ -56,7 +56,7 @@
   }
 
   .battle-log-desktop {
-    @apply hidden lg:flex flex-col flex-1 min-h-0 overflow-y-auto;
+    @apply hidden lg:flex flex-col min-h-0 overflow-hidden;
   }
 
   .battle-log-mobile {
@@ -74,16 +74,22 @@
 
   .battle-screen--boss-turn .battle-header,
   .battle-screen--boss-turn .battle-active-slot--dimmed,
+  .battle-screen--boss-turn .battle-moves-slot,
+  .battle-screen--boss-turn .battle-log-desktop,
+  .battle-screen--boss-turn .battle-log-mobile {
+    transition: opacity 250ms ease 150ms;
+  }
+
+  .battle-screen--boss-turn .battle-header,
+  .battle-screen--boss-turn .battle-active-slot--dimmed,
   .battle-screen--boss-turn .battle-log-desktop,
   .battle-screen--boss-turn .battle-log-mobile {
     opacity: 0.25;
-    transition: opacity 250ms ease 150ms;
   }
 
   /* Compensa o opacity-50 do .move-card:disabled para ficar equilibrado (0.45 × 0.5 ≈ 0.23) */
   .battle-screen--boss-turn .battle-moves-slot {
     opacity: 0.45;
-    transition: opacity 250ms ease 150ms;
   }
 
   /* Mantém o delay só na opacidade para não atrasar o transform da seleção */
@@ -140,12 +146,13 @@
     background-color: var(--color-cinza-100);
   }
 
-  .battle-log-empty {
+  .battle-log-empty,
+  .battle-log-item--miss {
     @apply text-cinza-100/70 italic;
   }
 
   .battle-log-item--player {
-    @apply text-emerald-400;
+    @apply text-result-green-light;
   }
 
   .battle-log-item--boss {
@@ -157,18 +164,10 @@
   }
 
   .battle-log-item--victory {
-    @apply text-yellow-400 font-bold;
-  }
-
-  .battle-log-item--miss {
-    @apply text-cinza-100/70 italic;
+    @apply text-victory-gold font-bold;
   }
 
   .battle-log-item--round {
-    @apply mt-1 border-t border-cinza-700/50 pt-1.5 font-semibold text-cinza-100;
-  }
-
-  .battle-log-item--info {
-    @apply text-cinza-100;
+    @apply mt-1 border-t border-cinza-700/50 pt-1.5 font-semibold;
   }
 }
