@@ -33,7 +33,9 @@ export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
       />
 
       {/* Barra de HP abaixo do boss */}
-      <div className="boss-battle-hp">
+      <div
+        className={`boss-battle-hp ${isHit ? "boss-battle-hp--hit" : ""}`}
+      >
         <HealthBar
           current={boss.currentHp ?? boss.hp ?? boss.maxHp}
           max={boss.maxHp}
