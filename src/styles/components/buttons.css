@@ -22,4 +22,11 @@
     @apply bg-preto-800/80 border border-cinza-700;
     @apply hover:bg-cinza-700/80 hover:text-color-texto active:scale-[0.99];
   }
+  
+  .type-chart-btn {
+    @apply fixed top-4 left-4 z-30 flex items-center justify-center size-10 sm:size-11 rounded-full cursor-pointer transition-all duration-150;
+    @apply bg-preto-900/90 border border-cinza-700/70 text-cinza-100 backdrop-blur-sm;
+    @apply hover:border-cinza-100/50 hover:text-white hover:scale-105;
+    @apply active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-azul-500;
+  }
 }

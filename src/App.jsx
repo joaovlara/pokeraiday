@@ -7,6 +7,7 @@ import { DraftScreen } from "./pages/DraftScreen";
 import { BattleScreen } from "./pages/BattleScreen";
 import { ResultScreen } from "./pages/ResultScreen";
 import { AboutScreen } from "./pages/AboutScreen";
+import { TypeChartScreen } from "./pages/TypeChartScreen";
 import ShapeGrid from "./components/ShapeGrid.jsx";
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
             boss={game.boss}
             onChallenge={game.goToDraft}
             onOpenAbout={() => navigate("/sobre")}
+            onOpenTypeChart={() => navigate("/tipos")}
           />
         );
 
@@ -99,6 +101,10 @@ export default function App() {
           <Route
             path="/sobre"
             element={<AboutScreen onBack={() => navigate("/")} />}
+          />
+          <Route
+            path="/tipos"
+            element={<TypeChartScreen onBack={() => navigate("/")} />}
           />
         </Routes>
       </div>

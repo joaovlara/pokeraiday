@@ -5,15 +5,21 @@ import { BossHomeCard } from "../components/BossHomeCard";
 import { RulesModal } from "../components/RulesModal";
 import { Button } from "../components/Button";
 import { AboutButton } from "../components/AboutButton";
+import { TypeChartButton } from "../components/TypeChartButton";
 
-export function HomeScreen({ boss, onChallenge, onOpenAbout }) {
+export function HomeScreen({
+  boss,
+  onChallenge,
+  onOpenAbout,
+  onOpenTypeChart,
+}) {
   const [showRules, setShowRules] = useState(false);
 
   return (
     <main className="page-shell items-center justify-between max-w-md mx-auto">
       <GameHeader />
       <AboutButton onClick={onOpenAbout} />
-      
+      <TypeChartButton onClick={onOpenTypeChart} />
       <div className="flex-1 flex items-center justify-center w-full">
         <BossHomeCard boss={boss} />
       </div>
