@@ -279,7 +279,7 @@
   }
 
   .boss-battle-info {
-    @apply absolute top-2 left-0 z-30 flex flex-col items-start gap-2 w-full max-w-[230px] sm:max-w-[270px] pointer-events-none;
+    @apply absolute top-2 left-0 z-30 flex flex-col items-start gap-1.5 lg:gap-2 w-full max-w-[230px] sm:max-w-[270px] pointer-events-none;
   }
 
   .boss-battle-name-row {
@@ -299,21 +299,29 @@
   }
 
   .boss-battle-hp {
-    @apply relative z-20 w-full mt-2;
+    @apply relative z-20 w-full;
   }
 
   .boss-arena--battle {
-    @apply relative z-0 flex items-center justify-center w-48 sm:w-56 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
-    @apply [--arena:clamp(8rem,23dvh,16rem)] h-(--arena);
+    @apply relative z-0 flex items-center justify-center w-40 sm:w-48 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
+    @apply [--arena:clamp(7rem,19dvh,13rem)] h-(--arena);
     @apply lg:[--arena:clamp(11rem,50dvh,26rem)] lg:w-full lg:translate-none;
   }
 
   .boss-arena--battle .boss-ring-outer {
-    @apply lg:size-[calc(var(--arena)*0.9)];
+    @apply size-[calc(var(--arena)*0.9)] -translate-y-3 lg:-translate-y-6;
   }
 
   .boss-arena--battle .boss-ring-inner {
-    @apply lg:size-[calc(var(--arena)*0.7)];
+    @apply size-[calc(var(--arena)*0.7)] -translate-y-3 lg:-translate-y-6;
+  }
+
+  .boss-arena--battle .boss-pedestal {
+    @apply h-12 sm:h-14 lg:h-20;
+  }
+
+  .boss-arena--battle .boss-sprite-wrapper {
+    @apply bottom-3 lg:bottom-6;
   }
 
   .boss-sprite-size--battle {

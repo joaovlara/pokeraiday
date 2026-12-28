@@ -12,6 +12,8 @@
 @import "./styles/components/health-bar.css";
 @import "./styles/components/rules-modal.css";
 
+@import "./styles/components/moves.css";
+
 /* 3. Entidades (Boss e Pokémon) */
 @import "./styles/entities/boss.css";
 @import "./styles/entities/pokemon.css";

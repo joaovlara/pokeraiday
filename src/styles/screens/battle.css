@@ -1,5 +1,5 @@
 /* =========================================================
-   Tela de Batalha (BattleScreen) — Layout, Golpes e Log
+   Tela de Batalha (BattleScreen) — Layout e Log
    ========================================================= */
 @layer components {
   .battle-screen {
@@ -96,86 +96,6 @@
     transition-duration: 250ms, 200ms;
     transition-timing-function: ease, ease;
     transition-delay: 150ms, 0ms;
-  }
-
-  /* Painel de golpes */
-  .moves-section {
-    @apply flex flex-col gap-2.5 w-full;
-  }
-
-  .moves-header {
-    @apply flex items-center justify-between px-0.5;
-  }
-
-  .moves-header-title {
-    @apply flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-white;
-  }
-
-  .moves-header-dot {
-    @apply w-2 h-2 rounded-full bg-verde-500;
-    @apply shadow-[0_0_8px_color-mix(in_srgb,var(--color-green-500)_80%,transparent)];
-  }
-
-  .moves-header-hint {
-    @apply flex items-center gap-1.5 text-xs text-gray-400;
-  }
-
-  .moves-grid {
-    @apply grid grid-cols-2 gap-3 sm:gap-3.5 w-full;
-  }
-
-  .move-card {
-    --move-color: var(--color-fallback-type);
-    @apply relative flex items-center justify-between gap-2 sm:gap-2.5 min-w-0 min-h-[clamp(56px,9dvh,84px)] px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-left overflow-hidden cursor-pointer transition-all duration-150;
-    background: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--move-color) 18%, var(--color-surface-900)) 0%,
-      color-mix(in srgb, var(--move-color) 6%, var(--color-surface-950)) 100%
-    );
-    @apply border border-(--move-color)/28;
-    border-left: 4px solid var(--move-color);
-  }
-
-  .move-card:hover:not(:disabled) {
-    @apply scale-[1.02];
-    border-color: color-mix(in srgb, var(--move-color) 55%, transparent);
-    border-left-color: var(--move-color);
-  }
-
-  .move-card:active:not(:disabled) {
-    @apply scale-[0.98];
-  }
-
-  .move-card:disabled {
-    @apply opacity-50 cursor-not-allowed;
-  }
-
-  .move-card-info {
-    @apply flex flex-col gap-0.5 min-w-0;
-  }
-
-  .move-card-name {
-    @apply text-sm sm:text-base font-bold text-white capitalize truncate leading-tight;
-  }
-
-  .move-card-power {
-    @apply text-xs sm:text-sm text-gray-300/85 leading-tight;
-  }
-
-  .move-card-right {
-    @apply flex items-center gap-1.5 shrink-0;
-  }
-
-  .move-card-chevron {
-    @apply w-4 h-4 text-gray-400 transition-transform duration-150;
-  }
-
-  .move-card:hover:not(:disabled) .move-card-chevron {
-    @apply translate-x-0.5 text-white;
-  }
-
-  .moves-empty {
-    @apply w-full py-6 text-center text-sm text-gray-400 rounded-xl border border-cinza-700/40 bg-preto-800/50;
   }
 
   .player-action-panel {
