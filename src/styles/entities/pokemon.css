@@ -11,7 +11,7 @@
       to top,
       color-mix(
           in srgb,
-          var(--card-type-color, var(--color-slate-500)) 18%,
+          var(--card-type-color, var(--color-fallback-type)) 18%,
           var(--color-preto-900)
         )
         0%,
@@ -32,12 +32,16 @@
     @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1.5 gap-y-1 w-full min-w-0;
   }
 
-  .pokemon-draft-name {
-    @apply col-start-1 row-start-1 min-w-0 truncate capitalize text-left text-color-texto;
+  .pokemon-draft-name,
+  .active-pokemon-name {
     font-family: var(--font-pokemon);
-    font-size: clamp(0.5625rem, 2.6vw, 0.875rem);
     font-weight: 400;
     letter-spacing: 0;
+  }
+
+  .pokemon-draft-name {
+    @apply col-start-1 row-start-1 min-w-0 truncate capitalize text-left text-color-texto;
+    font-size: clamp(0.5625rem, 2.6vw, 0.875rem);
     line-height: 1.4;
   }
 
@@ -47,7 +51,7 @@
   }
 
   .pokemon-draft-check--selected {
-    @apply border-azul-500 bg-azul-500 text-white;
+    @apply border-azul-500 bg-azul-500 text-color-texto;
   }
 
   .pokemon-draft-level {
@@ -73,24 +77,28 @@
     @apply relative isolate flex items-center gap-3 sm:gap-4 w-full pl-0 pr-3 pt-3 pb-0 sm:px-4 sm:pt-4 sm:pb-1 rounded-2xl;
   }
 
-  .active-pokemon-card::before {
+  .active-pokemon-card::before,
+  .active-pokemon-card::after {
     content: "";
-    @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit];
+    @apply pointer-events-none absolute -z-10;
+  }
+
+  .active-pokemon-card::before {
+    @apply inset-0 rounded-[inherit];
     background: linear-gradient(
       to bottom,
-      rgb(255 255 255 / 0.08) 0%,
-      rgb(255 255 255 / 0.025) 50%,
+      color-mix(in srgb, var(--color-cinza-50) 8%, transparent) 0%,
+      color-mix(in srgb, var(--color-cinza-50) 2.5%, transparent) 50%,
       transparent 100%
     );
   }
 
   .active-pokemon-card::after {
-    content: "";
-    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-px;
+    @apply inset-x-0 top-0 h-px;
     background: linear-gradient(
       to right,
       transparent 0%,
-      rgb(255 255 255 / 0.2) 50%,
+      color-mix(in srgb, var(--color-cinza-50) 20%, transparent) 50%,
       transparent 100%
     );
   }
@@ -101,6 +109,11 @@
     @apply lg:size-[clamp(8rem,24dvh,13rem)];
   }
 
+  .active-pokemon-sprite-wrap--targeted::after,
+  .team-member-btn--targeted .team-member-ring {
+    @apply animate-[boss-target-pulse_900ms_ease-in-out_infinite];
+  }
+
   .active-pokemon-sprite-wrap--targeted::after {
     content: "";
     @apply absolute inset-[8%] rounded-full border-2 border-vermelho-500 pointer-events-none;
@@ -108,7 +121,6 @@
       0 0 14px color-mix(in srgb, var(--color-vermelho-500) 70%, transparent),
       inset 0 0 12px
         color-mix(in srgb, var(--color-vermelho-500) 35%, transparent);
-    animation: boss-target-pulse 900ms ease-in-out infinite;
   }
 
   .active-pokemon-sprite-wrap img {
@@ -133,18 +145,13 @@
   }
 
   .active-pokemon-name {
-    @apply text-white truncate;
-    font-family: var(--font-pokemon);
+    @apply text-color-texto truncate;
     font-size: clamp(0.75rem, 0.78em, 1.125rem);
-    font-weight: 400;
-    letter-spacing: 0;
     line-height: 1.7;
   }
 
   .active-pokemon-level {
-    @apply inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-white/90 shrink-0;
-    @apply bg-white/6;
-    @apply border border-white/14;
+    @apply inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold text-color-texto/90 shrink-0 bg-cinza-50/6 border border-cinza-50/14;
   }
 
   .active-pokemon-waiting {
@@ -177,10 +184,10 @@
   }
 
   .team-member-btn--selected {
-    @apply border-white outline-none;
+    @apply outline-none;
     box-shadow:
-      0 0 0 2px white,
-      0 0 12px color-mix(in srgb, white 40%, transparent);
+      0 0 0 2px var(--color-cinza-50),
+      0 0 12px color-mix(in srgb, var(--color-cinza-50) 40%, transparent);
   }
 
   .team-member-btn--dead .team-member-sprite {
@@ -197,10 +204,6 @@
 
   .team-member-btn--targeted {
     @apply z-20;
-  }
-
-  .team-member-btn--targeted .team-member-ring {
-    animation: boss-target-pulse 900ms ease-in-out infinite;
   }
 
   .team-member-ring {
@@ -220,7 +223,6 @@
   }
 
   .team-member-btn--selected .team-member-inner {
-    @apply bg-preto-950;
     background-image: linear-gradient(
       color-mix(in srgb, var(--color-azul-500) 10%, transparent),
       color-mix(in srgb, var(--color-azul-500) 35%, transparent)
@@ -241,7 +243,7 @@
   }
 
   .team-member-overlay--dead {
-    @apply bg-black/50 text-red-500;
+    @apply bg-black/50 text-vermelho-500;
   }
 
   .team-member-sleep {
@@ -251,7 +253,7 @@
   }
 
   .team-member-overlay--acted {
-    @apply bg-black/40 text-neutral-300;
+    @apply bg-black/40 text-cinza-50/80;
   }
 
   .team-member-status {
@@ -259,7 +261,7 @@
   }
 
   .team-member-status--hit {
-    @apply bg-vermelho-500 text-white;
+    @apply bg-vermelho-500 text-color-texto;
     box-shadow: 0 0 12px
       color-mix(in srgb, var(--color-vermelho-500) 75%, transparent);
   }
