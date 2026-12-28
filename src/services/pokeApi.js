@@ -60,7 +60,11 @@ async function fetchMoveDetails(moveUrl) {
 
     const data = await res.json();
 
-    if (!data.power || data.power <= 0 || data.damage_class?.name === "status") {
+    if (
+      !data.power ||
+      data.power <= 0 ||
+      data.damage_class?.name === "status"
+    ) {
       moveCache.set(moveUrl, null);
       return null;
     }
@@ -130,6 +134,27 @@ function extractBaseStats(statsArray) {
 }
 
 /**
+ * Extrai sprite principal, artwork oficial e ícone de menu das gerações mais recentes.
+ */
+
+function extractSprites(sprites) {
+  const animatedSprite =
+    sprites?.versions?.["generation-v"]?.["black-white"]?.animated
+      ?.front_default;
+  const officialArtwork = sprites?.other?.["official-artwork"]?.front_default;
+  const icon =
+    sprites?.versions?.["generation-v"]?.["black-white"]?.front_default ||
+    sprites?.front_default ||
+    null;
+
+  return {
+    sprite: animatedSprite || officialArtwork || sprites?.front_default,
+    officialArtwork: officialArtwork || sprites?.front_default,
+    icon,
+  };
+}
+
+/**
  * Valida a resposta da PokéAPI para garantir que contém os dados esperados de um Pokémon.
  */
 function validatePokemonResponse(data) {
@@ -155,18 +180,15 @@ export async function toPokemonEntity(data, level, uidSuffix = "") {
   const baseStats = extractBaseStats(data.stats);
   const scaledStats = calculateStats(baseStats, level);
   const moves = await fetchAttackMoves(data.moves, 4);
-  const animatedSprite =
-    data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated
-      ?.front_default;
-  const officialArtwork =
-    data.sprites?.other?.["official-artwork"]?.front_default;
+  const { sprite, officialArtwork, icon } = extractSprites(data.sprites);
 
   return {
     uid: `${data.id}${uidSuffix ? `-${uidSuffix}` : ""}`,
     id: data.id,
     name: data.name,
-    sprite: animatedSprite || officialArtwork || data.sprites?.front_default,
-    officialArtwork: officialArtwork || data.sprites?.front_default,
+    sprite,
+    officialArtwork,
+    icon,
     types: data.types.map((t) => t.type.name),
     level,
     isBoss: false,
@@ -187,18 +209,15 @@ export async function toBossEntity(data) {
   const scaledStats = calculateStats(baseStats, level);
   const bossHp = scaledStats.maxHp * GAME_CONFIG.BOSS_HP_MULTIPLIER;
   const moves = await fetchAttackMoves(data.moves, 3);
-  const animatedSprite =
-    data.sprites?.versions?.["generation-v"]?.["black-white"]?.animated
-      ?.front_default;
-  const officialArtwork =
-    data.sprites?.other?.["official-artwork"]?.front_default;
+  const { sprite, officialArtwork, icon } = extractSprites(data.sprites);
 
   return {
     uid: `${data.id}-boss`,
     id: data.id,
     name: data.name.toUpperCase(),
-    sprite: animatedSprite || officialArtwork || data.sprites?.front_default,
-    officialArtwork: officialArtwork || data.sprites?.front_default,
+    sprite,
+    officialArtwork,
+    icon,
     types: data.types.map((t) => t.type.name),
     level,
     isBoss: true,
@@ -223,9 +242,7 @@ export async function fetchPokemonById(
   }
 
   const data = await res.json();
-  return isBoss
-    ? toBossEntity(data)
-    : toPokemonEntity(data, level, uidSuffix);
+  return isBoss ? toBossEntity(data) : toPokemonEntity(data, level, uidSuffix);
 }
 
 /**

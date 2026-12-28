@@ -47,7 +47,8 @@ export function TeamMemberCircle({
         <div className="team-member-inner lg:size-full">
           <PokemonSprite
             pokemon={pokemon}
-            className="team-member-sprite lg:size-[85%]"
+            variant="default"
+            className="-scale-x-100 team-member-sprite lg:size-[85%]"
           />
 
           {isDead && (

@@ -1,7 +1,16 @@
-export function PokemonSprite({ pokemon, pixelated = true, className = "" }) {
+export function PokemonSprite({
+  pokemon,
+  variant = "default",
+  pixelated = true,
+  className = "",
+}) {
   if (!pokemon) return null;
 
-  const src = pokemon.sprite || pokemon.officialArtwork;
+  const src =
+    variant === "icon"
+      ? pokemon.icon || pokemon.sprite || pokemon.officialArtwork
+      : pokemon.sprite || pokemon.officialArtwork;
+
   const alt = pokemon.name.replace(/-/g, " ");
 
   return (
