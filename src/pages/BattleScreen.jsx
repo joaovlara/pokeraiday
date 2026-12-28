@@ -34,6 +34,7 @@ export function BattleScreen({
           Rodada
           <strong>{round}</strong>
         </span>
+        <span className="boss-draft-label">Raid Boss</span>
 
         <span
           className={`battle-turn-badge ${

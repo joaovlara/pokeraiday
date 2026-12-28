@@ -4,14 +4,14 @@ import { HealthBar } from "./HealthBar";
 
 export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
   return (
-    <section className="boss-battle-card shadow-[0_10px_20px_-8px_rgba(0,0,0,0.5)]">
-      {/* Topo flutuante: etiqueta, nome, tipos, barra de HP e nível */}
+    <section className="boss-battle-card">
+      {/* Topo flutuante: etiqueta, nome, tipos e nível */}
       <div className="boss-battle-info">
         <div>
-          <span className="boss-draft-label">Raid Boss</span>
-
           <div className="boss-battle-name-row">
-            <h2 className="boss-battle-name">{boss.name.replace(/-/g, " ")}</h2>
+            <h2 className="boss-battle-name">
+              {boss.name.replace(/-/g, " ")}
+            </h2>
 
             <div className="flex items-center gap-1.5">
               {boss.types.map((type) => (
@@ -19,15 +19,6 @@ export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="boss-battle-hp">
-          <HealthBar
-            current={boss.currentHp ?? boss.hp ?? boss.maxHp}
-            max={boss.maxHp}
-            variant="boss"
-            isHit={isHit}
-          />
         </div>
 
         <span className="boss-battle-level">Nv. {boss.level}</span>
@@ -40,6 +31,15 @@ export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
         isHit={isHit}
         isAttacking={isAttacking}
       />
+
+      {/* Barra de HP abaixo do boss */}
+      <div className="boss-battle-hp">
+        <HealthBar
+          current={boss.currentHp ?? boss.hp ?? boss.maxHp}
+          max={boss.maxHp}
+          variant="boss"
+        />
+      </div>
     </section>
   );
 }

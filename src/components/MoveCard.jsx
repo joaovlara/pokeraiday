@@ -21,7 +21,7 @@ export function MoveCard({ move, disabled = false, onAttack }) {
       </div>
 
       <div className="move-card-right">
-        <TypeIcon type={move.type} size="md" />
+        <TypeIcon type={move.type} size="sm" />
       </div>
     </button>
   );
