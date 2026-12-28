@@ -15,7 +15,7 @@ export function ActivePokemonCard({
       <div className="active-pokemon-card">
         {/* Caixa do Sprite em destaque com anel verde na base */}
         <div
-          className={`active-pokemon-sprite-wrap ${
+          className={`active-pokemon-sprite-wrap lg:order-2 ${
             isTargeted ? "active-pokemon-sprite-wrap--targeted" : ""
           }`}
         >
@@ -29,7 +29,7 @@ export function ActivePokemonCard({
         </div>
 
         {/* Info: Nome, Nível, Tipos e HP */}
-        <div className="active-pokemon-info">
+        <div className="active-pokemon-info lg:order-1">
           <div className="active-pokemon-header">
             <div className="active-pokemon-title-group">
               <h3 className="active-pokemon-name capitalize">
