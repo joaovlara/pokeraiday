@@ -1,29 +1,17 @@
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
+import { PageHeader } from "../components/PageHeader";
 import { aboutText } from "../data/text";
 
 export function AboutScreen({ onBack }) {
   return (
     <main className="page-shell overflow-y-auto items-center justify-between py-6 px-4">
       <div className="w-full max-w-xl flex-1 flex flex-col justify-between gap-6">
-        <div className="flex flex-col gap-5">
-          <button
-            type="button"
-            onClick={onBack}
-            className="self-start inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm sm:text-base font-semibold bg-preto-900/90 border border-cinza-700 text-cinza-100 hover:bg-preto-800 hover:border-cinza-100/60 hover:text-color-texto active:scale-95 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-            <span>{aboutText.backButton}</span>
-          </button>
-
-          <header className="flex flex-col items-center text-center gap-2.5">
-            <span className="px-4 py-1 rounded-full bg-vermelho-700/30 border border-vermelho-500/40 text-vermelho-100 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase">
-              {aboutText.badge}
-            </span>
-            <h1 className="font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto">
-              {aboutText.title}
-            </h1>
-          </header>
-        </div>
+        <PageHeader
+          onBack={onBack}
+          backLabel={aboutText.backButton}
+          badge={aboutText.badge}
+          title={aboutText.title}
+        />
 
         <section className="flex flex-col gap-4 p-6 sm:p-7 rounded-2xl bg-preto-900/90 border border-cinza-700/60">
           <p className="text-base sm:text-lg leading-relaxed text-cinza-100">

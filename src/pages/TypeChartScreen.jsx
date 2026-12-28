@@ -1,6 +1,6 @@
-import { ArrowLeft } from "lucide-react";
 import { TYPE_CHART } from "@utils/typeChart";
 import { typeMap } from "@utils/typeMap";
+import { PageHeader } from "@components/PageHeader";
 import { TypeIcon } from "@components/TypeIcon";
 import { TypeBadge } from "@components/TypeBadge";
 
@@ -51,22 +51,18 @@ const TYPE_ROWS = TYPE_KEYS.map((type) => {
 export const TypeChartScreen = ({ onBack }) => {
   return (
     <section className="type-chart-screen">
-      <div className="type-chart-top">
-        <button type="button" onClick={onBack} className="type-chart-back-btn">
-          <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-          <span>Voltar</span>
-        </button>
-
-        <header className="type-chart-intro">
-          <span className="type-chart-eyebrow">Guia de Batalha</span>
-          <h1 className="type-chart-title">Tabela de Tipos</h1>
-          <p className="type-chart-subtitle">
+      <PageHeader
+        onBack={onBack}
+        badge="Guia de Batalha"
+        title="Tabela de Tipos"
+        subtitle={
+          <>
             <span>Vantagem: causa 2x</span>
             <span aria-hidden="true">•</span>
             <span>Desvantagem: recebe 2x</span>
-          </p>
-        </header>
-      </div>
+          </>
+        }
+      />
 
       <div
         className="type-chart-card"

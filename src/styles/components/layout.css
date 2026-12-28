@@ -16,3 +16,33 @@
     @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto;
   }
 }
+
+/* =========================================================
+   Componente: PageHeader
+   ========================================================= */
+
+@layer components {
+  .page-header {
+    @apply flex flex-col gap-5 w-full;
+  }
+
+  .page-header-back-btn {
+    @apply self-start inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm sm:text-base font-semibold bg-preto-900/90 border border-cinza-700 text-cinza-100 hover:bg-preto-800 hover:border-cinza-100/60 hover:text-color-texto active:scale-95 transition-colors cursor-pointer;
+  }
+
+  .page-header-content {
+    @apply flex flex-col items-center text-center gap-2.5;
+  }
+
+  .page-header-badge {
+    @apply px-4 py-1 rounded-full bg-vermelho-700/30 border border-vermelho-500/40 text-vermelho-100 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase;
+  }
+
+  .page-header-title {
+    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto leading-tight;
+  }
+
+  .page-header-subtitle {
+    @apply flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base text-cinza-100/80;
+  }
+}
