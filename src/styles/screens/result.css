@@ -1,0 +1,134 @@
+/* =========================================================
+   Tela de Resultado (ResultScreen)
+   ========================================================= */
+@layer components {
+  .result-screen {
+    --result-accent: var(--color-result-green);
+    --result-glow: color-mix(
+      in srgb,
+      var(--color-result-green) 20%,
+      transparent
+    );
+    @apply relative flex justify-center w-full h-dvh px-5 py-[clamp(0.75rem,3dvh,2rem)] overflow-x-hidden overflow-y-auto;
+  }
+
+  .result-screen--victory {
+    --result-accent: var(--color-result-green-light);
+    --result-glow: color-mix(
+      in srgb,
+      var(--color-result-green) 22%,
+      transparent
+    );
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        color-mix(in srgb, var(--color-result-green) 14%, transparent) 0%,
+        transparent 45%
+      ),
+      transparent;
+  }
+
+  .result-screen--defeat {
+    --result-accent: var(--color-result-red);
+    --result-glow: color-mix(in srgb, var(--color-result-red) 22%, transparent);
+    background:
+      radial-gradient(
+        circle at 50% 0%,
+        color-mix(in srgb, var(--color-result-red) 14%, transparent) 0%,
+        transparent 45%
+      ),
+      transparent;
+  }
+
+  .result-card {
+    @apply flex flex-col items-center w-full max-w-sm my-auto text-center;
+  }
+
+  .result-icon-outer {
+    @apply flex items-center justify-center size-[clamp(4rem,13dvh,7rem)] shrink-0 rounded-full mb-[clamp(0.5rem,2.5dvh,1.5rem)];
+    @apply border border-(--result-accent)/28;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--result-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .result-icon-inner {
+    @apply flex items-center justify-center size-[72%] rounded-full;
+    @apply border-[1.5px] border-(--result-accent)/60;
+    @apply bg-(--result-accent)/10;
+    color: var(--result-accent);
+    @apply shadow-[0_0_24px_var(--result-glow)];
+  }
+
+  .result-title {
+    @apply font-display font-black text-[clamp(1.875rem,6dvh,3rem)] tracking-wider uppercase text-color-texto leading-none mb-[clamp(0.25rem,1.2dvh,0.625rem)];
+  }
+
+  .result-subtitle {
+    @apply text-sm sm:text-base text-cinza-100 mb-[clamp(0.5rem,2.5dvh,1.5rem)];
+  }
+
+  .result-subtitle strong {
+    @apply font-display font-extrabold uppercase text-color-texto;
+  }
+
+  .result-stage {
+    @apply relative flex flex-col items-center justify-end w-full h-[clamp(8rem,28dvh,16rem)] shrink-0 mb-[clamp(0.75rem,3dvh,2rem)];
+  }
+
+  .result-stage-glow {
+    @apply absolute inset-0 m-auto h-full aspect-square rounded-full pointer-events-none;
+    background: radial-gradient(circle, var(--result-glow) 0%, transparent 70%);
+    @apply blur-[18px];
+  }
+
+  .result-pedestal {
+    @apply relative z-10 flex items-center justify-center w-64 sm:w-72 h-[22%] rounded-[50%] pointer-events-none;
+    @apply border border-(--result-accent)/28;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--result-accent) 14%, transparent) 0%,
+      transparent 72%
+    );
+  }
+
+  .result-pedestal-inner {
+    @apply w-[70%] h-[68%] rounded-[50%];
+    @apply border border-(--result-accent)/45;
+  }
+
+  .result-sprite-wrap {
+    @apply absolute bottom-[9%] z-20 flex items-end justify-center h-[80%] aspect-square pointer-events-none;
+  }
+
+  .result-sprite {
+    @apply w-full h-full object-contain;
+    @apply drop-shadow-[0_14px_22px_color-mix(in_srgb,var(--color-black)_85%,transparent)];
+  }
+
+  .result-sprite--defeated {
+    @apply grayscale brightness-90 contrast-110;
+  }
+
+  .result-stats {
+    @apply grid grid-cols-2 w-full py-[clamp(0.5rem,2dvh,1.25rem)] mb-[clamp(0.5rem,2.5dvh,1.5rem)] border-t border-cinza-700/40;
+  }
+
+  .result-stat {
+    @apply flex flex-col items-center justify-center gap-1;
+  }
+
+  .result-stat + .result-stat {
+    @apply border-l border-cinza-700/40;
+  }
+
+  .result-stat-label {
+    @apply text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase text-cinza-100;
+  }
+
+  .result-stat-value {
+    @apply font-display text-2xl sm:text-3xl font-black text-color-texto leading-none;
+  }
+}

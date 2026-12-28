@@ -1,0 +1,211 @@
+/* =========================================================
+   Arena, sprite, partículas e identificação do chefe
+   ========================================================= */
+
+@layer components {
+  .boss-card {
+    @apply relative flex flex-col items-center justify-center w-full max-w-md mx-auto py-2 sm:py-4 px-4 overflow-hidden;
+    @apply lg:py-0;
+  }
+
+  .boss-card > .boss-info {
+    @apply lg:-order-2;
+  }
+
+  .boss-card > .boss-level {
+    @apply lg:-order-1 lg:mb-2;
+  }
+
+  .boss-card .boss-arena {
+    @apply lg:[--home-arena:clamp(8rem,100dvh_-_25rem,20rem)] lg:h-(--home-arena) lg:mb-0;
+  }
+
+  .boss-card .boss-sprite-wrapper {
+    @apply lg:inset-x-0 lg:bottom-6;
+  }
+
+  .boss-card .boss-sprite-size--home {
+    @apply lg:size-[calc(var(--home-arena)*0.85)];
+  }
+
+  .boss-card .boss-pedestal {
+    @apply lg:h-14;
+  }
+
+  .boss-arena {
+    @apply relative flex flex-col items-center justify-end w-full mb-2 sm:mb-4;
+    @apply [--arena:clamp(11rem,34dvh,24rem)] h-(--arena);
+  }
+
+  .boss-arena--draft {
+    @apply w-[clamp(7rem,32vw,9rem)] sm:w-64 mb-0 shrink-0;
+    @apply [--arena:clamp(7rem,18dvh,13rem)] h-(--arena);
+  }
+
+  .boss-aura {
+    @apply absolute inset-0 m-auto w-44 h-44 rounded-full pointer-events-none;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-result-red) 35%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 14%, transparent) 45%,
+      transparent 72%
+    );
+    @apply blur-[10px];
+  }
+
+  .boss-ring {
+    @apply absolute inset-0 m-auto rounded-full border border-vermelho-500/20 pointer-events-none;
+  }
+
+  .boss-ring-outer {
+    @apply w-72 h-72 sm:w-80 sm:h-80 -translate-y-6;
+  }
+
+  .boss-ring-inner {
+    @apply w-56 h-56 sm:w-64 sm:h-64 -translate-y-6 border-vermelho-500/30;
+  }
+
+  .boss-arena--draft .boss-ring-outer {
+    @apply w-40 h-40 sm:w-44 sm:h-44 -translate-y-2;
+    @apply border-[1.5px] border-result-red/55;
+  }
+
+  .boss-arena--draft .boss-ring-inner {
+    @apply w-48 h-48 sm:w-52 sm:h-52 -translate-y-2;
+    @apply border border-result-red/16;
+  }
+
+  .boss-arena:not(.boss-arena--draft, .boss-arena--battle) .boss-ring-outer {
+    @apply size-[calc(var(--arena)*0.9)];
+    @apply lg:size-[calc(var(--home-arena)*0.95)] lg:translate-none;
+  }
+
+  .boss-arena:not(.boss-arena--draft, .boss-arena--battle) .boss-ring-inner {
+    @apply size-[calc(var(--arena)*0.7)];
+    @apply lg:size-[calc(var(--home-arena)*0.75)] lg:translate-none;
+  }
+
+  .boss-pedestal {
+    @apply relative z-10 flex items-center justify-center w-[92%] max-w-[360px] h-20 rounded-[50%] bg-gradient-to-b from-preto-800 to-preto-950 border-b-[6px] border-x border-cinza-700/60;
+    box-shadow:
+      0 14px 30px color-mix(in srgb, var(--color-black) 90%, transparent),
+      0 0 24px color-mix(in srgb, var(--color-vermelho-500) 30%, transparent);
+  }
+
+  .boss-arena--draft .boss-pedestal {
+    @apply w-52 sm:w-56 h-12;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-vermelho-500) 25%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 6%, transparent) 55%,
+      transparent 75%
+    );
+    @apply border border-result-red/28;
+  }
+
+  .boss-pedestal-ring {
+    @apply w-[92%] h-[82%] rounded-[50%] border-2 border-vermelho-500 shadow-[0_0_14px_var(--color-vermelho-500),inset_0_0_14px_var(--color-vermelho-500)];
+  }
+
+  .boss-arena--draft .boss-pedestal-ring {
+    @apply flex items-center justify-center w-[82%] h-[74%];
+    @apply border-[1.5px] border-danger-soft/85;
+    box-shadow:
+      0 0 12px color-mix(in srgb, var(--color-result-red) 75%, transparent),
+      inset 0 0 10px
+        color-mix(in srgb, var(--color-result-red) 45%, transparent);
+  }
+
+  .boss-pedestal-inner {
+    @apply w-[70%] h-[68%] rounded-[50%];
+    @apply border border-vermelho-100/65;
+  }
+
+  .boss-sprite-wrapper {
+    @apply absolute bottom-6 z-20 flex items-end justify-center pointer-events-none;
+  }
+
+  .boss-arena--draft .boss-sprite-wrapper {
+    @apply bottom-2;
+  }
+
+  .boss-sprite-size--home {
+    @apply relative size-[calc(var(--arena)*0.85)];
+  }
+
+  .boss-sprite-size--draft {
+    @apply relative w-[min(var(--arena),8rem,100%)] h-[min(var(--arena),8rem)] sm:size-[min(var(--arena),11rem)];
+  }
+
+  .boss-sprite-pulse {
+    @apply animate-[boss-sprite-pulse_1.8s_ease-in-out_infinite];
+  }
+
+  .boss-sprite-tint {
+    @apply absolute inset-0 pointer-events-none z-20 transition-opacity duration-150;
+    @apply mask-no-repeat mask-center mask-contain;
+    background-color: var(--color-vermelho-500);
+    mix-blend-mode: color;
+    opacity: 0.4;
+  }
+
+  .boss-sprite-shine {
+    @apply absolute inset-0 pointer-events-none z-30;
+    @apply mask-no-repeat;
+    @apply mask-center;
+    @apply mask-contain;
+    background: linear-gradient(
+      180deg,
+      transparent 30%,
+      color-mix(in srgb, var(--color-sweep-red) 90%, transparent) 46%,
+      color-mix(in srgb, var(--color-cinza-50) 75%, transparent) 50%,
+      color-mix(in srgb, var(--color-sweep-red) 90%, transparent) 54%,
+      transparent 70%
+    );
+    background-size: 100% 250%;
+    @apply animate-[boss-sprite-sweep_4.5s_ease-in-out_infinite];
+    @apply mix-blend-screen;
+    @apply brightness-120;
+  }
+
+  .boss-particle {
+    @apply absolute rounded-full pointer-events-none;
+    bottom: var(--p-bottom, 12%);
+    left: var(--p-left, 50%);
+    width: max(2px, calc(var(--p-size, 4px) * var(--p-scale, 1)));
+    height: max(2px, calc(var(--p-size, 4px) * var(--p-scale, 1)));
+    background: radial-gradient(
+      circle,
+      var(--color-vermelho-50) 0%,
+      var(--color-sweep-red) 42%,
+      color-mix(in srgb, var(--color-hit-red) 75%, transparent) 72%,
+      transparent 100%
+    );
+    box-shadow:
+      0 0 calc(var(--p-size, 4px) * 1.4)
+        color-mix(in srgb, var(--color-sweep-red) 95%, transparent),
+      0 0 calc(var(--p-size, 4px) * 3.8)
+        color-mix(in srgb, var(--color-vermelho-500) 90%, transparent);
+    filter: blur(var(--p-blur, 0px));
+    opacity: 0;
+    animation: boss-particle-rise var(--p-duration, 4s) ease-in-out
+      var(--p-delay, 0s) infinite;
+    will-change: transform, opacity;
+  }
+
+  .boss-particles--front {
+    @apply z-40;
+  }
+
+  .boss-info {
+    @apply flex items-center justify-center gap-3 mb-1 sm:mb-3;
+  }
+
+  .boss-name {
+    @apply font-display font-black text-3xl sm:text-4xl tracking-wider uppercase text-color-texto;
+  }
+
+  .boss-level {
+    @apply px-5 py-1 rounded-full bg-preto-800/80 border border-cinza-700 text-cinza-100 text-xs sm:text-sm font-semibold tracking-wide;
+  }
+}

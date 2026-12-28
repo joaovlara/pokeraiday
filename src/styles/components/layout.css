@@ -1,0 +1,18 @@
+/* =========================================================
+   Layout geral e cabeçalho
+   ========================================================= */
+
+@layer components {
+  .page-shell {
+    @apply flex flex-col w-full h-dvh overflow-y-auto px-6 py-3 sm:p-6;
+    @apply lg:h-auto lg:min-h-dvh lg:overflow-visible lg:py-3;
+  }
+
+  .game-header {
+    @apply w-full flex flex-col justify-center items-center gap-3;
+  }
+
+  .game-title {
+    @apply font-display font-black text-4xl sm:text-5xl tracking-wider uppercase text-color-texto;
+  }
+}

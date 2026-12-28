@@ -1,0 +1,96 @@
+/* =========================================================
+   Design tokens: tipografia, cores e animações
+   ========================================================= */
+
+@theme {
+  /* Fonts */
+  --font-display: "Rubik", sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
+  --font-pokemon: "Press Start 2P", monospace;
+
+  /* Colors */
+  --color-preto-950: #121212;
+  --color-preto-900: #181818;
+  --color-preto-800: #282828;
+  --color-cinza-700: #404040;
+  --color-cinza-100: #b3b3b3;
+  --color-cinza-50: #ffffff;
+  --color-surface-950: #0d0f14;
+  --color-surface-900: #111318;
+  --color-surface-overlay: #0a0a0c;
+  --color-surface-ring: #2b2b2b;
+  --color-hp-high: #18b848;
+  --color-hp-mid: #eab308;
+  --color-hp-low: #dc1f1f;
+  --color-hit-red: #ff1414;
+  --color-sweep-red: #ff2d2d;
+  --color-result-green: #10b981;
+  --color-result-green-light: #34d399;
+  --color-result-red: #ef4444;
+  --color-danger-soft: #f87171;
+  --color-fallback-type: #9ca3af;
+
+  /* Cores oficiais usadas nos badges de tipo Pokémon */
+  --color-type-bug: #a8b820;
+  --color-type-dark: #705848;
+  --color-type-dragon: #7038f8;
+  --color-type-electric: #f8d030;
+  --color-type-fairy: #ee99ac;
+  --color-type-fighting: #c03028;
+  --color-type-fire: #f08030;
+  --color-type-flying: #a890f0;
+  --color-type-ghost: #705898;
+  --color-type-grass: #78c850;
+  --color-type-ground: #e0c068;
+  --color-type-ice: #98d8d8;
+  --color-type-normal: #a8a878;
+  --color-type-poison: #a040a0;
+  --color-type-psychic: #f85888;
+  --color-type-rock: #b8a038;
+  --color-type-steel: #b8b8d0;
+  --color-type-water: #6890f0;
+
+  /* Vermelho — estados de erro e dano */
+  --color-vermelho-50: #fef2f2;
+  --color-vermelho-100: #fee2e2;
+  --color-vermelho-500: #dc2626;
+  --color-vermelho-600: #c81e1e;
+  --color-vermelho-700: #991b1b;
+
+  /* Azul — estados informativos e ações */
+  --color-azul-50: #eff6ff;
+  --color-azul-100: #dbeafe;
+  --color-azul-500: #2563eb;
+  --color-azul-600: #1d4ed8;
+  --color-azul-700: #1e40af;
+
+  --color-ciano-300: #59edf0;
+
+  /* Verde — estados de sucesso e vida */
+  --color-verde-50: #f0fdf4;
+  --color-verde-100: #dcfce7;
+  --color-verde-500: #16803c;
+  --color-verde-600: #166534;
+  --color-verde-700: #14532d;
+
+  /* Amarelo — atenção e aviso */
+  --color-laranja-50: #fefce8;
+  --color-laranja-100: #fef3c7;
+  --color-laranja-500: #b45309;
+  --color-laranja-600: #92400e;
+  --color-laranja-700: #78350f;
+
+  /* Aliases semânticos */
+  --color-erro: #dc2626;
+  --color-informativo: #2563eb;
+  --color-sucesso: #16803c;
+  --color-aviso: #b45309;
+
+  /* Cores Gerais */
+  --color-color-texto: #ffffff;
+
+  /* Animações */
+  --animate-shake: shake 0.5s ease-in-out;
+  --animate-hit-flash: hit-flash 0.3s ease-in-out;
+  --animate-hit-red: shake 0.4s ease-in-out, hit-flash-red 0.55s ease-in-out;
+}

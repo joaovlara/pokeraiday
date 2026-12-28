@@ -1,0 +1,17 @@
+/* =========================================================
+   Estilos base globais
+   ========================================================= */
+@layer base {
+  body {
+    @apply bg-preto-950 text-color-texto font-body;
+  }
+
+  h1 {
+    @apply font-bold text-3xl;
+  }
+
+  button,
+  a {
+    @apply cursor-pointer transition duration-150 ease-in-out;
+  }
+}

@@ -1,0 +1,37 @@
+/* =========================================================
+   Badges gerais e badges/ícones de tipo Pokémon
+   ========================================================= */
+
+@layer components {
+  .badge-container {
+    @apply w-full max-w-md flex items-center justify-center gap-3;
+  }
+
+  .badge-line {
+    @apply flex-1 h-[2px] bg-vermelho-500;
+  }
+
+  .badge {
+    @apply px-5 py-1 rounded-full bg-vermelho-700 text-cinza-50 text-xs sm:text-sm font-bold tracking-widest uppercase border border-vermelho-500/40;
+  }
+
+  .type-badge {
+    @apply inline-flex items-center justify-center rounded-md font-semibold text-white leading-none select-none;
+  }
+
+  .type-badge--sm {
+    @apply gap-1.5 px-2 py-1 text-xs;
+  }
+
+  .type-badge--md {
+    @apply gap-2 px-2.5 py-1.5 text-sm;
+  }
+
+  .type-badge-icon--sm {
+    @apply w-3.5 h-3.5 object-contain shrink-0;
+  }
+
+  .type-badge-icon--md {
+    @apply w-4 h-4 object-contain shrink-0;
+  }
+}

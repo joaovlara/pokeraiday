@@ -1,0 +1,31 @@
+/* =========================================================
+   Barra de vida (HealthBar)
+   ========================================================= */
+
+@layer components {
+  .health-bar {
+    @apply flex flex-col gap-1 w-full;
+  }
+
+  .health-bar-label {
+    @apply text-xs sm:text-sm font-medium text-cinza-100 leading-none;
+  }
+
+  .health-bar-track {
+    @apply w-full h-2.5 sm:h-3 rounded-full bg-preto-800/90 border border-cinza-700/50 overflow-hidden;
+  }
+
+  .health-bar-fill {
+    @apply h-full rounded-full transition-all duration-300 ease-out;
+  }
+
+  .health-bar-fill--boss {
+    @apply bg-gradient-to-r from-vermelho-700 to-vermelho-500;
+    @apply shadow-[0_0_10px_color-mix(in_srgb,var(--color-vermelho-500)_45%,transparent)];
+  }
+
+  .health-bar-fill--player {
+    @apply bg-gradient-to-r from-verde-600 to-verde-500;
+    @apply shadow-[0_0_10px_color-mix(in_srgb,var(--color-verde-500)_45%,transparent)];
+  }
+}

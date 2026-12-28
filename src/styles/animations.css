@@ -1,0 +1,249 @@
+/* =========================================================
+   Utilitários e animações
+   ========================================================= */
+@layer utilities {
+  .pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .animate-boss-float {
+    @apply animate-[boss-float_3.5s_ease-in-out_infinite];
+  }
+
+  .pokemon-attack-grow {
+    transform-origin: center bottom;
+    @apply animate-[pokemon-attack-grow_500ms_cubic-bezier(0.2,0.8,0.2,1)];
+  }
+
+  .boss-sprite-hit {
+    @apply animate-[boss-sprite-hit_700ms_ease-in-out];
+  }
+
+  .boss-sprite-attacking {
+    animation: boss-attack-lunge 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes boss-sprite-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(
+        0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent)
+      )
+      drop-shadow(
+        0 0 4px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent)
+      );
+  }
+  50% {
+    filter: drop-shadow(
+        0 14px 20px color-mix(in srgb, var(--color-black) 85%, transparent)
+      )
+      drop-shadow(
+        0 0 12px color-mix(in srgb, var(--color-vermelho-500) 65%, transparent)
+      );
+  }
+}
+
+@keyframes boss-sprite-sweep {
+  0% {
+    background-position: 50% -120%;
+  }
+  100% {
+    background-position: 50% 220%;
+  }
+}
+
+@keyframes boss-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pokemon-attack-grow {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.4);
+  }
+}
+
+@keyframes hit-flash {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(2.2);
+  }
+}
+
+@keyframes hit-flash-red {
+  0%,
+  100% {
+    background-color: var(--color-preto-800);
+    border-color: var(--color-cinza-700);
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--color-vermelho-500) 0%, transparent);
+  }
+  25%,
+  65% {
+    background-color: color-mix(
+      in srgb,
+      var(--color-vermelho-500) 28%,
+      transparent
+    );
+    border-color: var(--color-vermelho-500);
+    box-shadow: 0 0 22px
+      color-mix(in srgb, var(--color-vermelho-500) 55%, transparent);
+  }
+}
+
+@keyframes boss-sprite-hit {
+  0%,
+  100% {
+    filter: drop-shadow(
+      0 0 0 color-mix(in srgb, var(--color-red-500) 0%, transparent)
+    );
+    transform: translateX(0) scale(1);
+  }
+  12%,
+  38%,
+  64%,
+  88% {
+    transform: translateX(-16px) rotate(-4deg) scale(1.08);
+  }
+  25%,
+  51%,
+  77% {
+    transform: translateX(16px) rotate(4deg) scale(1.08);
+  }
+  30%,
+  70% {
+    filter: brightness(1.7) sepia(1) saturate(5) hue-rotate(-35deg)
+      drop-shadow(0 0 10px var(--color-hit-red))
+      drop-shadow(
+        0 0 28px color-mix(in srgb, var(--color-red-500) 95%, transparent)
+      )
+      drop-shadow(
+        0 0 52px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent)
+      );
+  }
+}
+
+@keyframes boss-attack-lunge {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1)
+      drop-shadow(
+        0 0 5px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent)
+      );
+  }
+  30% {
+    transform: translateY(-5px) scale(0.94);
+    filter: brightness(1.15)
+      drop-shadow(
+        0 0 10px color-mix(in srgb, var(--color-vermelho-500) 60%, transparent)
+      );
+  }
+  65% {
+    transform: translateY(28px) scale(1.16);
+    filter: brightness(1.35)
+      drop-shadow(
+        0 0 18px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent)
+      );
+  }
+  82% {
+    transform: translateY(18px) scale(1.1);
+    filter: brightness(1.1)
+      drop-shadow(
+        0 0 10px color-mix(in srgb, var(--color-vermelho-500) 55%, transparent)
+      );
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes boss-target-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(
+      0 0 4px color-mix(in srgb, var(--color-vermelho-500) 45%, transparent)
+    );
+  }
+  65% {
+    transform: scale(1.12);
+    filter: drop-shadow(
+      0 0 14px color-mix(in srgb, var(--color-vermelho-500) 90%, transparent)
+    );
+  }
+}
+
+@keyframes next-round-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-14px);
+  }
+  30% {
+    transform: translateX(14px);
+  }
+  45% {
+    transform: translateX(-10px);
+  }
+  60% {
+    transform: translateX(10px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  90% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes boss-particle-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  12% {
+    transform: translate3d(
+        calc(var(--p-drift, 8px) * 0.15),
+        calc(var(--p-rise, -140px) * 0.12),
+        0
+      )
+      scale(1);
+    opacity: var(--p-opacity, 1);
+  }
+  78% {
+    opacity: var(--p-opacity, 1);
+  }
+  100% {
+    transform: translate3d(var(--p-drift, 8px), var(--p-rise, -140px), 0)
+      scale(0.5);
+    opacity: 0;
+  }
+}
