@@ -91,7 +91,7 @@
   --color-color-texto: #ffffff;
 
   /* Animações */
-  --animate-shake: shake 0.35s ease-in-out;
+  --animate-shake: shake 0.5s ease-in-out;
   --animate-hit-flash: hit-flash 0.3s ease-in-out;
   --animate-hit-red: shake 0.4s ease-in-out, hit-flash-red 0.55s ease-in-out;
 }
@@ -1380,12 +1380,12 @@
   38%,
   64%,
   88% {
-    transform: translateX(-8px) rotate(-2deg) scale(1.06);
+    transform: translateX(-16px) rotate(-4deg) scale(1.08);
   }
   25%,
   51%,
   77% {
-    transform: translateX(8px) rotate(2deg) scale(1.06);
+    transform: translateX(16px) rotate(4deg) scale(1.08);
   }
   30%,
   70% {
@@ -1404,26 +1404,30 @@
   0% {
     transform: translateY(0) scale(1);
     filter: brightness(1)
-      drop-shadow(0 0 5px
-        color-mix(in srgb, var(--color-vermelho-500) 35%, transparent));
+      drop-shadow(
+        0 0 5px color-mix(in srgb, var(--color-vermelho-500) 35%, transparent)
+      );
   }
   30% {
     transform: translateY(-5px) scale(0.94);
     filter: brightness(1.15)
-      drop-shadow(0 0 10px
-        color-mix(in srgb, var(--color-vermelho-500) 60%, transparent));
+      drop-shadow(
+        0 0 10px color-mix(in srgb, var(--color-vermelho-500) 60%, transparent)
+      );
   }
   65% {
     transform: translateY(28px) scale(1.16);
     filter: brightness(1.35)
-      drop-shadow(0 0 18px
-        color-mix(in srgb, var(--color-vermelho-500) 85%, transparent));
+      drop-shadow(
+        0 0 18px color-mix(in srgb, var(--color-vermelho-500) 85%, transparent)
+      );
   }
   82% {
     transform: translateY(18px) scale(1.1);
     filter: brightness(1.1)
-      drop-shadow(0 0 10px
-        color-mix(in srgb, var(--color-vermelho-500) 55%, transparent));
+      drop-shadow(
+        0 0 10px color-mix(in srgb, var(--color-vermelho-500) 55%, transparent)
+      );
   }
   100% {
     transform: translateY(0) scale(1);
@@ -1455,5 +1459,30 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-14px);
+  }
+  30% {
+    transform: translateX(14px);
+  }
+  45% {
+    transform: translateX(-10px);
+  }
+  60% {
+    transform: translateX(10px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  90% {
+    transform: translateX(5px);
   }
 }

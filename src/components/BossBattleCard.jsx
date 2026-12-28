@@ -11,9 +11,7 @@ export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
           <span className="boss-draft-label">Raid Boss</span>
 
           <div className="boss-battle-name-row">
-            <h2 className="boss-battle-name">
-              {boss.name.replace(/-/g, " ")}
-            </h2>
+            <h2 className="boss-battle-name">{boss.name.replace(/-/g, " ")}</h2>
 
             <div className="flex items-center gap-1.5">
               {boss.types.map((type) => (
@@ -40,6 +38,7 @@ export function BossBattleCard({ boss, isHit = false, isAttacking = false }) {
           current={boss.currentHp ?? boss.hp ?? boss.maxHp}
           max={boss.maxHp}
           variant="boss"
+          isHit={isHit}
         />
       </div>
     </section>

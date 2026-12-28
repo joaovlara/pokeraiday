@@ -74,7 +74,7 @@ export default function App() {
           direction="diagonal"
           speed={0.18}
           lineColor="rgba(160, 145, 170, 0.11)"
-          hoverColor="rgba(220, 38, 38, 0.3)"
+          hoverColor="rgba(175, 218, 247, 0.3)"
           fillOpacity={0.05}
           radius={1.4}
           trail={1}

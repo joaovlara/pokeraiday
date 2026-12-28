@@ -3,12 +3,13 @@ export function HealthBar({
   max,
   variant = "player", // 'boss' | 'player'
   showLabel = true,
+  isHit = false,
 }) {
   const safeMax = Math.max(1, max);
   const percentage = Math.max(0, Math.min(100, (current / safeMax) * 100));
 
   return (
-    <div className="health-bar">
+    <div className={`health-bar ${isHit ? "animate-shake" : ""}`}>
       {showLabel && (
         <div className="health-bar-label">
           HP: {current}/{max}

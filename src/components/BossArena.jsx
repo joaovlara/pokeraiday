@@ -57,13 +57,17 @@ export function BossArena({
       <div
         className={`boss-sprite-wrapper animate-boss-float ${s.spriteWrapper}`}
       >
-         <div className={`relative -scale-x-100 ${s.sprite}`}>
+        <div className={`relative -scale-x-100 ${s.sprite}`}>
           <PokemonSprite
             pokemon={boss}
             pixelated
             className={`w-full h-full object-contain ${
-              isAttacking ? "boss-sprite-attacking" : "boss-sprite-pulse"
-            } ${isHit ? "boss-sprite-hit" : ""}`}
+              isHit
+                ? "boss-sprite-hit"
+                : isAttacking
+                  ? "boss-sprite-attacking"
+                  : "boss-sprite-pulse"
+            }`}
           />
 
           {/* Camada de luz vermelha recortada exatamente no formato do sprite */}
