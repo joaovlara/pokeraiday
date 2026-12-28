@@ -783,6 +783,15 @@
   .boss-sprite-attacking {
     animation: boss-attack-lunge 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+
+  .boss-sprite-tint {
+    @apply absolute inset-0 pointer-events-none z-20 transition-opacity duration-150;
+    @apply mask-no-repeat mask-center mask-contain;
+    background-color: var(--color-vermelho-500);
+    mix-blend-mode: color;
+    opacity: 0.4;
+  }
+
   .boss-particle {
     @apply absolute rounded-full pointer-events-none;
     bottom: var(--p-bottom, 12%);

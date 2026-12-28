@@ -16,6 +16,10 @@ export function BossArena({
   const spriteSrc = boss?.sprite || boss?.officialArtwork;
   const s = ARENA_SIZES[size] || ARENA_SIZES.home;
   const particleScaleStyle = PARTICLE_SCALE[size];
+  const spriteMaskStyle = {
+    WebkitMaskImage: `url(${spriteSrc})`,
+    maskImage: `url(${spriteSrc})`,
+  };
 
   return (
     <div
@@ -61,14 +65,20 @@ export function BossArena({
             }`}
           />
 
+          {/* Filtro vermelho fixo recortado no formato do sprite */}
+          <div
+            aria-hidden="true"
+            className={`boss-sprite-tint ${
+              isHit || isAttacking ? "opacity-0" : ""
+            }`}
+            style={spriteMaskStyle}
+          />
+
           {/* Camada de luz vermelha recortada exatamente no formato do sprite */}
           <div
             aria-hidden="true"
             className="boss-sprite-shine"
-            style={{
-              WebkitMaskImage: `url(${spriteSrc})`,
-              maskImage: `url(${spriteSrc})`,
-            }}
+            style={spriteMaskStyle}
           />
         </div>
       </div>
