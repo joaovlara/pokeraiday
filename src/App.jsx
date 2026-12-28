@@ -1,3 +1,4 @@
+import { Routes, Route, useNavigate } from "react-router-dom";
 import { useRaidGame } from "./hooks/useRaidGame";
 import { LoadingScreen } from "./pages/LoadingScreen";
 import { ErrorScreen } from "./pages/ErrorScreen";
@@ -5,10 +6,12 @@ import { HomeScreen } from "./pages/HomeScreen";
 import { DraftScreen } from "./pages/DraftScreen";
 import { BattleScreen } from "./pages/BattleScreen";
 import { ResultScreen } from "./pages/ResultScreen";
+import { AboutScreen } from "./pages/AboutScreen";
 import ShapeGrid from "./components/ShapeGrid.jsx";
 
 export default function App() {
   const game = useRaidGame();
+  const navigate = useNavigate();
 
   const screen = (() => {
     switch (game.phase) {
@@ -19,7 +22,13 @@ export default function App() {
         return <ErrorScreen message={game.error} onRetry={game.startNewRaid} />;
 
       case "home":
-        return <HomeScreen boss={game.boss} onChallenge={game.goToDraft} />;
+        return (
+          <HomeScreen
+            boss={game.boss}
+            onChallenge={game.goToDraft}
+            onOpenAbout={() => navigate("/sobre")}
+          />
+        );
 
       case "draft":
         return (
@@ -83,7 +92,16 @@ export default function App() {
           dpr={1}
         />
       </div>
-      <div className="relative z-10">{screen}</div>
+
+      <div className="relative z-10">
+        <Routes>
+          <Route path="/" element={screen} />
+          <Route
+            path="/sobre"
+            element={<AboutScreen onBack={() => navigate("/")} />}
+          />
+        </Routes>
+      </div>
     </div>
   );
 }

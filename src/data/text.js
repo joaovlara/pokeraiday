@@ -32,3 +32,38 @@ export const RULES_MODAL_TEXT = {
     },
   ],
 };
+
+export const aboutText = {
+  backButton: "Voltar",
+  badge: "Sobre o Projeto",
+  title: "Pokémon Raiday",
+  description:
+    "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, perferendis maiores quas eius culpa nisi hic porro debitis veniam molestias quasi eligendi? Quo animi nobis libero. Sit est id voluptatem..",
+  studyNote:
+    "Este é um projeto de estudo sem fins lucrativos, sem vínculo com Nintendo, Game Freak ou The Pokémon Company.",
+  author: {
+    label: "Desenvolvido por",
+    name: "Seu Nome",
+  },
+  linksTitle: "Links",
+  links: [
+    {
+      id: "github",
+      label: "GitHub",
+      handle: "@seu-usuario",
+      url: "https://github.com/seu-usuario",
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      handle: "in/seu-usuario",
+      url: "https://www.linkedin.com/in/seu-usuario",
+    },
+    {
+      id: "repo",
+      label: "Repositório no GitHub",
+      handle: "seu-usuario/seu-repositorio",
+      url: "https://github.com/seu-usuario/seu-repositorio",
+    },
+  ],
+};
