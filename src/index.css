@@ -734,17 +734,17 @@
   .pokemon-draft-name,
   .active-pokemon-name {
     font-family: var(--font-pokemon);
-  font-size: clamp(0.75rem, 0.78em, 1.125rem);
+    font-size: clamp(0.75rem, 0.78em, 1.125rem);
     font-weight: 400;
     letter-spacing: 0;
-  line-height: 1.7;
+    line-height: 1.7;
   }
 
   .boss-name,
   .boss-draft-name,
   .boss-battle-name,
   .result-subtitle strong {
-  font-family: var(--font-display);
+    font-family: var(--font-display);
   }
 
   .active-pokemon-level {
@@ -782,6 +782,34 @@
 
   .boss-sprite-attacking {
     animation: boss-attack-lunge 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .boss-particle {
+    @apply absolute rounded-full pointer-events-none;
+    bottom: var(--p-bottom, 12%);
+    left: var(--p-left, 50%);
+    width: max(2px, calc(var(--p-size, 4px) * var(--p-scale, 1)));
+    height: max(2px, calc(var(--p-size, 4px) * var(--p-scale, 1)));
+    background: radial-gradient(
+      circle,
+      var(--color-vermelho-50) 0%,
+      var(--color-sweep-red) 42%,
+      color-mix(in srgb, var(--color-hit-red) 75%, transparent) 72%,
+      transparent 100%
+    );
+    box-shadow:
+      0 0 calc(var(--p-size, 4px) * 1.4)
+        color-mix(in srgb, var(--color-sweep-red) 95%, transparent),
+      0 0 calc(var(--p-size, 4px) * 3.8)
+        color-mix(in srgb, var(--color-vermelho-500) 90%, transparent);
+    filter: blur(var(--p-blur, 0px));
+    opacity: 0;
+    animation: boss-particle-rise var(--p-duration, 4s) ease-in-out
+      var(--p-delay, 0s) infinite;
+    will-change: transform, opacity;
+  }
+
+  .boss-particles--front {
+    @apply z-40;
   }
 
   /* Container e cabeçalho dos golpes */
@@ -1484,5 +1512,29 @@
   }
   90% {
     transform: translateX(5px);
+  }
+}
+
+@keyframes boss-particle-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  12% {
+    transform: translate3d(
+        calc(var(--p-drift, 8px) * 0.15),
+        calc(var(--p-rise, -140px) * 0.12),
+        0
+      )
+      scale(1);
+    opacity: var(--p-opacity, 1);
+  }
+  78% {
+    opacity: var(--p-opacity, 1);
+  }
+  100% {
+    transform: translate3d(var(--p-drift, 8px), var(--p-rise, -140px), 0)
+      scale(0.5);
+    opacity: 0;
   }
 }

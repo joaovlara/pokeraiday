@@ -1,31 +1,10 @@
 import { PokemonSprite } from "./PokemonSprite";
-
-const ARENA_SIZES = {
-  home: {
-    container: "w-full h-80 sm:h-96",
-    ringOuter: "w-72 h-72 sm:w-80 sm:h-80 -translate-y-6",
-    ringInner: "w-56 h-56 sm:w-64 sm:h-64 -translate-y-6",
-    pedestal: "w-[92%] max-w-[360px] h-20 border-b-[6px]",
-    spriteWrapper: "bottom-6",
-    sprite: "w-72 h-72 sm:w-80 sm:h-80",
-  },
-  draft: {
-    container: "w-40 h-44 sm:w-56 sm:h-52",
-    ringOuter: "w-40 h-40 sm:w-48 sm:h-48 -translate-y-2",
-    ringInner: "w-32 h-32 sm:w-36 sm:h-36 -translate-y-2",
-    pedestal: "w-40 sm:w-52 h-12 border-b-4",
-    spriteWrapper: "bottom-2",
-    sprite: "w-36 h-36 sm:w-44 sm:h-44",
-  },
-  battle: {
-    container: "w-full h-64 sm:h-80",
-    ringOuter: "w-64 h-64 sm:w-72 sm:h-72 -translate-y-4",
-    ringInner: "w-48 h-48 sm:w-56 sm:h-56 -translate-y-4",
-    pedestal: "w-[85%] max-w-[320px] h-16 border-b-[5px]",
-    spriteWrapper: "bottom-4",
-    sprite: "w-56 h-56 sm:w-72 sm:h-72",
-  },
-};
+import {
+  ARENA_SIZES,
+  BACK_PARTICLES,
+  FRONT_PARTICLES,
+  PARTICLE_SCALE,
+} from "@/utils/bossArena.constants";
 
 export function BossArena({
   boss,
@@ -36,10 +15,11 @@ export function BossArena({
 }) {
   const spriteSrc = boss?.sprite || boss?.officialArtwork;
   const s = ARENA_SIZES[size] || ARENA_SIZES.home;
+  const particleScaleStyle = PARTICLE_SCALE[size];
 
   return (
     <div
-      className={`relative flex flex-col items-center justify-end shrink-0 ${s.container} ${className}`}
+      className={`relative isolate flex flex-col items-center justify-end shrink-0 ${s.container} ${className}`}
     >
       {/* Anéis finos concêntricos atrás do boss */}
       <div aria-hidden="true" className={`boss-ring ${s.ringOuter}`} />
@@ -47,6 +27,17 @@ export function BossArena({
         aria-hidden="true"
         className={`boss-ring border-vermelho-500/30 ${s.ringInner}`}
       />
+
+      {/* Partículas atrás do sprite */}
+      <div
+        aria-hidden="true"
+        className="boss-particles boss-particles--back"
+        style={particleScaleStyle}
+      >
+        {BACK_PARTICLES.map((style, index) => (
+          <span key={index} className="boss-particle" style={style} />
+        ))}
+      </div>
 
       {/* Pedestal 3D com borda neon vermelha */}
       <div aria-hidden="true" className={`boss-pedestal ${s.pedestal}`}>
@@ -80,6 +71,17 @@ export function BossArena({
             }}
           />
         </div>
+      </div>
+
+      {/* Partículas na frente do sprite para dar profundidade */}
+      <div
+        aria-hidden="true"
+        className="boss-particles boss-particles--front"
+        style={particleScaleStyle}
+      >
+        {FRONT_PARTICLES.map((style, index) => (
+          <span key={index} className="boss-particle" style={style} />
+        ))}
       </div>
     </div>
   );
