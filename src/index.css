@@ -10,10 +10,13 @@
 @import "./styles/components/buttons.css";
 @import "./styles/components/badges.css";
 @import "./styles/components/health-bar.css";
-@import "./styles/components/boss-arena.css";
 @import "./styles/components/rules-modal.css";
 
-/* 3. Telas */
+/* 3. Entidades (Boss e Pokémon) */
+@import "./styles/entities/boss.css";
+@import "./styles/entities/pokemon.css";
+
+/* 4. Telas */
 @import "./styles/screens/draft.css";
 @import "./styles/screens/battle.css";
 @import "./styles/screens/result.css";
