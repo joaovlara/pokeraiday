@@ -18,7 +18,7 @@ export function TypeBadge({ type, size = "sm", showLabel = true }) {
   return (
     <span
       className={`type-badge ${s.container}`}
-      style={{ backgroundColor: info.color }}
+      style={{ backgroundColor: `color-mix(in srgb, ${info.color} 35%, transparent)` }}
     >
       {info.icon && (
         <img
