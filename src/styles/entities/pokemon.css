@@ -155,7 +155,10 @@
   }
 
   .team-member-btn--selected {
-    @apply z-10 scale-[1.16];
+    @apply border-white outline-none;
+    box-shadow:
+      0 0 0 2px white,
+      0 0 12px color-mix(in srgb, white 40%, transparent);
   }
 
   .team-member-btn--dead .team-member-sprite {
