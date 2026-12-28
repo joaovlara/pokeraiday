@@ -40,19 +40,19 @@
   }
 
   .battle-main > :first-child {
-    @apply lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center;
+    @apply lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center;
   }
 
   .battle-main > .player-action-panel {
-    @apply lg:col-start-2 lg:row-start-1;
+    @apply lg:col-start-1 lg:row-start-1;
   }
 
   .battle-main > .battle-log-desktop {
-    @apply lg:col-start-2 lg:row-start-2 lg:h-[clamp(5rem,14dvh,8rem)];
+    @apply lg:col-start-1 lg:row-start-2 lg:h-[clamp(5rem,14dvh,8rem)];
   }
 
   .battle-team {
-    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-center lg:gap-4 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1;
+    @apply flex flex-row lg:flex-col items-center justify-between lg:justify-center lg:gap-4 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto py-1 lg:-order-1;
   }
 
   .battle-log-desktop {
