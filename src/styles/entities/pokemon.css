@@ -70,7 +70,29 @@
 
   /* ---- Battle: Pokémon ativo ---- */
   .active-pokemon-card {
-    @apply flex items-center gap-3 sm:gap-4 w-full py-0 sm:py-1 rounded-2xl;
+    @apply relative isolate flex items-center gap-3 sm:gap-4 w-full pl-0 pr-3 pt-3 pb-0 sm:px-4 sm:pt-4 sm:pb-1 rounded-2xl;
+  }
+
+  .active-pokemon-card::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit];
+    background: linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.08) 0%,
+      rgb(255 255 255 / 0.025) 50%,
+      transparent 100%
+    );
+  }
+
+  .active-pokemon-card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(255 255 255 / 0.2) 50%,
+      transparent 100%
+    );
   }
 
   .active-pokemon-sprite-wrap {

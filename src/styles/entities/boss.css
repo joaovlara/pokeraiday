@@ -275,9 +275,31 @@
   /* ---- Battle (Batalha) ---- */
   .boss-battle-card {
     @apply relative flex flex-col items-center justify-center w-full rounded-2xl;
+    @apply relative isolate pb-3 sm:pb-4 rounded-2xl;
     @apply lg:pt-20;
   }
 
+  .boss-battle-card::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 -z-10 rounded-[inherit];
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-vermelho-500) 12%, transparent) 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 4%, transparent) 45%,
+      transparent 100%
+    );
+  }
+
+  .boss-battle-card::after {
+    content: "";
+    @apply pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      color-mix(in srgb, var(--color-vermelho-500) 35%, transparent) 50%,
+      transparent 100%
+    );
+  }
   .boss-battle-info {
     @apply absolute top-2 left-0 z-30 flex flex-col items-start gap-1.5 lg:gap-2 w-full max-w-[230px] sm:max-w-[270px] pointer-events-none;
   }
@@ -300,6 +322,7 @@
 
   .boss-battle-hp {
     @apply relative z-20 w-full;
+    @apply px-3 sm:px-4;
   }
 
   .boss-arena--battle {
