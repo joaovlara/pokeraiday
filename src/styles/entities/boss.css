@@ -325,25 +325,6 @@
     @apply px-3 sm:px-4;
   }
 
-  .boss-battle-hp--hit {
-    animation: boss-health-shake 0.45s ease-in-out;
-  }
-
-  @keyframes boss-health-shake {
-    0%,
-    100% {
-      transform: translateX(0);
-    }
-    20%,
-    60% {
-      transform: translateX(-4px);
-    }
-    40%,
-    80% {
-      transform: translateX(4px);
-    }
-  }
-
   .boss-arena--battle {
     @apply relative z-0 flex items-center justify-center w-40 sm:w-48 mb-0 shrink-0 pointer-events-none translate-x-4 sm:translate-x-8;
     @apply [--arena:clamp(7rem,19dvh,13rem)] h-(--arena);
