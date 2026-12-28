@@ -9,6 +9,10 @@ const SIZE_CLASSES = {
     container: "type-badge--md",
     icon: "type-badge-icon--md",
   },
+  lg: {
+    container: "type-badge--lg",
+    icon: "type-badge-icon--lg",
+  },
 };
 
 export function TypeBadge({ type, size = "sm", showLabel = true }) {
