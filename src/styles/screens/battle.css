@@ -36,7 +36,7 @@
 
   .battle-main {
     @apply flex flex-col lg:flex-1 shrink-0 lg:shrink min-h-0 min-w-0 gap-2 sm:gap-3 lg:overflow-x-hidden lg:overflow-y-auto;
-    @apply lg:grid lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:content-center lg:gap-x-8 lg:gap-y-4;
+    @apply lg:grid lg:grid-cols-2 lg:grid-rows-[auto_minmax(6rem,1fr)] lg:gap-x-8 lg:gap-y-4;
   }
 
   .battle-main > :first-child {
@@ -48,7 +48,7 @@
   }
 
   .battle-main > .battle-log-desktop {
-    @apply lg:col-start-1 lg:row-start-2 lg:h-[clamp(5rem,14dvh,8rem)];
+    @apply lg:col-start-1 lg:row-start-2 lg:h-full lg:min-h-0;
   }
 
   .battle-team {
@@ -60,7 +60,7 @@
   }
 
   .battle-log-mobile {
-    @apply flex lg:hidden flex-col shrink-0 h-30 overflow-hidden;
+    @apply flex lg:hidden flex-col flex-1 min-h-28 overflow-hidden;
   }
 
   /* Foco no ataque do boss (pequeno delay antes de escurecer) */
@@ -116,7 +116,7 @@
 
   /* Registro da Batalha (BattleLog) */
   .battle-log {
-    @apply flex flex-col w-full h-full min-h-0 p-3 sm:p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
+    @apply flex flex-col w-full h-full min-h-0 overflow-hidden p-3 sm:p-4 rounded-2xl border border-cinza-700/50 bg-preto-900/90;
   }
 
   .battle-log-title {
