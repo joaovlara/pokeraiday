@@ -2,9 +2,9 @@ import { GAME_CONFIG } from "../utils/constants";
 import { calculateStats, randomInt } from "../utils/battleMath";
 
 const BASE_URL = "https://pokeapi.co/api/v2";
-
-// Cache simples em memória para evitar requisições repetidas na mesma sessão
-const moveCache = new Map();
+const MOVE_BATCH_SIZE = 8;
+const PLAYER_MOVE_COUNT = 4;
+const BOSS_MOVE_COUNT = 3;
 
 const STRUGGLE_MOVE = {
   name: "struggle",
@@ -12,9 +12,9 @@ const STRUGGLE_MOVE = {
   power: 50,
 };
 
-/**
- * Embaralha um array (algoritmo Fisher-Yates).
- */
+// Cache de Promises para evitar requisições duplicadas mesmo em paralelo
+const moveCache = new Map();
+
 function shuffleArray(array) {
   const copy = [...array];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -24,17 +24,17 @@ function shuffleArray(array) {
   return copy;
 }
 
-/**
- * Gera uma lista de IDs únicos aleatórios dentro do limite configurado.
- */
 function getUniqueRandomIds(
   count,
   maxId = GAME_CONFIG.MAX_POKEMON_ID,
   exclude = [],
 ) {
   const excludedSet = new Set(exclude);
-  const ids = new Set();
+  if (count > maxId - excludedSet.size) {
+    throw new Error("Quantidade de IDs solicitada excede o limite disponível.");
+  }
 
+  const ids = new Set();
   while (ids.size < count) {
     const id = randomInt(1, maxId);
     if (!excludedSet.has(id)) {
@@ -45,58 +45,56 @@ function getUniqueRandomIds(
   return Array.from(ids);
 }
 
-/**
- * Busca os detalhes de um golpe específico (com cache).
- * Retorna null se o golpe for de status (power null/0).
- */
 async function fetchMoveDetails(moveUrl) {
   if (moveCache.has(moveUrl)) {
     return moveCache.get(moveUrl);
   }
 
-  try {
-    const res = await fetch(moveUrl);
-    if (!res.ok) return null;
+  const request = (async () => {
+    try {
+      const res = await fetch(moveUrl);
+      if (!res.ok) return null;
 
-    const data = await res.json();
+      const data = await res.json();
+      if (
+        !data.power ||
+        data.power <= 0 ||
+        data.damage_class?.name === "status"
+      ) {
+        return null;
+      }
 
-    if (
-      !data.power ||
-      data.power <= 0 ||
-      data.damage_class?.name === "status"
-    ) {
-      moveCache.set(moveUrl, null);
+      return {
+        name: data.name,
+        type: data.type.name,
+        power: data.power,
+      };
+    } catch {
       return null;
     }
+  })();
 
-    const formattedMove = {
-      name: data.name,
-      type: data.type.name,
-      power: data.power,
-    };
+  moveCache.set(moveUrl, request);
+  const result = await request;
 
-    moveCache.set(moveUrl, formattedMove);
-    return formattedMove;
-  } catch {
-    return null;
+  // Não mantém falha temporária travada no cache para sempre
+  if (result === null) {
+    moveCache.delete(moveUrl);
   }
+
+  return result;
 }
 
-/**
- * Seleciona até 4 golpes aleatórios que tenham power > 0.
- * Faz buscas em pequenos lotes para não disparar 80 requisições de uma vez.
- */
 async function fetchAttackMoves(rawMoves, moveCount) {
   const shuffled = shuffleArray(rawMoves);
   const selectedMoves = [];
-  const batchSize = 8;
 
   for (
     let i = 0;
     i < shuffled.length && selectedMoves.length < moveCount;
-    i += batchSize
+    i += MOVE_BATCH_SIZE
   ) {
-    const batch = shuffled.slice(i, i + batchSize);
+    const batch = shuffled.slice(i, i + MOVE_BATCH_SIZE);
     const results = await Promise.all(
       batch.map((entry) => fetchMoveDetails(entry.move.url)),
     );
@@ -108,16 +106,9 @@ async function fetchAttackMoves(rawMoves, moveCount) {
     }
   }
 
-  if (selectedMoves.length === 0) {
-    selectedMoves.push({ ...STRUGGLE_MOVE });
-  }
-
-  return selectedMoves;
+  return selectedMoves.length > 0 ? selectedMoves : [{ ...STRUGGLE_MOVE }];
 }
 
-/**
- * Extrai os base stats no formato esperado por calculateStats().
- */
 function extractBaseStats(statsArray) {
   const map = {};
   for (const s of statsArray) {
@@ -127,15 +118,11 @@ function extractBaseStats(statsArray) {
   }
 
   return {
-    hp: map["hp"] ?? 50,
-    attack: map["attack"] ?? 50,
-    defense: map["defense"] ?? 50,
+    hp: map.hp ?? 50,
+    attack: map.attack ?? 50,
+    defense: map.defense ?? 50,
   };
 }
-
-/**
- * Extrai sprite principal, artwork oficial e ícone de menu das gerações mais recentes.
- */
 
 function extractSprites(sprites) {
   const animatedSprite =
@@ -154,9 +141,6 @@ function extractSprites(sprites) {
   };
 }
 
-/**
- * Valida a resposta da PokéAPI para garantir que contém os dados esperados de um Pokémon.
- */
 function validatePokemonResponse(data) {
   if (
     !data ||
@@ -171,67 +155,54 @@ function validatePokemonResponse(data) {
   }
 }
 
-/**
- * Converte os dados brutos de um Pokémon em uma entidade utilizável no jogo.
- */
-export async function toPokemonEntity(data, level, uidSuffix = "") {
+async function buildEntity(data, { level, isBoss, uidSuffix, moveCount }) {
   validatePokemonResponse(data);
 
   const baseStats = extractBaseStats(data.stats);
   const scaledStats = calculateStats(baseStats, level);
-  const moves = await fetchAttackMoves(data.moves, 4);
+  const moves = await fetchAttackMoves(data.moves, moveCount);
   const { sprite, officialArtwork, icon } = extractSprites(data.sprites);
+
+  const maxHp = isBoss
+    ? scaledStats.maxHp * GAME_CONFIG.BOSS_HP_MULTIPLIER
+    : scaledStats.maxHp;
 
   return {
     uid: `${data.id}${uidSuffix ? `-${uidSuffix}` : ""}`,
     id: data.id,
-    name: data.name,
+    name: isBoss ? data.name.toUpperCase() : data.name,
     sprite,
     officialArtwork,
     icon,
     types: data.types.map((t) => t.type.name),
+    level,
+    isBoss,
+    hasActed: false,
+    ...scaledStats,
+    maxHp,
+    currentHp: maxHp,
+    moves,
+  };
+}
+
+export async function toPokemonEntity(data, level, uidSuffix = "") {
+  return buildEntity(data, {
     level,
     isBoss: false,
-    hasActed: false,
-    ...scaledStats,
-    moves,
-  };
+    uidSuffix,
+    moveCount: PLAYER_MOVE_COUNT,
+  });
 }
 
-/**
- * Converte os dados de um Boss em uma entidade utilizável no jogo.
- */
 export async function toBossEntity(data) {
-  validatePokemonResponse(data);
-
-  const level = GAME_CONFIG.BOSS_LEVEL;
-  const baseStats = extractBaseStats(data.stats);
-  const scaledStats = calculateStats(baseStats, level);
-  const bossHp = scaledStats.maxHp * GAME_CONFIG.BOSS_HP_MULTIPLIER;
-  const moves = await fetchAttackMoves(data.moves, 3);
-  const { sprite, officialArtwork, icon } = extractSprites(data.sprites);
-
-  return {
-    uid: `${data.id}-boss`,
-    id: data.id,
-    name: data.name.toUpperCase(),
-    sprite,
-    officialArtwork,
-    icon,
-    types: data.types.map((t) => t.type.name),
-    level,
+  return buildEntity(data, {
+    level: GAME_CONFIG.BOSS_LEVEL,
     isBoss: true,
-    hasActed: false,
-    ...scaledStats,
-    maxHp: bossHp,
-    currentHp: bossHp,
-    moves,
-  };
+    uidSuffix: "boss",
+    moveCount: BOSS_MOVE_COUNT,
+  });
 }
 
-/**
- * Busca um Pokémon completo na PokéAPI e formata para o jogo.
- */
 export async function fetchPokemonById(
   id,
   { level, isBoss = false, uidSuffix = "" },
@@ -245,9 +216,6 @@ export async function fetchPokemonById(
   return isBoss ? toBossEntity(data) : toPokemonEntity(data, level, uidSuffix);
 }
 
-/**
- * Sorteia 1 Boss nível 100 e 8 Pokémon para o pool do jogador (nível aleatório até 70).
- */
 export async function fetchRaidEncounter() {
   const [bossId] = getUniqueRandomIds(1);
   const poolIds = getUniqueRandomIds(
